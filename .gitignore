@@ -26,3 +26,13 @@ Thumbs.db
 
 # Internal process docs (specs, plans, scratch) — not for participant repo.
 .aicrowd/
+
+# Vendored clones (large local benchmarks — clone separately)
+_vendor/
+
+# LibreOffice / Word lock files
+.~lock.*
+~$*.docx
+
+# macOS
+.AppleDouble
