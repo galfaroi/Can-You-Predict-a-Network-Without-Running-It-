@@ -98,7 +98,7 @@ Each diagnostic uses paired seeds, fixed k, and high-N MC truth (80k–1.5M samp
 | Layer skip / MLMC | corr≤0.13 skipping 1 layer; Var(f−g)/Var(f)≥1.35 |
 | Adaptive IS, radial stratified, internal CV | ESS collapse or insufficient ρ |
 | Orthogonal Gaussian blocks post-whiten | 0× extra reduction |
-| LHS / Sobol QMC | Worse on grader; whitening destroys QMC structure |
+| LHS / Sobol QMC | Worse on adj; whitening destroys QMC structure (Sobol ablation: adj 1.20×) |
 | frac=0.5 (more samples) | Graded 3.611×10⁻⁷, worse than 3.357×10⁻⁷ |
 
 ## **4. Results**

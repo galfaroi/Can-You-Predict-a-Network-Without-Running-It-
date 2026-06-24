@@ -20,8 +20,6 @@ sys.path.insert(0, str(ROOT))
 
 from estimator import (  # noqa: E402
     Estimator,
-    _ANTITHETIC,
-    _forward_to_final_preact,
     _sample_count,
     _sample_inputs,
     _whiten_fold,

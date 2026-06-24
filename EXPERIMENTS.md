@@ -1,5 +1,10 @@
 # Experiment log — ARC WhiteBox Estimation Challenge
 
+> **Latest grader result (2026-06-23):** **3.107×10⁻⁷** adjusted — L0 radial IS tilt
+> in prod `estimator.py` (`smc_l0_tilt`). Prev best plain prod: 3.133×10⁻⁷ (sub 311962).
+> See [Official grader results](#official-grader-results-public-split) and
+> [L0 radial IS tilt](#l0-radial-is-tilt--production-3107e-7).
+
 Metric: **`adjusted_final_layer_score`** on the **public split** (50 MLPs, 256×32)
 unless noted. Lower is better. MC baseline reference: **6.5e-7**. Leader
 reference: **~2.6e-7**.
@@ -10,20 +15,56 @@ reference: **~2.6e-7**.
 
 | # | Method | Adjusted score | vs MC baseline | Worst MLP | Util | Notes |
 |---|--------|---------------:|---------------:|----------:|-----:|-------|
-| **1** | **Fold whiten + half-cov, frac=0.155, zeros L0–30, k≈9826** | **3.357e-7** | **1.9× better** | — | ~15.5% | **★ Official best** |
-| 2 | White + antithetic, frac=0.155, zeros L0–30 | 3.494e-7 | 1.9× better | 1.46e-6 (sheila-palmer) | 16.24% | prev best |
-| 3 | White + antithetic `[u;−u]`, frac=0.155 | 3.520e-7 | 1.8× better | — | ~15.5% | |
-| 3 | White + antithetic, frac=0.150 | 3.642e-7 | 1.8× better | 2.07e-6 (sheila-palmer) | 15.23% | |
-| 3 | White + antithetic, frac=0.100 (A/B) | 3.837e-7 | 1.7× better | — | ~10% | −5.3% vs 0.150 |
-| 3 | Whitened MC, frac=0.150 (no antithetic) | 4.136e-7 | 1.6× better | 1.78e-6 (justin-johnston) | 15.28% | +compute only |
-| 4 | Whitened MC, frac=0.092 | 4.803e-7 | 1.4× better | 1.50e-6 (joseph-vasquez) | ~9.2% | mult floor 0.10 |
-| 4 | Whitened MC, frac=0.088 | 4.94e-7 | 1.3× better | — | ~8.8% | |
-| 5 | Shrinkage α=0.05, frac=0.092 | 5.008e-7 | 1.3× better | 1.70e-6 (austin-duffy) | 9.54% | Cov blend hurts |
-| 6 | Antithetic MC (frac=0.085, no whitening) | 1.04e-6 | 0.6× (worse) | 1.11e-5 | — | ρ>0; wrong combo |
+| **1** | **Fold whiten + Cholesky + L0 radial IS tilt, frac=0.155, k≈9942** | **3.107e-7** | **2.1× better** | 8.06e-7 (michael-byrd) | ~15.75% | **★ Official best** — `smc_l0_tilt` in prod |
+| 2 | Fold whiten + sym-einsum + Cholesky, plain mean, frac=0.155 | 3.133e-7 | 2.1× better | — | ~15.5% | sub 311962 (prev best) |
+| 3 | Cholesky via `submit_chol/` folder | 3.136e-7 | 2.1× better | — | ~15.5% | sub 311961 |
+| 4 | post_l0 (χ² tertiles on i.i.d. u, same k) | 3.473e-7 | 1.9× better | 1.05e-6 | ~15.7% | grader regression vs plain prod |
+| 5 | White + antithetic `[u;−u]`, frac=0.155 | 3.520e-7 | 1.8× better | — | ~15.5% | |
+| 6 | White + antithetic, frac=0.150 | 3.642e-7 | 1.8× better | 2.07e-6 (sheila-palmer) | 15.23% | |
+| 7 | White + antithetic, frac=0.100 (A/B) | 3.837e-7 | 1.7× better | — | ~10% | −5.3% vs 0.150 |
+| 8 | Whitened MC, frac=0.150 (no antithetic) | 4.136e-7 | 1.6× better | 1.78e-6 (justin-johnston) | 15.28% | +compute only |
+| 9 | Whitened MC, frac=0.092 | 4.803e-7 | 1.4× better | 1.50e-6 (joseph-vasquez) | ~9.2% | mult floor 0.10 |
+| 10 | Whitened MC, frac=0.088 | 4.94e-7 | 1.3× better | — | ~8.8% | |
+| 11 | Shrinkage α=0.05, frac=0.092 | 5.008e-7 | 1.3× better | 1.70e-6 (austin-duffy) | 9.54% | Cov blend hurts |
+| 12 | Antithetic MC (frac=0.085, no whitening) | 1.04e-6 | 0.6× (worse) | 1.11e-5 | — | ρ>0; wrong combo |
 | — | MC baseline (organizer reference) | 6.5e-7 | 1.0× | — | — | Target to beat |
 | — | Leaderboard top | ~2.6e-7 | ~2.5× better | — | ~14.5% | Current SOTA |
 
-### Fold whiten + half-cov ★ production (3.357e-7)
+### L0 radial IS tilt ★ production (3.107e-7)
+
+- **2026-06-23:** prod `estimator.py` — equal-count χ²_w radial tertile sampling +
+  unbiased importance weights on antithetic batch mean (`smc_l0_tilt`; same k/FLOPs
+  as plain prod)
+- vs plain Cholesky prod (3.133e-7): **−0.8%** adjusted (**−1.2%** vs sub 311962 path)
+- vs MC 6.5e-7: **2.1×**
+- Final-layer MSE mean **1.97e-6** (was ~2.04e-6 @ 3.133e-7); all-layers **0.754**
+- Best public MLP **6.04e-8** (joshua-roberts); worst **8.06e-7** (michael-byrd)
+- IQR (p25–p75): **1.82e-7 – 4.30e-7**; budget **15.75%** util; mean effective compute **4.29e10**
+- Gate: `scripts/gate_layer_particles.py` — smc_l0_tilt **0.873×** MSE @ build_mlp;
+  layer pivot SMC never resampled (ESS=1 throughout). **Not** sequential depth feedback —
+  gain is L0 radial + IS only (equivalent to `radial_l0` / `gate_strat_norm.py` arm)
+- Local whest `make_contest` seed=42 (10 MLPs): radial fnp **1.47× worse** adj — **public
+  50 MLPs disagreed**; grader A/B confirmed promotion
+
+### Plain fold whiten + Cholesky + sym-einsum (3.133e-7, prev best)
+
+- Submission **311962** (2026-06-23): single-file prod — plain antithetic mean (superseded by L0 radial IS **3.107e-7**)
+- Folder A/B **311961** (`submit_chol/`): **3.136e-7** — Cholesky + `solve(L.T, W0)` replaces eigh path
+- vs eigh sym-einsum (3.206e-7): **−2.2%** adjusted
+- vs MC 6.5e-7: **2.1×**
+- Local gate paired adj was 0.981× (FAIL &lt;0.97); **public split confirma mejora**
+- k≈9942 (+40 vs eigh 9902)
+
+### Fold whiten + sym-einsum cov (3.206e-7)
+
+- Submission sym-einsum (2026-06-23): `_batch_gram` → `fnp.einsum('ki,kj->ij', …, symmetry=…)`
+- vs prev best fold+matmul cov (3.357e-7): **−4.5%** adjusted
+- vs MC 6.5e-7: **2.0×** (was 1.9×)
+- k≈9902 (+76 vs 9826; cov FLOPs ~50% via flopscope symmetry accounting)
+- Final-layer MSE mean **2.04e-6**; all-layers **0.754**; IQR **2.02e-7 – 4.31e-7**
+- Best public MLP **1.13e-7** (amy-osborne); gap to leader ~2.6e-7 still ~23%
+
+### Fold whiten + half-cov (3.357e-7)
 
 - Submission id **311690** (2026-06-21)
 - vs zeros L0–30 (3.494e-7): **−3.9%** better adjusted
@@ -135,11 +176,121 @@ public grader** due to Gaussian-closure bias in cov propagation.
 | Approach | Reason |
 |----------|--------|
 | Analytical cov / mean propagation | Irreducible closure bias vs MC ground truth |
+| Unscented Transform (UT) | Same closure family; ~10⁶× final MSE vs prod @ depth=32 (gate 2026-06-23) |
 | TN on weights | He-init weights incompressible (Marchenko-Pastur) |
 | TN + MC by layer split | Bias accumulates; 80× worse |
 | Antithetic sampling | Positive correlation post-ReLU; hurt public split |
 | ORF / QR blocks | O(n³) per block; k collapses to ~470 |
 | Control variates | ρ too low (0.215) for 2× cost of surrogate |
+| BN / dropout / LayerNorm in forward | Changes the MLP; ground truth is fixed ReLU stack |
+| L12 norm split-sample strat | **1.55×** worse MSE @ fixed k (`gate_strat_norm.py`) |
+| Post-strat L0 \|\|u\|\| (same i.i.d. batch) | **1.07×** worse — aggregation alone doesn't help |
+| Cumulant/cov head + MC tail switch | **39×** best cov_head; mc_head **1.41×** @ pivot=30 (`gate_cumulant_switch.py`) |
+
+### Cumulant switch gate (`scripts/gate_cumulant_switch.py`, 2026-06-23)
+
+**Thesis (arXiv:2605.05179):** K=2/K=3 cumulant propagation through hidden layer
+``pivot``, then MC on the suffix (and reverse telescoping: MC prefix + cov suffix).
+
+10 seeds × 8 batches, k=9942. **K=2** cov closure in-repo (vendor K=3 not vendored).
+
+| method | best pivot | mean MSE | vs prod |
+|--------|------------|---------:|--------:|
+| **prod (whiten MC)** | — | 3.509e-06 | 1.000× |
+| cov_full (K=2 all layers) | all | 8.689e-05 | 24.8× |
+| **cov_head → MC_tail** (thesis) | 28 | 1.379e-04 | **39.3×** |
+| **MC_head → cov_tail** (telescoping) | 30 | 4.941e-06 | **1.41×** |
+
+Sampling ``h ~ N(μ,Σ)`` after analytical head injects massive interface bias
+(pivot=0 ≈ L0 prior: **733×**). Reverse path degrades monotonically as cov suffix
+grows (pivot=30 → only final layer analytical: **+41%** vs prod).
+
+**Verdict — CLOSED.** No pivot beats prod; early switch is catastrophic. Vendor K=3
+full stack already **~4×** worse than MC @ depth=32 — hybrid unlikely to invert.
+
+---
+
+**Question:** BN-style stratification **without** touching activations — stratify
+sampling or aggregation by \|\|u\|\| (L0) or \|\|h_{12}\|\| (L12).
+
+10 seeds × 12 batches, k=9942, prod Cholesky whiten forward unchanged.
+
+| method | mean MSE | vs prod |
+|--------|---------:|--------:|
+| **prod** | 3.634e-06 | 1.000× |
+| post_l0 (χ² tertiles, same samples) | 3.873e-06 | 1.066× |
+| radial_l0 (stratified \|\|u\|\|², π-weighted) | 3.172e-06 | **0.873×** |
+| split_l12 (pilot tertiles on \|\|h_{12}\|\|²) | 5.634e-06 | 1.550× |
+
+**Verdict:** **BN/dropout/L12 CLOSED** for prod. **post_l0 CLOSED** (1.066× MSE @
+build_mlp; grader **3.473e-7** vs 3.133e-7 plain). **L0 radial IS PROMOTED** —
+`gate_strat_norm` / `gate_layer_particles` smc_l0_tilt **0.873×** MSE @ build_mlp;
+**grader public 3.107e-7** (−0.8% vs plain prod). Candidate `estimator_radial_l0.py`
+(π-weighted stratum mean) ≈ same estimator; prod uses explicit IS weights.
+
+---
+
+### Layer-wise particles gate (`scripts/gate_layer_particles.py`, 2026-06-23)
+
+Offline gate for transcript option **E** (SMC / particles through depth):
+
+| method | MSE vs prod | adj vs prod | resample rate |
+|--------|------------:|------------:|--------------:|
+| prod | 1.000× | 1.000× | 0% |
+| particles_sanity | 1.000× | 1.000× | 0% (matches prod to ~1e-14) |
+| **smc_l0_tilt** | **0.873×** | **0.873×** | 0% |
+| smc_l0_resample | 0.873× | 0.873× | 0% |
+| smc_pivot_is (L8/L16/L24) | 0.873× | 0.873× | 0% |
+| smc_pivot_plain | 1.000× | 1.000× | 0% |
+
+10 seeds × 12 batches, k=9942, build_mlp. Pivot resample **never triggered** (ESS/n
+= 1.0 after L0 IS weights; deterministic ReLU preserves weights through depth).
+
+**Verdict — pivot SMC CLOSED.** All SMC arms tie smc_l0_tilt or prod. Sequential
+layer feedback adds nothing; only L0 radial IS matters (see grader **3.107e-7**).
+
+---
+
+### L0 radial IS gate (`scripts/gate_radial_strata.py`, 2026-06-23)
+
+Same k=9942, build_mlp, 12 batches. Default hybrid gate: **radial_is_3** vs
+**radial_is_3_10iid** (90% radial + 10% i.i.d., weights 1 / IS,
+``μ̂ = (1/k)(Σ y_iid + Σ w_rad y_rad)``). Use ``--compare-strata`` for 5-strata arm.
+
+#### 5 strata vs 3 (`--compare-strata`)
+
+| method | MSE vs radial_is_3 | adj vs is_3 | ESS/n |
+|--------|-------------------:|------------:|------:|
+| iid_prod | 1.146× | 1.146× | 1.000 |
+| **radial_is_3** | 1.000× | 1.000× | 1.000 |
+| radial_is_5 | **1.086×** | **1.086×** | 1.000 |
+
+**50 seeds:** radial_is_5 **1.079×** worse aggregate; per-seed median **1.053×** (p25 0.943,
+p75 1.253); clear wins 14 / ties 9 / losses 27. Best is_5: seed 40 (**0.523×**); worst 22
+(**1.850×**). **Verdict — 5 strata CLOSED.**
+
+#### Hybrid 10% i.i.d. (`--alpha-iid 0.10`, 50 seeds)
+
+Split **k_iid=994**, **k_rad=8948** (same total k, same FLOPs).
+
+| method | MSE vs radial_is_3 | adj vs is_3 |
+|--------|-------------------:|------------:|
+| **radial_is_3** | 1.000× | 1.000× |
+| radial_is_3_10iid | **1.091×** | **1.091×** |
+
+Per-seed hybrid/is_3: median **1.024×** (p25 **0.878**, p75 **1.221**); min **0.563×** (seed 41),
+max **1.888×** (seed 5). Clear wins **19** / ties **6** / losses **25** (±3% band).
+
+**Verdict — 10% i.i.d. mix CLOSED.** More seeds than 5-strata case show hybrid wins on ~38% of
+MLPs, but aggregate **~9% worse**; diluting radial IS with plain i.i.d. hurts mean.
+
+---
+
+### post_l0 low-k diagnostic (`scripts/diag_post_l0_low_k.py`, 2026-06-23)
+
+post_l0 on i.i.d. samples: at prod k tertile counts stay within ~2% of ⅓ each, so
+post_l0 ≈ plain mean. Swept k down to 1% of prod k: post/plain stays ~1.0× even when
+tertile imbalance reaches ~7% — **post-stratification CLOSED** (no systematic win).
 
 ---
 
@@ -180,26 +331,213 @@ Crossing the 10% floor paid off: raw final MSE **−44%** while mult only **+53%
 
 Local 30-seed had ~6% gain; grader **12%** — antithetic + whitening is production.
 
-### Sobol / QMC investigation (2026-06-21)
+### Sobol / QMC investigation
 
-Q: would Sobol (quasi-MC) help? Findings:
+**Pregunta:** ¿reemplazar el muestreo Gaussiano iid del prod por **Sobol** (quasi-MC) reduce el error al estimar \(\mathbb{E}[\mathrm{ReLU}(z_L)]\)?
 
-- **scipy unavailable** in venv and grader (`import numpy`/scipy → Evaluation error). Sobol
-  via `scipy.stats.qmc` is not shippable.
-- **Whitening kills QMC's main lever.** We already force empirical mean=0, cov=I exactly —
-  the low-order moment matching QMC buys. Confirmed: **LHS-alone hurt** (6.0e-7 vs 5.6e-7 plain).
-- **LHS + antithetic does help** (fair 30-seed, matched RNG, pure fnp):
+**Qué es Sobol aquí:** puntos en \([0,1]^{256}\) con baja discrepancia → \(\Phi^{-1}\) → normales → mismo pipeline prod (antithetic + fold-whiten). Implementación fnp en `scripts/sobol_fnp.py`. Script: `scripts/diag_sobol_ablation.py`.
 
-| Method | adj proxy | final MSE | worst | util |
-|--------|----------:|----------:|------:|-----:|
-| anti + white (graded 3.642e-7) | 5.01e-7 | 3.34e-6 | 9.55e-6 | 15.0% |
-| **LHS-anti + white** | **4.22e-7** | **2.80e-6** | 9.79e-6 | 15.1% |
+**¿Se puede mandar scipy?** **Sí** — ver [`docs/troubleshooting/faq.md`](docs/troubleshooting/faq.md): scipy es dependencia del participante; hay que incluir `requirements.txt` y empaquetar la **carpeta** (`whest package --estimator .`), no solo `estimator.py`. El grader instala `requirements.txt` en el contenedor. Lo que **no** falló antes fue “scipy prohibido”, sino submits de **un solo archivo** sin deps (p.ej. `import numpy` → Evaluation error en EXPERIMENTS tabla “Failed runs”). Prod sigue siendo fnp-only por score, no por reglas del challenge.
 
-LHS built purely in `fnp` (`arange` strata + `argsort` permutation + `norm.ppf`), so
-**grader-safe**. Risk: ppf/argsort run outside flopscope → residual wall-time `λ·R` may
-nudge the multiplier; local analytical util unchanged (~15%). Worth a grader A/B.
+**Cómo leer los números:** `1.000×` = igual que prod; `0.999×` = 0.1% mejor MSE; `1.20×` peor = 20% peor. MSE = error cuadrático medio vs verdad MC (80k muestras). **adj_proxy** = MSE × (compute/budget) — métrica del grader.
 
-**Implemented:** `_SAMPLER="gaussian"` (production).  Set `"lhs"` for grader A/B.
+**Configs (tres palancas encendidas/apagadas):**
+
+| Nombre | Cómo se muestrea x | Antithetic | Whitening |
+|--------|-------------------|------------|-----------|
+| **prod** | Gaussiano iid | sí `[u;-u]` | sí @ W₀ |
+| **sobol_prod** | Sobol + Φ⁻¹ | sí | sí |
+| sobol_iid | Sobol + Φ⁻¹ | no | no |
+| gaussian_iid | Gaussiano | no | no |
+
+Sin whitening, Sobol y Gaussiano iid son baselines malos; prod siempre incluye whiten+anti.
+
+---
+
+#### A) ¿Sobol ayuda en varianza pura? (mismo k, sin penalizar tiempo)
+
+Setup: k=1024, 3 seeds × 160 batches. Solo compara calidad de puntos de integración.
+
+| config | MSE vs prod |
+|--------|------------:|
+| **prod** | **1.000×** |
+| **sobol_prod** | **0.999×** ← empate |
+| sobol sin whiten | **~5× peor** |
+
+**Lectura:** con whitening, Sobol no baja varianza de forma meaningful. Sin whiten, QMC empeora mucho (como LHS-only).
+
+---
+
+#### B) ¿Qué pieza del pipeline importa? (k=4096, 15 seeds)
+
+Prueba todas las combinaciones Gauss/Sobol × {iid, anti, whiten, prod}.
+
+| Lo importante | vs prod |
+|---------------|--------:|
+| prod | 1.00× |
+| sobol_prod (Sobol + anti + whiten) | **0.98×** (ligero win en media, inestable por seed) |
+| sobol sin whiten | **~15× peor** |
+| whiten solo (Gauss o Sobol) | ~1.06× peor que prod |
+
+**Lectura:** el win viene de **whiten+anti**, no de Sobol. Sobol solo aporta ruido seed-a-seed (0.55×–1.52×).
+
+---
+
+#### C) ¿A k de producción? (k≈9826, 5 seeds)
+
+| config | vs prod |
+|--------|--------:|
+| sobol_prod | **1.04×** (media; a veces 0.81×, a veces 1.36×) |
+| lhs_prod (referencia) | 1.10× |
+
+**Lectura:** a k real, Sobol no gana de forma estable.
+
+---
+
+#### D) ¿Cuánto cuesta Sobol? (tiempo → menos muestras)
+
+| Sampler | ms para generar k/2 puntos | k máximo @ mismo budget |
+|---------|---------------------------:|------------------------:|
+| Gaussiano | 10 | **9826** |
+| Sobol | 55 (~5.5×) | 8778 (−11%) |
+| LHS | 135 | 6902 |
+
+Generar Sobol + Φ⁻¹ tarda más → el grader te deja correr **~1050 forwards menos**.
+
+---
+
+#### E) ¿Score final del challenge? (adj_proxy @ k=9826)
+
+Aquí todos usan el mismo k pero Sobol/LHS pagan más wall-time en el multiplicador de compute.
+
+| config | adj vs prod |
+|--------|------------:|
+| **prod** | **1.00×** |
+| sobol_prod | **1.20× peor** |
+| lhs_prod | 1.69× peor |
+
+**Lectura:** aunque MSE a k fijo empate (parte A), **en condiciones reales del challenge Sobol pierde ~20%** por coste de muestreo.
+
+---
+
+**Conclusión en una frase:** Sobol no aporta nada que whitening no dé ya; sin whiten destruye el estimador; y es más lento → **CLOSED**, mantener `_SAMPLER="gaussian"`.
+
+**Nota histórica (2026-06-21):** se probó LHS como proxy QMC en fnp antes del gate Sobol completo → CLOSED (ver secciones LHS). El comentario “scipy unavailable on grader” de esa fecha era **incorrecto** para folder+`requirements.txt`; aplicaba a venv local sin scipy o single-file submit.
+
+**Código:** Sobol solo en `scripts/` — **no** en `estimator.py`.
+
+#### Scipy cross-check @ k=9826 (`scripts/diag_sobol_scipy_check.py`, local)
+
+Comparamos `sobol_prod` fnp vs `scipy.stats.qmc.Sobol(bits=32, scramble=True/False)`.
+10 seeds × 16 batches, mismo pipeline (Acklam → anti → fold-whiten).
+
+| config | MSE vs prod | ¿Grader? |
+|--------|------------:|----------|
+| **prod** | **1.000×** | sí (actual) |
+| **scipy Owen** (`scramble=True`) | **0.953×** | **sí**, con `requirements.txt` + folder package |
+| fnp digital-shift | 1.215× | sí (fnp-only) |
+| scipy plain (`scramble=False`) | 1.312× | sí |
+
+**Lectura:**
+
+- **Owen (scipy)** baja MSE ~5% @ **mismo k** — submittable, pero **no** supera prod en condiciones reales del challenge.
+- **fnp ≠ Owen** (digital shift); nuestro ablation fnp empata prod (~1.0×), este run fnp fue 1.21× (seed noise).
+
+#### Owen packaged grader gate (`scripts/gate_sobol_owen_package.py`, 2026-06-23)
+
+Gate completo: `whest validate`, wall-time, paired MSE @ **k propio de cada estimador** (10 seeds × 12 batches), adj_proxy, `whest run --runner subprocess --split mini`.
+
+| métrica | prod (gaussian) | owen (scipy Owen) |
+|---------|----------------:|------------------:|
+| k @ budget | 9826 | 8772 (−10.7%, R_m trim) |
+| predict wall | 142 ms | 174 ms (+32 ms) |
+| MSE | 3.42e-06 | 4.32e-06 (**1.26× peor**) |
+| adj_proxy | 7.09e-07 | 8.73e-07 (**1.23× peor**) |
+
+- `whest validate` en `estimator_sobol_owen.py`: **OK**
+- `whest run` mini subprocess prod vs owen: ambos exit 0
+- **Gate adj:** FAIL (umbral PASS = owen adj < 0.97× prod)
+- **Empaquetado:** single-file exige `estimator.py`; Owen A/B = folder package (`whest package --estimator .`) con `estimator.py` apuntando al sampler scipy + `requirements.txt` en la carpeta (el flag `--requirements` está deprecado — el archivo debe vivir en el folder).
+
+**Veredicto final Sobol:** CLOSED — mantener `_SAMPLER="gaussian"`.
+
+#### Sobol revisit post-Cholesky (`scripts/gate_sobol_revisit.py`, 2026-06-23)
+
+Re-gate con prod **3.133e-7** (sym-einsum + Cholesky, k≈9942).
+
+| | gaussian prod | scipy Owen |
+|--|--:|--:|
+| k @ budget | 9942 | 8880 (−10.7%) |
+| sample wall | 5.2 ms | 47.5 ms |
+| MSE @ **fixed k=9942** | 3.35e-06 | 3.99e-06 (**1.19× peor**) |
+| paired MSE @ max k | 3.35e-06 | 4.28e-06 (**1.28× peor**) |
+| adj_proxy | 5.26e-07 | 6.68e-07 (**1.27× peor**) |
+
+- vs gate Owen @ eigh prod (2026-06-23): antes fixed-k Owen **0.953×** @ k=9826; ahora **1.19×** @ k=9942 con pipeline Cholesky
+- **Veredicto revisit:** **FAIL reconfirmado** — no grader A/B; Cholesky no revierte el cierre Sobol
+
+**Código:** Sobol en `scripts/` + `estimator_sobol_owen.py` (dev only) — **no** en prod.
+
+#### Symmetric einsum cov (`estimator._batch_gram`, 2026-06-23)
+
+[flopscope einsum guide](https://github.com/AIcrowd/flopscope/blob/main/website/content/docs/guides/einsum.mdx): `u.T @ u` cobra **2×** vs `fnp.einsum('ki,kj->ij', u, u, symmetry=…)`.
+
+| | matmul (`u.T @ u`) | symmetric einsum |
+|--|--:|--:|
+| cov FLOPs @ n=4913, w=256 | 644M | 323M |
+| k @ budget | 9826 | **9902** (+76) |
+| cov max \|diff\| vs matmul | — | **0** (idéntico) |
+
+- `whest validate`: OK
+- `whest run` mini subprocess (5 MLPs): adj **2.78e-07**, exit 0
+- adj_proxy estimado (1/k scaling): **0.992×** vs pre-fix — grader **3.206e-7** vs **3.357e-7** (**−4.5%**, better than local est)
+- **Veredicto:** PROMOTED + **grader confirmed** — new official best.
+
+#### Cholesky vs eigh whitening (`scripts/gate_cholesky_whiten.py`, 2026-06-23)
+
+[flopscope linalg guide](https://github.com/AIcrowd/flopscope/blob/main/website/content/docs/guides/linalg.mdx): `cholesky` ~**5.6M** vs `eigh` ~**151M** FLOPs; fold via `solve(L.T, W0)`.
+
+| | eigh (prod) | Cholesky A/B |
+|--|--:|--:|
+| fixed whiten FLOPs | 218M | 50M |
+| k @ budget | 9902 | 9942 (+40) |
+| full predict FLOPs | 42.10B | 42.10B (+1.5M — extra k domina) |
+| L0 max \|Δ\| vs eigh | — | **0.90** (float32 drift) |
+| paired MSE | 3.44e-06 | 3.35e-06 (**0.973×**) |
+| adj_proxy | 7.64e-07 | 7.49e-07 (**0.981×**) |
+| mini subprocess (3 MLPs) | 2.77e-07 | **2.43e-07** |
+
+- `whest validate` en `estimator_cholesky_whiten.py`: OK
+- **Gate adj (umbral PASS &lt;0.97×):** FAIL @ paired proxy (0.981×)
+- **Mini subprocess** favorece Cholesky (~12%) — alta varianza vs public 50 MLPs
+- **Veredicto:** **PROMOTED on public grader** (sub 311961 **3.136e-7**) — merge Cholesky into prod `estimator.py`.
+
+#### Unscented Transform (`estimator_ut.py`, `scripts/gate_ut_vs_prod.py`, 2026-06-23)
+
+**Hypothesis:** propagate `x ~ N(0,I)` with 2n+1 sigma points per ReLU layer (UT /
+sigma-point filter) instead of MC — cheaper FLOPs, analytic closure.
+
+**Implementation:** `estimator_ut.py` — fixed spread `n+λ=3`, **uniform weights**
+`1/(2n+1)` (standard UT central weights are ≈−84 at n=256 and blow up Σ); PSD clip +
+cov rescale; returns all layer UT means. Input **without** prod whitening (matches
+grader truth definition). `whest validate`: OK.
+
+| | prod MC | UT |
+|--|--:|--:|
+| predict FLOPs | 42.1B | 16.3B (**0.39×**) |
+| wall predict | ~188 ms | ~556 ms |
+| paired final MSE (5 seeds × 8 batches) | **3.64e-06** | **1.20e+00** (~3×10⁵× worse) |
+| adj_proxy | **8.15e-07** | 3.16e-01 |
+
+Per-layer UT MSE vs MC truth (8 seeds): L0≈0.25, L31≈**1.19** — error O(1) on
+activations (~variance scale), not O(10⁻⁶) like prod.
+
+**Hybrid UT-after-MC (conceptual):** MC already carries each trajectory L0→L31;
+UT on `(μ_n, Σ_n)` of the batch is telescoping + Gaussian closure (see L20→31
++284% table) — not pursued as code.
+
+**Veredict — CLOSED.** UT standalone (and UT-on-tail after MC) not viable at
+depth=32; same bucket as covprop / telescoping. Artifacts kept for gate replay only.
 
 ### whest run wall-time check (2026-06-21, option B)
 
@@ -221,9 +559,11 @@ for submit unless a future public A/B shows gain.
 ## Current production config (`estimator.py`)
 
 ```
-Method:     gaussian-antithetic + whitened MC
-Fraction:   0.155  (k≈9409; ~15.5% util)
-Graded best: **3.520e-7**
+Method:     L0 radial IS tilt + gaussian-antithetic + fold-Cholesky whiten
+            (_sample_radial_antithetic + _radial_is_weights + weighted mean)
+Fraction:   0.155  (k≈9942; ~15.75% util)
+Graded best: **3.107e-7** (public split, 2026-06-23)
+Prev best:   3.133e-7 (plain mean, sub 311962)
 ```
 
 ### Final-layer K=3 cumulant extrap (2026-06-21, local)
@@ -707,11 +1047,292 @@ beat production whiten+antithetic?
 
 ---
 
+### Filtered PCA / CKM22 (`scripts/diag_filtered_pca.py`)
+
+CS224 lec10 / Chen-Klivans-Meka: learn relevant input subspace via
+`M_h = E[1[|F(x)|≥τ] · (xxᵀ−I)]` with `F(x)=‖z_L‖₂`, then sample antithetic in top‑r
+eigen-directions (rank 4).
+
+10 seeds, k=4096, 28 batches; pilot=512, oracle=4096.
+
+| estimator | mean MSE | vs prod |
+|-----------|----------|--------:|
+| **prod (fold-whiten+anti)** | **6.870e-06** | **1.000×** |
+| plain_pca (no filter, Attempt 1) | 2.565e-05 | 3.73× worse |
+| fpca_pilot | 3.258e-05 | 4.74× worse |
+| fpca_pilot_whiten | 2.034e-05 | 2.96× worse |
+| fpca_oracle | 3.194e-05 | 4.65× worse |
+| fpca_oracle_aware | 2.366e-05 | 3.45× worse |
+
+- Top eigenvectors of `M_h` have **~random affinity** with CKM22 `span(W0)` (0.097) and
+  Jacobian active basis (0.107) — filter uses deep `F(x)`, not first-layer structure.
+- Filter pass rate ≈50% (τ = median |F|); structured sampling in filtered directions
+  **hurts** vs symmetric global whitening at layer 0.
+
+**Verdict — Filtered PCA CLOSED for mean estimation:** subspace recovery for *learning*
+does not transfer to lower-variance MC for *E[ReLU(z_L)]*.
+
+---
+
+### LHS vs production (`scripts/diag_lhs_vs_prod.py`)
+
+Latin Hypercube (fnp path, same as `estimator._lhs_normal`) vs Gaussian production.
+
+15 seeds, 24 batches @ k=4096; confirm @ k≈9826 on seeds 0–4.
+
+| config | mean MSE @ k=4096 | vs prod |
+|--------|------------------:|--------:|
+| **prod (Gauss+anti+fold-whiten)** | **7.239e-06** | **1.000×** |
+| **lhs_only** (LHS, no whiten) | 1.030e-05 | **1.423× worse** |
+| lhs_anti | 1.388e-05 | 1.918× worse |
+| lhs_prod (LHS+anti+fold-whiten) | 7.772e-06 | 1.074× worse (mean) |
+| gaussian_iid | 1.582e-05 | 2.185× worse |
+
+@ k≈9826 (5 seeds): prod 4.13e-6, lhs_only 1.30× worse, **lhs_prod 0.912×** (marginal win).
+
+- **LHS-only** clearly loses: stratification without whitening/anti is ~40% worse.
+- **LHS + production whitening** ties or slightly wins at production k on small subset but
+  loses on 15-seed mean @ k=4096; whitening already matches low-order moments QMC targets.
+- Consistent with prior grader note: keep `_SAMPLER="gaussian"`.
+
+**Verdict — LHS-only CLOSED; LHS+whiten marginal / not promoted.**
+
+---
+
+### LHS-prod @ max budget with R_m accounting (`scripts/bench_lhs_prod_budget.py`)
+
+**Pipeline order (literature + our stack):**
+
+1. LHS strata on `[0,1]^d` (independent marginals)
+2. `Φ⁻¹` → `N(0,I)` (Iman/Conover; SILHS steps 1–2)
+3. Antithetic `[u; -u]`
+4. Empirical batch fold-whiten @ W₀ (**after** LHS, not before)
+
+Whitening *before* LHS mixes dimensions and destroys stratification (Cholesky/correlation
+must come **after** independent LHS→normal — Deutsch 1998, OpenTURNS correlated-LHS docs).
+Our whitening is an unbiased batch moment correction on the integration domain `N(0,I)`;
+QMC already targets that domain, so LHS adds little once whitening is on.
+
+**Budget @ 272B, frac=0.155, λ=1e11:**
+
+| quantity | gaussian (prod) | lhs (R_m-adjusted) |
+|----------|----------------:|-------------------:|
+| k | **9826** | **4438** (−54.8%) |
+| configured ΔR | — | 0.23 s → **23.0e9** FLOP-equiv subtracted |
+| measured ΔR (sample @ k=9826) | 6.9 ms | 206.7 ms → **20.0e9** |
+
+15 seeds × 20 batches, paired vs prod:
+
+| config | k | mean MSE | adj_proxy (MSE×C_m/B) | vs prod MSE |
+|--------|--:|---------:|----------------------:|------------:|
+| **prod @ k_g** | 9826 | **3.583e-06** | **7.687e-07** | **1.000×** |
+| lhs_prod @ k_g (same k) | 9826 | 3.541e-06 | 1.047e-06 | 0.988× |
+| lhs_prod @ k_l (budget k) | 4438 | 6.635e-06 | 1.401e-06 | 1.852× |
+| lhs_wrong_order @ k_g | 9826 | 3.237e-06 | 9.575e-07 | 0.904× |
+
+- **Same k:** LHS-prod MSE ties/slightly wins (0.99×) but **adj_proxy 1.36× worse** — R_m
+  from ppf/argsort dominates any QMC gain.
+- **Budget-adjusted k:** half the samples → **1.85× MSE**, **1.82× adj_proxy** — not viable.
+- **Wrong order ablation** (whiten Gaussian then replace with LHS, no re-whiten before forward):
+  MSE 0.90× at same k but adj_proxy still 1.25×; fold-whiten in forward partially recovers.
+  Confirms order matters for theory; at production k the effect is drowned by R_m.
+
+**Verdict — LHS-prod CLOSED for grader submit.** Keep `_SAMPLER="gaussian"`. Code path
+ready (`_SAMPLER="lhs"`, `_sample_count(..., sampler="lhs")` subtracts λ·ΔR) for optional A/B.
+
+---
+
+### LHS R_m trim + production R_m audit (`bench_lhs_rm_trim.py`, `audit_prod_rm.py`)
+
+**Question:** can faster ppf (Acklam) + permutation-without-argsort bring LHS R_m to
+Gaussian levels before closing LHS?
+
+**LHS stage breakdown @ n=4913, width=256:**
+
+| stage | ms | note |
+|-------|---:|------|
+| strata build | 8 | cheap |
+| argsort (fnp) | 69 | replaceable |
+| perm cols (numpy) | 18 | 3.8× faster — **not grader-safe** |
+| ppf flopscope | 66 | **dominant** |
+| ppf Acklam (numpy) | 35 | 2.4× faster — max\|Δ\|≈0.18 on z |
+| **lhs_current total** | **~199** | **38× gaussian (5 ms)** |
+| **lhs_ceiling (np perm+Acklam)** | **~81** | **15× gaussian — best-case engineering** |
+
+Even the **numpy ceiling** (infeasible on grader: pure numpy perm + Acklam) stays **15×**
+slower than `standard_normal`. At **same k=9826**, projected adj_proxy still **~1.4–1.6×
+worse** than prod (MSE 0.99× cannot compensate for +70–95 ms sample R_m). Permutation
+alone in fnp does not help (column-wise argsort same asymptotics as matrix argsort).
+
+**Production R_m audit @ k=9826:**
+
+| stage | ms | % wall | in F_m? |
+|-------|---:|-------:|---------|
+| sample_inputs | 8 | 5% | partial |
+| whiten_fold | 14 | 9% | yes (eigh tracked) |
+| hidden L1–L30 | 140 | **87%** | yes |
+| final+mean | 2 | 1% | yes |
+| pack zeros | 0 | 0% | free |
+
+- flopscope `ctx.residual_wall_time_s ≈ 0` — production path has **no hidden R_m** like LHS ppf.
+- `eigh` inside `_whiten_fold`: 5.4 ms wall, but **already counted in F_m** (151M FLOPs @ w=256).
+- What-if: halving sample R_m → **+94 samples (+1%)**; trimming eigh wall-time → **+94 samples** —
+  negligible vs leader ~31% variance gap.
+
+**Verdict — two different mechanisms:**
+
+1. **LHS:** real variance gain (~1% MSE) swamped by **avoidable-but-uncloseable** ppf R_m
+   (15× floor even with optimal engineering outside fnp).
+2. **Production / leader gap:** **not** the same failure mode. Prod has no large untracked
+   fixed cost; leader edge is likely **variance-per-FLOP** (method, frac, k tuning), not
+   eigh/sample overhead hiding in R_m.
+
+---
+
+### LHS-prod FINAL with corrections (`bench_lhs_prod_budget.py`, 2026-06-22)
+
+Implemented in `estimator.py`:
+- `_acklam_ppf` — fnp-only Acklam Φ⁻¹ (max\|Δ\|≈0.18 vs flopscope ppf)
+- `_lhs_normal_fast` — argsort + Acklam (`_SAMPLER="lhs_fast"`, grader-candidate)
+- `_lhs_normal_ceil` — numpy column perm + Acklam (`_SAMPLER="lhs_ceil"`, diagnostic)
+
+**Measured @ k=9826 (15 seeds × 20 batches):**
+
+| sampler | sample ms | ΔR vs prod | k_budget | MSE @ k_g | adj @ k_g |
+|---------|----------:|-----------:|---------:|----------:|----------:|
+| **prod** | 7.5 | — | 9826 | **3.464e-06** | **7.145e-07 (1.00×)** |
+| lhs_prod | 205.8 | +198 ms | 4438 | 3.314e-06 (0.96×) | 9.119e-07 (**1.28×**) |
+| **lhs_fast** | 128.5 | +121 ms | 8068 | 3.335e-06 (0.96×) | 8.485e-07 (**1.19×**) |
+| **lhs_ceil** | 77.4 | +70 ms | 8888 | **3.168e-06 (0.92×)** | 7.401e-07 (**1.04×**) |
+
+@ budget-adjusted k: lhs_fast 1.23× adj, lhs_ceil 1.11× adj — both still lose.
+
+- **Acklam fnp** saves **77 ms** sample vs lhs_prod (38% faster) but remains **16×** gaussian.
+- **numpy perm ceiling** best case: **8.5% lower MSE** at same k, adj **1.04×** — closest but
+  **fails 3% promotion gate** and is **not grader-safe** (numpy perm outside flopscope).
+- **Verdict unchanged:** keep `_SAMPLER="gaussian"`. LHS statistically real, engineering
+  ceiling insufficient for submit.
+
+---
+
+### Antithetic vs LHS — elección excluyente (2026-06-22)
+
+**Pregunta:** si solo puedes tener whitening + **una** técnica de reducción de varianza,
+¿antithetic o LHS? ¿Qué pasa si quitas antithetic?
+
+Setup: k=9826, width=256, depth=32. Whitening siempre activo. Sin anti → `_whiten` +
+matmul W₀; con anti → `_whiten_fold` + `[u;−u]`. LHS usa `lhs_fast` (Acklam fnp).
+
+**Quitar antithetic (Gaussian):**
+
+| config | MSE vs prod | adj vs prod | sample ms |
+|--------|------------:|------------:|----------:|
+| **gauss + anti + whiten (prod)** | 1.00× | **1.00×** | 9.8 |
+| gauss + whiten, sin anti | 1.18× peor | 1.22× peor | 21.2 |
+
+Grader confirma: anti+white **3.642e-7** vs white-only **4.136e-7** (−12% con antithetic).
+
+**Elección excluyente (whitening fijo, solo una VR extra):**
+
+| elección | MSE vs prod | adj vs prod | sample ms |
+|----------|------------:|------------:|----------:|
+| **Gaussian + antithetic** ✓ | 1.00× | **1.00×** | ~10 |
+| LHS + antithetic | 1.14× peor | 1.47× peor | ~134 |
+| Gaussian sin antithetic | 1.18× peor | 1.22× peor | ~21 |
+| LHS sin antithetic | 1.19× peor | 1.94× peor | ~279 |
+
+**Por qué no son intercambiables:**
+
+- **Antithetic:** simetría exacta `[u;−u]` → media 0; encaja con fold-whiten + half-cov;
+  costo ~0 (concatenar signos).
+- **LHS:** estratifica marginales; whitening ya fuerza mean=0 y cov=I en el batch → poca
+  ganancia extra; costo alto (ppf/argsort R_m).
+
+**Regla práctica:** whitening (imprescindible, ~2×) → antithetic (sí, +12–18%) → LHS (no).
+No quitar antithetic para poner LHS.
+
+**Verdict — antithetic >> LHS.** Mantener prod (`gaussian` + anti + fold-whiten).
+
+---
+
+### L0 cumulant / analytical prior gate (`scripts/diag_l0_prior.py`, 2026-06-22)
+
+**Pregunta:** ¿usar propagación analítica solo en L0 como prior del MC (L1–L31)?
+
+**Hermite en L0:** **no** en este gate — usamos K=1/K=2 (mean/cov prop):
+- `E[ReLU(N(μ,σ²))]` con Φ, φ (`examples/02`) = cierre **exacto de 1er momento** por neurona.
+- Cov-prop gain en ReLU (`examples/03`) = K=2 (Hermite completo solo hace falta para **skew conjunto** K=3 + diagram summation del paper).
+
+| config | MSE vs prod @ k=9826 |
+|--------|---------------------:|
+| **prod (whiten+anti MC)** | **1.000×** |
+| l0_cov_gauss (h0~N(μ,Σ) cov-prop L0 + MC) | **696× peor** |
+| l0_mean_diag (h0 diagonal mean-prop + MC) | **649× peor** |
+| cv_meanprop (blend → mean-prop final) | **373× peor** |
+
+L0 **mean** analítico vs truth (solo capa 0, sin whitening): MSE ≈ **7.8×10⁻⁵** (razonable).
+Fallo al usarlo como prior: el híbrido **salta whitening + x@W0** y trata h0 como Gaussiana post-ReLU;
+la post-ReLU **no es Gaussiana**; el target es L31, no L0.
+
+**Verdict — L0 prior CLOSED.** Hermite/K=3 en L0 no cambiaría esto si K=2 Gaussiano ya colapsa.
+
+---
+
+### eigh FLOP coefficient bug + prod R_m audit (`scripts/diag_eigh_flops.py`, 2026-06-22)
+
+**Hallazgo:** `_sample_count` usaba `151M` @ w=256 (≈ correcto) pero `1.51·w³` en el
+`else` — **~6× bajo** vs flopscope real (`9·w³`, Golub & Van Loan).
+
+| width | flopscope eigh | 9·w³ | old 1.51·w³ (bug) |
+|------:|---------------:|-----:|------------------:|
+| 128 | 18.9M | 18.9M | **3.2M** |
+| 256 | 151.0M | 151.0M | 25.3M |
+| 512 | 1208M | 1208M | 203M |
+
+**Fix:** `_EIGH_FLOP_COEF = 9.0`, `_eigh_flops(width) = int(9·w³)` en `estimator.py`.
+@ w=256 competition: **k sin cambio (9826)** — 151M vs 150_994_944 redondea igual.
+
+**¿Varía width en el grader?** Phase-1 eval es **fijo 256×32** (`docs/how-to/use-evaluation-datasets.md`).
+El bug era **inocuo para submit actual**; corregido por si width varía en validación local.
+
+**Prod R_m (Gaussian path @ k=9826):**
+
+| métrica | valor |
+|---------|------:|
+| `ctx.residual_wall_time_s` (predict completo) | **0.00 ms** |
+| `ctx.residual` (`_whiten_fold` / eigh) | **0.00 ms** |
+| eigh wall-time (fnp) @ w=256 | ~4.9 ms — **dentro de F_m**, no R_m oculto |
+| LHS ppf (contraste) | ~200 ms **fuera** de F_m |
+
+**Conclusión:** el coeficiente `1.51` era un bug real pero no explica el gap del líder
+(en w=256 no corría). Prod no tiene fuga R_m tipo LHS en eigh; el líder sigue siendo
+varianza/k/frac, no overhead LAPACK invisible.
+
+**R_m riguroso (mismo protocolo que LHS, `scripts/diag_eigh_rm.py` @ k=9826):**
+
+| stage | wall ms | F_m | ctx.residual | wall / (F_m/λ) |
+|-------|--------:|----:|-------------:|---------------:|
+| gaussian sample | 6.7 | 21M | **0** | ~3× |
+| **eigh only** | **4.9** | **151M** | **0** | **~3×** |
+| _whiten_fold | 9.8 | 2150M | **0** | ~5× |
+| full predict | 145 | 42.1G | **0** | ~0× (matmul-bound) |
+| lhs_fast sample (contraste) | 133 | 113M | **0** | **~117×** |
+
+- flopscope `ctx.residual_wall_time_s = 0` para eigh y prod — **no hay R_m oculto** que
+  `_sample_count` ignore (a diferencia de LHS, donde wall/F_m ratio ~117× en sample).
+- eigh tiene ~5 ms wall pero **151M FLOPs ya en F_m** (`_eigh_flops` = 9·w³); el grader
+  lo descuenta del budget analítico, no como residual.
+- **k=9826 no está silenciosamente reducido** por eigh; la pregunta del líder queda cerrada
+  en esta dirección.
+
+---
+
 ## Next experiments to try (prioritized)
 
 1. **Leader's ~31% lower per-sample variance** — shrinkage α=0.01 gives only ~3.5% locally; GC CV closed; still unexplained.
 2. Optional grader A/B: **α=0.01 shrinkage whitening** at frac=0.155 (low risk, small upside).
-3. Keep production baseline fixed unless a new method beats paired adjusted proxy on >=20 seeds by ≥5%.
+3. **Tail MLPs** (e.g. michael-byrd 8.06e-7 worst) — per-MLP diagnostics; L0 IS helped mean but spread remains ~13× best/worst.
+4. Keep **L0 radial IS** baseline unless a new method beats paired adjusted proxy on ≥20 seeds by ≥5% **and** grader public confirms.
 
 ---
 
@@ -719,6 +1340,30 @@ beat production whiten+antithetic?
 
 | Date | Change |
 |------|--------|
+| 2026-06-23 | Radial hybrid gate @ 50 seeds: **10% i.i.d. mix 1.091×** vs is_3 (19 win / 25 lose) — CLOSED |
+| 2026-06-23 | Radial strata gate @ **50 seeds**: is_5 **1.079×** vs is_3 (14 win / 27 lose) — CLOSED |
+| 2026-06-23 | **Grader public: post_l0 3.473e-7** — regression vs plain prod; reverted to plain then superseded by radial IS |
+| 2026-06-23 | Layer particles gate (`gate_layer_particles.py`): smc_l0_tilt 0.873× MSE; pivot SMC 0% resample — CLOSED; gain = L0 IS only |
+| 2026-06-23 | post_l0 low-k diag (`diag_post_l0_low_k.py`): no win even at k≪prod — post-strat CLOSED |
+| 2026-06-23 | whest local seed=42: radial fnp 1.47× worse adj (10 MLPs) — did **not** predict public; 50-MLP grader reversed |
+| 2026-06-23 | Cumulant switch gate (`gate_cumulant_switch.py`): cov_head→MC CLOSED (39×); mc_head→cov best 1.41× @ L30 |
+| 2026-06-23 | Norm strat gate (`gate_strat_norm.py`): BN/L12 CLOSED; radial_l0 0.873× MSE local @ fixed k — **grader confirmed** |
+| 2026-06-23 | Diagonal whiten gate CLOSED: +88 k but 1.8× MSE @ fixed k |
+| 2026-06-23 | Sobol revisit post-Cholesky: Owen adj **1.27×** @ k_owen=8880; fixed-k MSE **1.19×** — CLOSED reconfirmado |
+| 2026-06-23 | **Grader public: prod single-file 3.133e-7** (sub 311962) — Cholesky merged into `estimator.py` |
+| 2026-06-23 | **Grader public: Cholesky whiten 3.136e-7** (sub 311961) — folder A/B |
+| 2026-06-23 | Cholesky whiten gate: paired adj 0.981× (FAIL &lt;0.97); mini 2.43e-7 — public A/B confirmed win |
+| 2026-06-23 | **Grader public: sym-einsum cov 3.206e-7** — new official best (−4.5% vs 3.357e-7); k≈9902 |
+| 2026-06-23 | Symmetric einsum cov (`_batch_gram`): k 9826→9902 (+76), cov FLOPs ~50%, adj ~0.8% est — PROMOTED prod |
+| 2026-06-23 | Owen scipy packaged gate (`gate_sobol_owen_package.py`): validate OK; adj **1.23×** vs prod @ k_owen=8772 (R_m+k trim) — CLOSED; keep gaussian |
+| 2026-06-23 | Full Sobol ablation (`diag_sobol_ablation.py`): ties prod @ fixed k (0.999× ladder) but adj **1.20×** @ k=9826 — CLOSED; keep gaussian |
+| 2026-06-22 | L0 prior gate: cov/mean-prop L0 + MC 650–700× worse than prod; Hermite/K=3 not needed to close |
+| 2026-06-22 | Antithetic vs LHS (excluyente): anti +12–18%, LHS 1.47× adj peor @ k_g — mantener anti, no LHS |
+| 2026-06-22 | LHS FINAL w/ corrections: lhs_fast adj 1.19×, lhs_ceil (numpy) adj 1.04× @ k_g — gate FAIL, keep gaussian |
+| 2026-06-21 | LHS R_m trim: ppf dominates; numpy ceiling still 15× gaussian; prod audit: R_m≈0, 87% matmul — leader gap not R_m |
+| 2026-06-21 | LHS-prod budget bench: k_lhs=4438 vs k_g=9826; adj_proxy 1.36× worse @ same k, 1.82× @ budget k; order LHS→anti→whiten confirmed — CLOSED |
+| 2026-06-21 | LHS vs prod (`diag_lhs_vs_prod.py`): lhs_only 1.42× worse; lhs_prod 1.07× @ k=4096, 0.91× on 5 seeds @ k=9826 — LHS-only CLOSED |
+| 2026-06-21 | Filtered PCA (CKM22) gate: M_h eigen-sampling 3–5× worse than prod; aff≈0.10 vs W0/Jacobian — CLOSED |
 | 2026-06-21 | Steps A&B (`diag_variance_ab.py`): shrinkage α=0.01 → 0.965× MSE (marginal); GC CV ρ²=0.59 but β→1, zero win — CLOSED |
 | 2026-06-21 | Fine frac sweep: local best frac=0.150 (−1.4% adj vs 0.155); pipeline audit: fold=whiten paths, no V bug |
 | 2026-06-21 | Active-subspace oracle gate (10 seeds): oracle input U is 3.6× worse than prod; pilot/oracle aff=0.964 but no variance win; direction CLOSED |

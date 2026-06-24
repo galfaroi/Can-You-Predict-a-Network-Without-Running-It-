@@ -1,0 +1,3 @@
+# Participant deps for folder-mode submissions (whest package --estimator .).
+# Required by estimator_sobol_owen.py only; production estimator.py does not import scipy.
+scipy>=1.11.0
