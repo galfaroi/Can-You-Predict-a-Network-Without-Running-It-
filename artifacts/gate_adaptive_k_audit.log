@@ -1,0 +1,55 @@
+================================================================================================
+Adaptive-K AUDIT gate (submit-exact + hold-out cal)
+================================================================================================
+eval seeds=0..19  cal=200..239
+PASS adj ≤ 0.97× prod_submit_exact
+
+  cal    holdout_tercile_adj: cut=40.43  top33% easy  ranker=entropy
+  cal  holdout_top15_frac012: cut=43.48  top15% easy  ranker=entropy
+  cal  holdout_top10_frac012: cut=44.03  top10% easy  ranker=entropy
+  cal  holdout_top15_frac013: cut=43.48  top15% easy  ranker=entropy
+  cal    holdout_ynorm_top15: cut=6.413  top15% easy  ranker=y_norm
+
+  old_gate vs submit bucket agreement (eval seeds, leaky cal): 16/20
+
+                       arm         MSE    MSE/p         adj    adj/p  easy%
+----------------------------------------------------------------------------------------
+         prod_submit_exact   3.731e-06   1.000x   5.782e-07   1.000x   0.0
+           rejected_submit   4.491e-06   1.204x   6.016e-07   1.040x  35.0
+       holdout_tercile_adj   3.110e-06   0.834x   4.181e-07   0.723x  30.0 *
+     holdout_top15_frac012   3.158e-06   0.847x   4.895e-07   0.847x   0.0 (no easy — inactive)
+     holdout_top10_frac012   3.158e-06   0.847x   4.895e-07   0.847x   0.0 (no easy — inactive)
+     holdout_top15_frac013   3.158e-06   0.847x   4.895e-07   0.847x   0.0 (no easy — inactive)
+       holdout_ynorm_top15   3.183e-06   0.853x   4.933e-07   0.853x   0.0 (no easy — inactive)
+
+--- Per-seed: prod vs holdout_top15_frac012 ---
+ seed    prod_mse    cons_mse   ratio  easy
+    0   2.130e-06   2.541e-06   1.19x     N
+    1   3.891e-06   2.725e-06   0.70x     N
+    2   3.979e-06   4.403e-06   1.11x     N
+    3   1.306e-06   2.418e-06   1.85x     N
+    4   2.976e-06   6.804e-06   2.29x     N
+    5   1.179e-05   1.983e-06   0.17x     N
+    6   2.776e-06   5.584e-06   2.01x     N
+    7   3.012e-06   1.498e-06   0.50x     N
+    8   1.893e-06   4.502e-06   2.38x     N
+    9   7.811e-07   5.629e-07   0.72x     N
+   10   1.522e-06   1.080e-06   0.71x     N
+   11   3.468e-06   4.567e-06   1.32x     N
+   12   7.390e-07   2.281e-06   3.09x     N
+   13   1.860e-06   4.336e-06   2.33x     N
+   14   1.497e-05   2.266e-06   0.15x     N
+   15   3.278e-06   2.399e-06   0.73x     N
+   16   5.325e-06   5.077e-06   0.95x     N
+   17   4.422e-06   2.122e-06   0.48x     N
+   18   2.293e-06   4.939e-06   2.15x     N
+   19   2.204e-06   1.080e-06   0.49x     N
+
+Elapsed 42.3s
+
+================================================================================================
+VERDICT
+================================================================================================
+  rejected_submit replay: adj 1.040× prod
+  holdout_top15_frac012:  adj 0.847× prod
+  PASS (≤0.97×): holdout_tercile_adj

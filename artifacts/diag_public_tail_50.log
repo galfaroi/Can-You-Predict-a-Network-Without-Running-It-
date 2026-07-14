@@ -1,0 +1,51 @@
+========================================================================================
+Dataset build_mlp proxy  frac=0.155  k=9942  util≈2.7361  n=50
+========================================================================================
+adj mean=9.037e-06  p25=6.595e-06  p75=1.104e-05  worst=2.067e-05  best=2.652e-06
+tail n=13 (adj≥p75)  head n=13 (adj≤p25)
+
+      metric    tail mean    head mean  tail/head
+--------------------------------------------------
+         mse    5.040e-06    1.832e-06      2.751x
+       ess_n    1.000e+00    1.000e+00      1.000x
+       w_max    1.000e+00    1.000e+00      1.000x
+    tert_imb    0.000e+00    0.000e+00        nanx
+    cov_cond    2.478e+00    2.484e+00      0.998x
+      w0_fro    2.261e+01    2.263e+01      0.999x
+   truth_var    1.131e+00    3.489e-01      3.241x
+
+Correlations with adj (all MLPs):
+           mse: pearson=+1.000  spearman=+1.000
+         ess_n: pearson=+nan  spearman=+nan
+         w_max: pearson=+nan  spearman=+nan
+      tert_imb: pearson=+nan  spearman=+nan
+      cov_cond: pearson=-0.296  spearman=-0.276
+        w0_fro: pearson=-0.043  spearman=-0.081
+     truth_var: pearson=+0.623  spearman=+0.745
+
+Worst 8 by adj:
+             label     seed          adj          mse    ess_n     tert     cond
+      build_mlp-37       37    2.067e-05    7.555e-06    1.000    0.000      2.5
+      build_mlp-14       14    1.598e-05    5.840e-06    1.000    0.000      2.5
+      build_mlp-40       40    1.527e-05    5.580e-06    1.000    0.000      2.5
+      build_mlp-26       26    1.428e-05    5.221e-06    1.000    0.000      2.5
+      build_mlp-42       42    1.423e-05    5.200e-06    1.000    0.000      2.5
+      build_mlp-49       49    1.405e-05    5.137e-06    1.000    0.000      2.5
+      build_mlp-22       22    1.397e-05    5.107e-06    1.000    0.000      2.5
+       build_mlp-0        0    1.252e-05    4.575e-06    1.000    0.000      2.5
+
+Best 5 by adj:
+      build_mlp-39       39    2.652e-06    9.693e-07    1.000    0.000      2.5
+      build_mlp-21       21    3.287e-06    1.201e-06    1.000    0.000      2.5
+       build_mlp-9        9    3.330e-06    1.217e-06    1.000    0.000      2.5
+      build_mlp-46       46    4.679e-06    1.710e-06    1.000    0.000      2.5
+      build_mlp-30       30    4.822e-06    1.762e-06    1.000    0.000      2.5
+
+Known public MLP name → estimator seed (from faker naming):
+  joshua-roberts: 44423
+  elizabeth-james: 48629
+  michael-byrd: 85030
+  sheila-palmer: 93874
+
+Note: build_mlp(seed) weights ≠ grader public weights for named MLPs.
+Re-run with --dataset aicrowd/arc-whestbench-public-2026 for exact names.

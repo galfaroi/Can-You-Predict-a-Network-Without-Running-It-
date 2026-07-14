@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/scripts/gate_ab_local.py", line 115, in <module>
+    raise SystemExit(main())
+  File "/Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/scripts/gate_ab_local.py", line 89, in main
+    run_arm(
+  File "/Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/scripts/gate_ab_local.py", line 60, in run_arm
+    data = json.loads(raw[i:])
+  File "/Users/germanalfaro/.local/share/uv/python/cpython-3.10.19-macos-aarch64-none/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/Users/germanalfaro/.local/share/uv/python/cpython-3.10.19-macos-aarch64-none/lib/python3.10/json/decoder.py", line 340, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 2647 column 1 (char 107321)

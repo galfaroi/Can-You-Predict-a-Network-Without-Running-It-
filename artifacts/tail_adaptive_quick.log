@@ -1,0 +1,18 @@
+========================================================================================
+Tail-adaptive gate  k=9942  seeds=8  batches=10
+========================================================================================
+                             arm     mean_adj   vs prod    worst_adj        W/T/L
+----------------------------------------------------------------------------------------
+                            prod    5.095e-06     1.000x    7.917e-06   0/  8/  0
+                 hybrid10_global    6.043e-06     1.186x    1.064e-05   2/  1/  5
+               shrink_adapt_cond    5.022e-06     0.986x    7.997e-06   3/  3/  2
+             hybrid_if_yvar>0.85    5.644e-06     1.108x    9.045e-06   1/  4/  3
+              hybrid_if_w0fro>23    5.095e-06     1.000x    7.917e-06   0/  8/  0
+             hybrid_if_cond>2.55    5.095e-06     1.000x    7.917e-06   0/  8/  0
+     oracle_hybrid_truthvar>0.55    6.043e-06     1.186x    1.064e-05   2/  1/  5
+     oracle_hybrid_truthvar>0.35    6.043e-06     1.186x    1.064e-05   2/  1/  5
+
+Best non-prod: shrink_adapt_cond 0.986x
+FAIL — no deployable arm beats prod aggregate
+
+Oracle ceiling (truth_var>0.55 → hybrid): mean 1.186x, worst 1.344x vs prod worst

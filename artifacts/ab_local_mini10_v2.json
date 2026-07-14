@@ -1,0 +1,50 @@
+Running prod seed=42 ...
+Running shrink seed=42 ...
+Running matmul_cov seed=42 ...
+[
+  {
+    "arm": "prod",
+    "seed": 42,
+    "adjusted": 5.350380743071552e-07,
+    "final_mse": 3.3514187180117006e-06,
+    "multiplier": 0.15975746706614077,
+    "n_failed": 0,
+    "failure_breakdown": {
+      "budget_exhausted": 0,
+      "time_exhausted": 0,
+      "residual_wall_time_exhausted": 0,
+      "combined_budget_exhausted": 0,
+      "error": 0
+    }
+  },
+  {
+    "arm": "shrink",
+    "seed": 42,
+    "adjusted": 5.65384413923415e-07,
+    "final_mse": 3.5448190374154365e-06,
+    "multiplier": 0.1595143228732876,
+    "n_failed": 0,
+    "failure_breakdown": {
+      "budget_exhausted": 0,
+      "time_exhausted": 0,
+      "residual_wall_time_exhausted": 0,
+      "combined_budget_exhausted": 0,
+      "error": 0
+    }
+  },
+  {
+    "arm": "matmul_cov",
+    "seed": 42,
+    "adjusted": 3.581728104260188e-07,
+    "final_mse": 2.2329359126160853e-06,
+    "multiplier": 0.16072406307662232,
+    "n_failed": 0,
+    "failure_breakdown": {
+      "budget_exhausted": 0,
+      "time_exhausted": 0,
+      "residual_wall_time_exhausted": 0,
+      "combined_budget_exhausted": 0,
+      "error": 0
+    }
+  }
+]

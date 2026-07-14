@@ -1,0 +1,31 @@
+================================================================================================
+Hard-only upshift gate (submit-exact + hold-out tercile cal)
+================================================================================================
+eval=0..19  cal=200..239
+PASS adj ≤ 0.97× prod_current
+
+  hold-out tercile cuts: p33=38.48  p67=40.43  (prod _ENT_P67=40.43)
+  k@frac: easy=6338  mid=9870  hard020=12760
+
+                   arm         MSE    MSE/p         adj    adj/p   util%  e/m/h%
+------------------------------------------------------------------------------------------------
+          prod_current   4.280e-06   1.000x   5.767e-07   1.000x   13.8  30/70/0
+      adj_only_holdout   3.110e-06   0.727x   4.181e-07   0.725x   13.8  30/20/50 *
+       tercile_hard018   2.797e-06   0.654x   3.975e-07   0.689x   15.1  30/20/50 *
+       tercile_hard020   2.920e-06   0.682x   4.444e-07   0.771x   16.1  30/20/50 *
+       tercile_hard022   2.746e-06   0.642x   4.311e-07   0.747x   17.1  30/20/50 *
+         hard_only_020   2.968e-06   0.693x   5.158e-07   0.894x   17.7  0/50/50 *
+
+--- prod_current MSE by bucket (eval) ---
+  easy: n=6  mean MSE=5.252e-06
+  mid: n=14  mean MSE=3.864e-06
+  hard: (empty)
+
+Elapsed 27.8s
+
+================================================================================================
+VERDICT
+================================================================================================
+  PASS (≤0.97×): adj_only_holdout, tercile_hard018, tercile_hard020, tercile_hard022, hard_only_020
+  Best: tercile_hard018 @ adj 0.689× prod
+  → candidate for submit A/B if grader confirms (8× headroom on public)

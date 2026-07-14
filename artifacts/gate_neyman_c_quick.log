@@ -1,0 +1,22 @@
+========================================================================================
+Experiment C — Neyman radial allocation (no ReLU/PC projection risk)
+========================================================================================
+k_total=9942  k_pilot=994  k_main≈8948  ref_pairs=1500  seeds=3  batches=3
+χ² cuts S=3: [245.72547247 265.18912695]
+χ² cuts S=5: [236.78802992 249.65246546 261.10038204 274.82344058]
+
+--- S=3 stratum summary ---
+                   arm          MSE  MSE/prod          adj  adj/prod        worst
+          prod_equal_3    3.134e-06     1.000x    4.858e-07     1.000x    6.064e-06
+       oracle_neyman_3    4.875e-06     1.555x    7.556e-07     1.555x    9.890e-06
+       honest_neyman_3    4.871e-06     1.554x    7.552e-07     1.555x    9.899e-06
+         split_equal_3    4.978e-06     1.588x    6.946e-07     1.430x    1.151e-05
+  ref σ_h seed0: [0.1834, 0.1788, 0.1808]
+
+Elapsed 6.9s
+
+========================================================================================
+VERDICT (oracle must clear ≤0.90× mean MSE before honest promotion)
+========================================================================================
+S=3: oracle 1.555x  honest 1.554x  oracle wins 0/3
+  ORACLE FAIL — do not promote Neyman S=3 (incl. honest)

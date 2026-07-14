@@ -1,0 +1,61 @@
+========================================================================================
+Difficulty Prediction Study
+========================================================================================
+n_mlps=50  k=9942  batches=8  dataset=build_mlp proxy
+
+  5/50  build_mlp-4  mse=5.405e-06
+  10/50  build_mlp-9  mse=1.055e-06
+  15/50  build_mlp-14  mse=3.628e-06
+  20/50  build_mlp-19  mse=2.776e-06
+  25/50  build_mlp-24  mse=1.386e-06
+  30/50  build_mlp-29  mse=5.475e-06
+  35/50  build_mlp-34  mse=2.430e-06
+  40/50  build_mlp-39  mse=1.110e-06
+  45/50  build_mlp-44  mse=3.759e-06
+  50/50  build_mlp-49  mse=3.983e-06
+
+MSE range: 1.042e-06 .. 6.838e-06  (6.56×)
+Elapsed 162.4s
+
+--- Top univariate R² (log MSE) ---
+                     feature       R²     ρ_sp
+       oracle_truth_mean_abs    0.492   +0.682  ~
+                pilot_y_norm    0.477   +0.678  ~
+           oracle_truth_norm    0.473   +0.672  ~
+              pilot_h30_norm    0.448   +0.689  ~
+                 pilot_y_var    0.370   +0.685  ~
+            oracle_truth_var    0.359   +0.679  ~
+               pilot_h30_var    0.350   +0.691  ~
+              actL8_mean_abs    0.312   +0.550  ~
+               actL8_lam3_tr    0.279   +0.571  ~
+               actL8_var_act    0.261   +0.551  ~
+        compress_ratio_L8_L0    0.247   -0.563   
+           actL8_stable_rank    0.244   -0.561   
+          actL8_entropy_rank    0.240   -0.559   
+               actL8_lam1_tr    0.227   +0.509   
+           actL8_frac_active    0.207   +0.401   
+               actL4_lam1_tr    0.093   +0.407   
+                      w0_fro    0.073   -0.260   
+                      w8_fro    0.070   +0.206   
+               actL4_lam3_tr    0.059   +0.356   
+           actL4_frac_active    0.057   +0.319   
+
+--- Multivariate ridge LOOCV R² (log MSE) ---
+              pilot_prod: R²= 0.486  α=0.1  d=5 ~ weak
+       early_compression: R²= 0.342  α=10  d=30 ~ weak
+         weight_spectrum: R²=-0.035  α=100  d=22
+                  oracle: R²= 0.507  α=0.1  d=3 ★ STRONG
+          deployable_all: R²= 0.403  α=100  d=57 ~ weak
+    all_including_oracle: R²= 0.474  α=0.0001  d=60 ~ weak
+
+--- Per-MLP k-policy simulation (MSE ∝ 1/k, tercile split) ---
+  oracle truth_var:  uniform=3.383e-06  policy=3.328e-06  Δ=+1.6%
+  predicted (pilot_prod):  policy=3.338e-06  Δ=+1.3%
+  binary pilot_cov_cond:  policy=3.429e-06  Δ=-1.4%  (p30=210338.2, p70=2714169.1)
+
+========================================================================================
+VERDICT
+========================================================================================
+  WEAK — deployable LOOCV R²=0.486 (pilot_prod). Binary policy maybe; fine control unlikely.
+
+Wrote /Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/artifacts/difficulty_study.json

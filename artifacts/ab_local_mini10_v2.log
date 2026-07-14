@@ -1,0 +1,5 @@
+
+=== mean adjusted vs prod ===
+  matmul_cov    adj=3.582e-07  ratio=0.6694x  (n=1)
+  prod          adj=5.350e-07  ratio=1.0000x  (n=1)
+  shrink        adj=5.654e-07  ratio=1.0567x  (n=1)

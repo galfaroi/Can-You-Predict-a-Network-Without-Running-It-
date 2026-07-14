@@ -1,0 +1,55 @@
+========================================================================================
+Dataset build_mlp proxy  frac=0.155  k=9942  util≈3.4479  n=4
+========================================================================================
+adj mean=1.152e-05  p25=8.095e-06  p75=1.353e-05  worst=2.124e-05  best=4.649e-06
+tail n=1 (adj≥p75)  head n=1 (adj≤p25)
+
+      metric    tail mean    head mean  tail/head
+--------------------------------------------------
+         mse    6.161e-06    1.348e-06      4.569x
+       ess_n    1.000e+00    1.000e+00      1.000x
+       w_max    1.000e+00    1.000e+00      1.000x
+    tert_imb    0.000e+00    0.000e+00        nanx
+    cov_cond    2.493e+00    2.472e+00      1.009x
+      w0_fro    2.256e+01    2.265e+01      0.996x
+   truth_var    8.578e-01    2.212e-01      3.879x
+
+Correlations with adj (all MLPs):
+           mse: pearson=+1.000  spearman=+1.000
+         ess_n: pearson=+nan  spearman=+nan
+         w_max: pearson=+nan  spearman=+nan
+      tert_imb: pearson=+nan  spearman=+nan
+      cov_cond: pearson=+0.987  spearman=+1.000
+        w0_fro: pearson=-0.729  spearman=-0.800
+     truth_var: pearson=+0.962  spearman=+1.000
+
+Worst 8 by adj:
+             label     seed          adj          mse    ess_n     tert     cond
+     sheila-palmer    93874    2.124e-05    6.161e-06    1.000    0.000      2.5
+      michael-byrd    85030    1.095e-05    3.177e-06    1.000    0.000      2.5
+    joshua-roberts    44423    9.244e-06    2.681e-06    1.000    0.000      2.5
+   elizabeth-james    48629    4.649e-06    1.348e-06    1.000    0.000      2.5
+
+Best 5 by adj:
+   elizabeth-james    48629    4.649e-06    1.348e-06    1.000    0.000      2.5
+    joshua-roberts    44423    9.244e-06    2.681e-06    1.000    0.000      2.5
+      michael-byrd    85030    1.095e-05    3.177e-06    1.000    0.000      2.5
+     sheila-palmer    93874    2.124e-05    6.161e-06    1.000    0.000      2.5
+
+Known public names (build_mlp @ seed — weights may differ from HF public):
+  cohort median adj=1.010e-05  n=4  frac=0.155
+
+              name     seed          adj   vs med    truth_var cov_cond
+     sheila-palmer    93874    2.124e-05     2.10x    8.578e-01      2.5
+      michael-byrd    85030    1.095e-05     1.08x    5.317e-01      2.5
+    joshua-roberts    44423    9.244e-06     0.92x    2.722e-01      2.5
+   elizabeth-james    48629    4.649e-06     0.46x    2.212e-01      2.5
+
+Known public MLP name → estimator seed (from faker naming):
+  joshua-roberts: 44423
+  elizabeth-james: 48629
+  michael-byrd: 85030
+  sheila-palmer: 93874
+
+Note: build_mlp(seed) weights ≠ grader public weights for named MLPs.
+Re-run with --dataset aicrowd/arc-whestbench-public-2026 for exact names.

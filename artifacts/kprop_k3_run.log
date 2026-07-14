@@ -1,0 +1,21 @@
+============================================================================================
+kprop raw-MSE benchmark @ 256x32  (ReLU on all layers, E[relu(Z_D)])
+============================================================================================
+seeds=[0]  k_max=[3]  truth_N=400,000  mc_k=9942
+bar to beat: prod raw final-layer MSE ~ 2.26e-06
+
+seed 0: truth 22.2s  |mu|_mean=0.7587  truth_floor~4.64e-08  MC@k=9942 MSE=2.308e-06
+    k_max=3: FAILED after 12.0s -> NotImplementedError: You shouldn't need to do this (materializing the FactoredTensor is too slow). If you need this for testing, use zero_repeated(FT.to_tensor()).
+
+============================================================================================
+SUMMARY (mean over seeds)
+============================================================================================
+  naive MC @ k=9942: raw MSE 2.308e-06
+  truth self-noise floor: ~4.64e-08 (need kprop >> this to trust)
+  prod (whitened+radial IS) raw MSE bar: 2.26e-06
+
+   k_max      raw MSE     vs MC   vs prod  time/seed
+  ----------------------------------------------------
+       3     (failed)
+
+Next: if any k_max raw MSE < ~5e-7, refine truth (N=1e8) + measure flopscope cost.

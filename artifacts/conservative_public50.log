@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "error": {
+    "stage": "run",
+    "code": "SCORING_RUNTIME_ERROR",
+    "message": "403 Forbidden"
+  },
+  "whestbench_version": "0.12.0rc0"
+}

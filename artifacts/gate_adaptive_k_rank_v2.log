@@ -1,0 +1,38 @@
+============================================================================================
+Adaptive K by empirical rank (easy / mid / hard)
+============================================================================================
+frac mse-policy: easy=0.1 mid=0.155 hard=0.2  |  adj-policy: easy=0.1 mid/hard=0.155
+pilot_k=256  probe_k=256
+eval seeds=0..19  cal=0..19  batches=20
+k@frac: easy=6410  mid=9942  hard_mse=12832  hard_adj=9942
+
+  cal  oracle_tv: p33=0.6106  p67=0.925
+  cal     y_norm: p33=11.1  p67=13.41
+  cal   h30_norm: p33=10.57  p67=13.89
+  cal     ent_l8: p33=37.57  p67=40.07
+
+                       arm         MSE    MSE/p         adj    adj/p    wins  bucket%
+----------------------------------------------------------------------------------------------------
+                prod_fixed   3.628e-06   1.000x   5.624e-07   1.000x   0/20  e0/m100/h0
+             oracle_tv_mse   3.694e-06   1.018x   5.595e-07   0.995x   8/20  e35/m30/h35
+             oracle_tv_adj   3.946e-06   1.088x   5.412e-07   0.962x   5/20  e35/m30/h35 *
+          honest_ynorm_mse   3.874e-06   1.068x   5.848e-07   1.040x   9/20  e34/m32/h34
+          honest_ynorm_adj   4.197e-06   1.157x   5.761e-07   1.024x  10/20  e34/m32/h34
+            honest_h30_adj   4.202e-06   1.158x   5.800e-07   1.031x  10/20  e35/m31/h34
+            honest_ent_adj   3.856e-06   1.063x   5.179e-07   0.921x  12/20  e34/m29/h37 *
+
+--- Prod MSE by oracle truth_var tercile (eval seeds) ---
+  easy: n_mlp=7  mean MSE=2.752e-06
+  mid: n_mlp=6  mean MSE=3.784e-06
+  hard: n_mlp=7  mean MSE=4.371e-06
+
+Elapsed 484.3s
+
+============================================================================================
+VERDICT
+============================================================================================
+  Oracle mse-policy (hard→0.20): adj 0.995× prod
+  Oracle adj-policy (only downshift easy): adj 0.962× prod
+  Best honest: honest_ent_adj @ adj 0.921× prod
+  oracle_tv_adj: PASS ≤0.97× — candidate for grader A/B
+  honest_ent_adj: PASS ≤0.97× — candidate for grader A/B

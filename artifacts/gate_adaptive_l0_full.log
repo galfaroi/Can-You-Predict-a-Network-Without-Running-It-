@@ -1,0 +1,32 @@
+============================================================================================
+Adaptive L0 gate — per-MLP honest clues vs static prod radial IS
+============================================================================================
+k=9942  prod F/B=0.1550  pilot_frac=0.02  cal_p=0.7
+seeds=20  batches=20  pass bar ≤0.95× prod MSE
+
+Cal thresholds (p70 on 20 seeds): truth_var=9.577e-01  pilot_yvar=3.999e-01  h30=12.406  pair_lev=1.120e+00  w0_cond=1339.60
+
+                       arm         MSE  MSE/prod  adj/prod     wins
+------------------------------------------------------------------------------
+                      prod   3.628e-06    1.000x    1.000x        —
+            oracle_tv_tail   8.071e-05   22.245x   22.245x        —
+            oracle_tv_head   3.137e-05    8.646x    8.646x        —
+          oracle_yvar_tail   1.641e-04   45.224x   90.045x        —
+    honest_pilot_yvar_tail   7.975e-05   21.979x   22.005x     6/20
+    honest_pilot_yvar_head   2.893e-05    7.973x    7.982x     6/20
+     honest_pilot_h30_tail   7.987e-05   22.012x   22.038x     7/20
+     honest_pilot_lev_tail   8.397e-05   23.142x   23.169x     5/20
+        honest_w0cond_tail   5.098e-05   14.050x   14.050x     0/20
+        honest_w0cond_head   2.009e-05    5.538x    5.538x     0/20
+        honest_combo_score   1.389e-04   38.268x   38.314x     0/20
+     honest_pilot_gamma_hi   4.859e-06    1.339x    1.341x     6/20
+     honest_pilot_gamma_lo   5.223e-06    1.439x    1.441x     7/20
+
+Elapsed 1073.1s
+
+============================================================================================
+VERDICT
+============================================================================================
+  Oracle ceiling: oracle_tv_head @ 8.646× prod MSE
+  Best honest:    honest_pilot_gamma_hi @ 1.339× prod MSE
+  No honest arm clears ≤0.95× — adaptive L0 CLOSED at this clue set

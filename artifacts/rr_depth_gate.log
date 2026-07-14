@@ -1,0 +1,61 @@
+==============================================================================
+Russian roulette / MLMC depth vs production radial IS
+==============================================================================
+K_TOTAL=9600  grader_k=9942  seeds=20  batches=20
+Pivots=(8, 16, 24, 30)  MLMC: Y = g_m + B*(f-g)/p  (coarse = h_m @ W_last)
+
+                    method     mean MSE   vs prod  P(full)    time
+------------------------------------------------------------------------------
+               prod_radial    3.492e-06    1.000x    1.000   1.00x
+            rr_oracle_null    3.492e-06     1.000x    1.000   1.66x
+     rr_mlmc_coarse_30_p25    3.492e-06     1.000x    0.250   1.99x
+     rr_mlmc_coarse_30_p50    3.492e-06     1.000x    0.500   1.90x
+     rr_mlmc_coarse_30_p75    3.492e-06     1.000x    0.750   1.89x
+      rr_ridge_mlmc_30_p50    3.565e-06     1.021x    0.500   1.83x
+      rr_ridge_mlmc_24_p50    3.911e-06     1.120x    0.499   1.89x
+      rr_ridge_mlmc_16_p50    5.184e-06     1.484x    0.500   1.94x
+       rr_ridge_mlmc_8_p50    8.608e-06     2.465x    0.500   2.01x
+     rr_mlmc_coarse_16_p75    7.005e-05    20.057x    0.750   1.72x
+      rr_mlmc_coarse_8_p75    7.069e-05    20.242x    0.750   1.61x
+     rr_mlmc_coarse_24_p75    8.023e-05    22.974x    0.750   1.80x
+      rr_mlmc_coarse_8_p50    1.643e-04    47.056x    0.499   1.99x
+     rr_mlmc_coarse_16_p50    1.801e-04    51.570x    0.500   1.89x
+           rr_seq_mlmc_p75    2.368e-04    67.798x    0.750   1.76x
+     rr_mlmc_coarse_24_p50    2.377e-04    68.076x    0.499   1.87x
+      rr_mlmc_coarse_8_p25    3.357e-04    96.137x    0.250   2.82x
+     rr_mlmc_coarse_16_p25    5.513e-04   157.849x    0.250   2.25x
+     rr_mlmc_coarse_24_p25    6.920e-04   198.154x    0.250   2.03x
+           rr_seq_mlmc_p50    7.593e-04   217.410x    0.500   1.79x
+           rr_seq_mlmc_p25    2.319e-03   663.958x    0.250   1.86x
+       rr_coarse_biased_24    1.189e+00 340404.847x    0.000   1.68x
+
+Elapsed: 6615.8s
+
+--- Per-seed MSE ratio vs prod ---
+  rr_oracle_null: median=1.000x  wins=0/20  losses=0/20  P(full)=1.000
+  rr_mlmc_coarse_30_p25: median=1.000x  wins=0/20  losses=0/20  P(full)=0.250
+  rr_mlmc_coarse_30_p50: median=1.000x  wins=0/20  losses=0/20  P(full)=0.500
+  rr_mlmc_coarse_30_p75: median=1.000x  wins=0/20  losses=0/20  P(full)=0.750
+  rr_ridge_mlmc_30_p50: median=1.021x  wins=0/20  losses=5/20  P(full)=0.500
+  rr_ridge_mlmc_24_p50: median=1.213x  wins=3/20  losses=12/20  P(full)=0.499
+  rr_ridge_mlmc_16_p50: median=1.494x  wins=0/20  losses=20/20  P(full)=0.500
+  rr_ridge_mlmc_8_p50: median=2.549x  wins=0/20  losses=20/20  P(full)=0.500
+  rr_mlmc_coarse_16_p75: median=20.668x  wins=0/20  losses=20/20  P(full)=0.750
+  rr_mlmc_coarse_8_p75: median=19.026x  wins=0/20  losses=20/20  P(full)=0.750
+  rr_mlmc_coarse_24_p75: median=21.055x  wins=0/20  losses=20/20  P(full)=0.750
+  rr_mlmc_coarse_8_p50: median=44.948x  wins=0/20  losses=20/20  P(full)=0.499
+  ... 9 more arms (see table)
+
+--- Budget-adjusted k (same expected matmul budget) ---
+  rr_ridge_mlmc_24_p50: adj median=1.099x  k×=1.103
+  rr_ridge_mlmc_16_p50: adj median=1.167x  k×=1.280
+  rr_ridge_mlmc_8_p50: adj median=1.673x  k×=1.524
+
+==============================================================================
+VERDICT
+==============================================================================
+  Sanity rr_oracle_null: 1.0000x prod (expect ~1.0)
+  Control rr_coarse_biased_24: 340404.847x prod (expect >>1, biased)
+
+  Best rr_oracle_null @ 1.000x prod — Russian roulette / MLMC depth does not beat radial IS @ same k.
+  Expected: coarse jump corr~0.13 @ m=30-1 → Var(f-g)/Var(f)≥1.35 inflates MLMC correction; CLOSED unless pass above.

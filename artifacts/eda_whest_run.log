@@ -1,0 +1,23 @@
+EDA: 80 seeds × 6 batches  k=9942  frac=0.155
+  10/80 done
+  20/80 done
+  30/80 done
+  40/80 done
+  50/80 done
+  60/80 done
+  70/80 done
+  80/80 done
+
+Wrote /Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/artifacts/eda_whest_summary.json
+
+Top |Spearman| with adj:
+  truth_mean_abs      ρ=+0.772
+  batch_y_var         ρ=+0.770
+  truth_norm          ρ=+0.764
+  truth_var           ρ=+0.762
+  err_l2              ρ=+0.710
+  ess_n               ρ=-0.256
+  weight_fro_sum      ρ=-0.169
+  w_last_fro          ρ=+0.139
+
+Adj IQR=1.863e-06  worst/best=9.7×

@@ -1,0 +1,25 @@
+/Users/germanalfaro/Desktop/arc-alignment/whest-starterkit/scripts/gate_phase3_tail.py:285: UserWarning: np.mean(WhestArray) auto-routed to fnp.mean; call fnp.mean directly to avoid this warning.
+  mses[arm.name].append(float(np.mean((pred - tr) ** 2)))
+========================================================================================
+Phase 3 — tail compression (oracle + honest deployable)
+========================================================================================
+k=9942  util≈0.1550  seeds=20  batches=20
+Pass bar: ≤0.95× prod mean MSE
+
+Calibrated y_var threshold (p70): 1.0338
+
+                     arm         MSE  MSE/prod  adj/prod     wins
+------------------------------------------------------------------------
+                    prod   3.628e-06    1.000x    1.000x        —
+      oracle_kshift_tv55   3.753e-06    1.034x    1.034x     7/20
+      honest_kshift_yvar   3.635e-06    1.002x    1.002x    10/20
+                 subbag5   4.788e-06    1.319x    1.319x     0/20
+                winsor99   3.652e-06    1.007x    1.007x     5/20
+        hybrid05_if_yvar   4.015e-06    1.107x    1.107x     7/20
+
+Elapsed 747.4s
+
+========================================================================================
+VERDICT (oracle must clear ≤0.95× before honest grader)
+========================================================================================
+  Oracle FAIL (1.034x) — do not promote tail rules

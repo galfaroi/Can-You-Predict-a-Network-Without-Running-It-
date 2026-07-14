@@ -1,0 +1,15 @@
+========================================================================
+Experiment A — L31 pilot PCA diagnostic  pilot=400  seeds=3
+========================================================================
+mean entropy-rank @ L31: 6.26  (stable rank ~2.5 ref)
+
+  rank    var share   MSE in top-r
+------------------------------------
+     1       60.8%          7.2%
+     3       74.7%         44.0%
+     6       84.5%         67.6%
+    10       90.6%         75.6%
+
+Note: high var share + high MSE fraction motivates subspace-aware methods,
+but Experiment B showed PC projection before ReLU is invalid — any fix must
+use qᵀμ̂_h (post-ReLU), which collapses to prod mc_project.

@@ -1,0 +1,32 @@
+========================================================================================
+Experiment C — Neyman radial allocation (no ReLU/PC projection risk)
+========================================================================================
+k_total=9942  k_pilot=994  k_main≈8948  ref_pairs=8000  seeds=20  batches=20
+χ² cuts S=3: [245.72547247 265.18912695]
+χ² cuts S=5: [236.78802992 249.65246546 261.10038204 274.82344058]
+
+--- S=3 stratum summary ---
+                   arm          MSE  MSE/prod          adj  adj/prod        worst
+          prod_equal_3    3.628e-06     1.000x    5.624e-07     1.000x    1.819e-05
+       oracle_neyman_3    5.323e-06     1.467x    8.250e-07     1.467x    3.062e-05
+       honest_neyman_3    6.408e-06     1.766x    9.937e-07     1.767x    5.833e-05
+         split_equal_3    3.819e-06     1.053x    5.328e-07     0.947x    2.019e-05
+  ref σ_h seed0: [0.1809, 0.1816, 0.1912]
+
+--- S=5 stratum summary ---
+                   arm          MSE  MSE/prod          adj  adj/prod        worst
+          prod_equal_5    3.537e-06     1.000x    5.482e-07     1.000x    2.126e-05
+       oracle_neyman_5    6.634e-06     1.876x    1.028e-06     1.876x    3.172e-05
+       honest_neyman_5    6.445e-06     1.822x    9.993e-07     1.823x    4.644e-05
+         split_equal_5    4.103e-06     1.160x    5.724e-07     1.044x    2.331e-05
+  ref σ_h seed0: [0.1655, 0.1762, 0.1767, 0.1792, 0.1907]
+
+Elapsed 663.1s
+
+========================================================================================
+VERDICT (oracle must clear ≤0.90× mean MSE before honest promotion)
+========================================================================================
+S=3: oracle 1.467x  honest 1.766x  oracle wins 3/20
+  ORACLE FAIL — do not promote Neyman S=3 (incl. honest)
+S=5: oracle 1.876x  honest 1.822x  oracle wins 2/20
+  ORACLE FAIL — do not promote Neyman S=5 (incl. honest)

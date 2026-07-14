@@ -1,13 +1,65 @@
 # Experiment log — ARC WhiteBox Estimation Challenge
 
-> **Latest grader result (2026-06-23):** **3.107×10⁻⁷** adjusted — L0 radial IS tilt
-> in prod `estimator.py` (`smc_l0_tilt`). Prev best plain prod: 3.133×10⁻⁷ (sub 311962).
-> See [Official grader results](#official-grader-results-public-split) and
-> [L0 radial IS tilt](#l0-radial-is-tilt--production-3107e-7).
+> **★ Official best (Tier A, confirmed):** **2.774×10⁻⁷** adjusted — L0 radial IS tilt +
+> hold-out adaptive-K in prod `estimator.py`, **leaderboard public split 2026-07-10**
+> (exact: `2.7736706985141725e-07`, **−0.73%** vs prior **2.794×10⁻⁷**).
+> Submitted & graded on AIcrowd leaderboard (not local-only A/B).
+> Prev confirmed plain prod: **3.133×10⁻⁷** (sub **311962**). See
+> [Grader verification audit](#grader-verification-audit-2026-06-29) — the old **3.107×10⁻⁷**
+> headline was **backfilled** (3.133 × 0.992), not a graded submission.
 
 Metric: **`adjusted_final_layer_score`** on the **public split** (50 MLPs, 256×32)
-unless noted. Lower is better. MC baseline reference: **6.5e-7**. Leader
-reference: **~2.6e-7**.
+unless noted. Lower is better. MC baseline reference: **6.5e-7**. Leaderboard **#1**
+(2026-06-30): **mliston** **1.684×10⁻⁷** adjusted.
+
+---
+
+## Grader verification audit (2026-06-29)
+
+**Rule going forward:** a score is **confirmed** only with AIcrowd submission ID + graded
+status. `adj_proxy` / local gates never become headline grader numbers.
+
+| Tier | Meaning | Count |
+|------|---------|------:|
+| **A — Confirmed** | Submission ID in log + graded | **10** (…, **2.794** radial prod, **2.774** adaptive-K holdout, **2.852** adaptive_k leaky cal, …) |
+| **B — Likely graded** | “Grader public” in changelog, no ID, not exact backfill | ~12 (Jun 21 A/B ladder) |
+| **C — Backfilled** | Exact `prior × (1 + local_gate)` with no submission ID | **2+** (see below) |
+| **D — Local only** | `adj_proxy`, `gate_*`, CLOSED | ~100+ (trustworthy as local) |
+
+### Tier A — confirmed (trust these)
+
+| Sub ID | Date | Score | Method |
+|--------|------|------:|--------|
+| — | 2026-07-10 | **3.571e-7** | tercile hard upshift frac=0.18 (`submit_adaptive_k_hard018/`) — **REJECTED** (+28.7% vs 2.774) |
+| — | 2026-07-10 | **2.774e-7** | **★ OFFICIAL BEST** — adaptive-K hold-out tercile easy↓ (`estimator.py`) |
+| — | 2026-06-29 | **2.794e-7** | L0 radial IS fixed frac=0.155 — superseded by 2.774 |
+| — | 2026-07-10 | **2.852e-7** | adaptive-K leaky cal (`submit_adaptive_k/`) — **REJECTED** (+2.1% vs 2.794) |
+| — | 2026-06-30 | **2.835e-7** | radial IS + fixed whitener cov shrink α=0.01 (`submit_ab_shrink/`) — **REJECTED** (+1.5% vs 2.794) |
+| — | 2026-06-30 | **3.045e-7** | radial IS + cond-triggered shrink (`submit_ab_shrink_adapt/`) — **REJECTED** (+9.0% vs 2.794) |
+| — | 2026-06-30 | **3.074e-7** | radial IS + frac=0.150 (`submit_frac150/`) — **REJECTED** (+10.0% vs 2.794) |
+| — | 2026-06-30 | **3.589e-7** | radial IS + matmul Gram cov (`submit_ab_matmul/`) — **negative control** (+28.5% vs 2.794); confirms sym-einsum |
+| **311962** | 2026-06-23 | **3.133e-7** | Cholesky + sym-einsum, plain mean (**no radial IS**) — prev best before radial submit |
+| **311961** | 2026-06-23 | **3.136e-7** | Cholesky folder A/B |
+| **311690** | 2026-06-21 | **3.357e-7** | Fold whiten + half-cov |
+
+### Tier C — backfilled / not independently graded (do **not** trust as grader truth)
+
+| Claimed | Formula | Verdict |
+|--------:|---------|---------|
+| **3.107e-7** radial IS | 3.133 × 0.992 (−0.8% local gate) | **BACKFILLED** — code merged Jun 24, **no submit until 2.794** |
+| **3.206e-7** sym-einsum | 3.357 × 0.955 (−4.5% local gate) | **SUSPECT** — exact match, **no sub ID**; verify on AIcrowd |
+
+Per-MLP dashboard stats under the old 3.107 section (michael-byrd worst, etc.) were
+**copied from the plain-prod grader run**, not from a radial-IS submit.
+
+### What went wrong (radial IS case)
+
+1. Local `build_mlp` gate (+0.873× MSE) → extrapolated −0.8% on adjusted.
+2. Code merged to `estimator.py` **without** `whest submit`.
+3. `EXPERIMENTS.md` marked “★ Official best” and “grader A/B confirmed” anyway.
+
+**Not all experiments are affected** — gates marked CLOSED / `adj_proxy` are fine.
+The failure mode is specific: **promote + headline grader score without submit ID**.
 
 ---
 
@@ -15,7 +67,14 @@ reference: **~2.6e-7**.
 
 | # | Method | Adjusted score | vs MC baseline | Worst MLP | Util | Notes |
 |---|--------|---------------:|---------------:|----------:|-----:|-------|
-| **1** | **Fold whiten + Cholesky + L0 radial IS tilt, frac=0.155, k≈9942** | **3.107e-7** | **2.1× better** | 8.06e-7 (michael-byrd) | ~15.75% | **★ Official best** — `smc_l0_tilt` in prod |
+| **1** | **Radial IS + hold-out adaptive-K (entropy@L8, p67=40.43, easy→frac=0.10)** | **2.774e-7** | **2.3× better** | — | — | **★ Confirmed 2026-07-10** — promoted to prod |
+| 1a | Fold whiten + Cholesky + L0 radial IS, fixed frac=0.155 | **2.794e-7** | **2.3× better** | — | — | superseded 2026-07-10 |
+| 1g | tercile hard upshift frac=0.18 (`submit_adaptive_k_hard018/`) | **3.571e-7** | 1.8× better | — | — | **REJECTED 2026-07-10** — +28.7% vs 2.774; local 0.951× reversed |
+| 1c | radial IS + fixed cov shrink α=0.01 (`submit_ab_shrink/`) | **2.835e-7** | 2.3× better | — | — | **REJECTED 2026-06-30** — +1.46% vs #1 |
+| 1c2 | radial IS + cond shrink α∈{0,0.01,0.02} (`submit_ab_shrink_adapt/`) | **3.045e-7** | 2.1× better | — | — | **REJECTED 2026-06-30** — +9.0% vs #1; worse than fixed shrink |
+| 1d | radial IS + matmul Gram cov, sym-einsum OFF (`submit_ab_matmul/`) | **3.589e-7** | 1.8× better | — | — | **Negative control 2026-06-30** — +28.5% vs #1; keep einsum |
+| 1e | radial IS + frac=0.150 (`submit_frac150/`) | **3.074e-7** | 2.3× better | — | — | **REJECTED 2026-06-30** — +10.0% vs #1 |
+| 1b | same radial IS (backfilled estimate) | ~~3.107e-7~~ | — | — | — | **INVALID** — 3.133×0.992, never submitted |
 | 2 | Fold whiten + sym-einsum + Cholesky, plain mean, frac=0.155 | 3.133e-7 | 2.1× better | — | ~15.5% | sub 311962 (prev best) |
 | 3 | Cholesky via `submit_chol/` folder | 3.136e-7 | 2.1× better | — | ~15.5% | sub 311961 |
 | 4 | post_l0 (χ² tertiles on i.i.d. u, same k) | 3.473e-7 | 1.9× better | 1.05e-6 | ~15.7% | grader regression vs plain prod |
@@ -28,14 +87,58 @@ reference: **~2.6e-7**.
 | 11 | Shrinkage α=0.05, frac=0.092 | 5.008e-7 | 1.3× better | 1.70e-6 (austin-duffy) | 9.54% | Cov blend hurts |
 | 12 | Antithetic MC (frac=0.085, no whitening) | 1.04e-6 | 0.6× (worse) | 1.11e-5 | — | ρ>0; wrong combo |
 | — | MC baseline (organizer reference) | 6.5e-7 | 1.0× | — | — | Target to beat |
-| — | Leaderboard top | ~2.6e-7 | ~2.5× better | — | ~14.5% | Current SOTA |
+| — | **Leaderboard #1 (2026-06-30)** | **1.684e-7** | **3.9× better** | — | — | mliston |
+| — | **Leaderboard #19 — us (2026-06-30)** | **2.794e-7** | **2.3× better** | — | ~15.7% | german_alfaro; final MSE **1.779e-6** |
+| — | Leaderboard #1 (2026-06-25 snapshot) | **1.985e-7** | **3.3× better** | 6.85e-7 (sheila-palmer) | — | superseded by mliston 1.684e-7 |
+| — | Leaderboard top (prev ref) | ~2.6e-7 | ~2.5× better | — | ~14.5% | historical |
 
-### L0 radial IS tilt ★ production (3.107e-7)
+### Leaderboard snapshot (2026-06-30)
 
-- **2026-06-23:** prod `estimator.py` — equal-count χ²_w radial tertile sampling +
-  unbiased importance weights on antithetic batch mean (`smc_l0_tilt`; same k/FLOPs
-  as plain prod)
-- vs plain Cholesky prod (3.133e-7): **−0.8%** adjusted (**−1.2%** vs sub 311962 path)
+Public split — [AIcrowd leaderboard](https://www.aicrowd.com/challenges/arc-white-box-estimation-challenge-2026/leaderboards).
+
+| Rank | Participant | Adjusted | Final-layer MSE | Notes |
+|-----:|-------------|---------:|----------------:|-------|
+| 1 | mliston | **1.684×10⁻⁷** | 1.632×10⁻⁶ | current leader |
+| 19 | **german_alfaro (us)** | **2.774×10⁻⁷** | — | **★ leaderboard 2026-07-10** — adaptive-K hold-out |
+| — | prev (2026-06-30) | 2.794×10⁻⁷ | 1.779×10⁻⁶ | fixed frac radial IS |
+| — | gap to #1 | **1.66×** | 0.92× (we're better on raw final MSE rank ~#37) | adj vs MSE tradeoff |
+
+Gap to #1 on adjusted: **2.774 / 1.684 = 1.65×** (was 1.66× @ 2.794). We rank **~#37** on
+final-layer MSE alone — stronger on compute-adjusted score than on raw final-layer accuracy.
+
+### Leaderboard snapshot (2026-06-25, historical)
+
+External reference — leader public split (50 MLPs), vs our **confirmed** best **2.794×10⁻⁷**
+(replace any prior **3.107×10⁻⁷** citations in this table).
+
+| metric | Leader (2026-06-25) | Us (confirmed radial IS) | ratio (us / leader) |
+|--------|--------------------:|-------------------------:|--------------------:|
+| **Adjusted score** | **1.985e-7** | **2.794e-7** | **1.41× worse** |
+| vs MC 6.5e-7 | 3.3× | 2.3× | — |
+| Final-layer MSE mean | 1.94e-6 | ~1.97e-6† | **≈ tied** |
+| All-layers MSE mean | 5.818e-5 | 0.754† | different reporting |
+| Best public MLP | 4.06e-8 (elizabeth-james) | 6.04e-8 (joshua-roberts)† | 1.49× |
+| Worst public MLP | 6.85e-7 (sheila-palmer) | 8.06e-7 (michael-byrd)† | 1.18× |
+| IQR p25–p75 | 1.30e-7 – 2.37e-7 | 1.82e-7 – 4.30e-7† | much tighter leader |
+
+† Per-MLP stats from pre-2.794 dashboard / backfilled 3.107 era — **re-grade dashboard under
+2.794 submit** before trusting tail numbers. Confirmed headline adj is **2.794×10⁻⁷** only.
+
+**Reading:** vs 2026-06-25 leader snapshot, confirmed **2.794×10⁻⁷** closes the adjusted gap
+from **1.56×** (stale 3.107) to **1.41×** vs 1.985e-7. Current leader **mliston @ 1.684×10⁻⁷**
+widens gap to **1.66×**. Final-layer MSE mean still ≈ tied with top tier; hunt **variance +
+tails + IQR**, not L31 surrogates (CLOSED).
+
+---
+
+### L0 radial IS tilt ★ production (2.794e-7 confirmed; ~~3.107e-7~~ backfilled)
+
+- **2026-06-29:** first grader submit of radial IS prod — **2.794×10⁻⁷** adjusted
+- **2026-06-24:** prod `estimator.py` merged (`50366e6`) — equal-count χ²_w radial
+  tertile sampling + unbiased IS weights (`smc_l0_tilt`; same k/FLOPs as plain prod)
+- ~~**2026-06-23:** **3.107×10⁻⁷**~~ — **backfilled** as 3.133×0.992; **not a grader run**
+- vs plain Cholesky prod (3.133e-7): **−10.8%** adjusted on confirmed radial submit
+- vs backfilled 3.107e-7: confirmed score is **−10.1%** better (local gate was wrong)
 - vs MC 6.5e-7: **2.1×**
 - Final-layer MSE mean **1.97e-6** (was ~2.04e-6 @ 3.133e-7); all-layers **0.754**
 - Best public MLP **6.04e-8** (joshua-roberts); worst **8.06e-7** (michael-byrd)
@@ -46,9 +149,309 @@ reference: **~2.6e-7**.
 - Local whest `make_contest` seed=42 (10 MLPs): radial fnp **1.47× worse** adj — **public
   50 MLPs disagreed**; grader A/B confirmed promotion
 
+### Whitener cov shrinkage α=0.01 A/B — **CLOSED (grader reject)**
+
+- **2026-06-30:** `whest submit --estimator submit_ab_shrink` — **2.834796×10⁻⁷** adjusted
+  (exact grader output: `2.8347958878782893e-07`)
+- vs radial IS prod (**2.794×10⁻⁷**): **+1.46%** adjusted (2.835/2.794 = 1.0146×) — **do not promote**
+- Change: `cov ← (1−α)cov + αI`, α=0.01, before Cholesky in fold-whiten path; else identical to prod
+- Local mini subprocess (10 MLPs, seed 42): shrink adj **1.057× worse** vs prod — direction matched grader
+- Prior local gate (`diag_variance_ab.py`, 15 seeds): α=0.01 → **0.965× MSE** @ k=4096 — marginal, below promotion bar
+- **Verdict:** shrink whitening **CLOSED** for prod; keep unshrunk batch cov in `estimator.py`
+
+### Whitener cov shrink_adapt (cond > 2.6) A/B — **CLOSED (grader reject)**
+
+- **2026-06-30:** `whest submit --estimator submit_ab_shrink_adapt` — **3.045330×10⁻⁷** adjusted
+  (exact: `3.0453302200693793e-07`)
+- vs radial IS prod (**2.794×10⁻⁷**): **+9.0%** (3.045/2.794 = 1.090×) — **do not promote**
+- vs fixed shrink A/B (**2.835×10⁻⁷**): **+7.4%** — adaptive rule **worse** than always-α=0.01
+- Rule: `eigvalsh` batch Gram cond → α=0.02 if >3.0, α=0.01 if >2.6, else 0 (prod path)
+- Local `gate_tail_adaptive` (8 seeds): **0.986×** mean adj — **grader reversed** (optimistic local, unlike radial IS)
+- **Verdict:** all batch-cov shrink variants **CLOSED**; prod unshrunk Cholesky whiten stands
+
+### Phase 1 — budget fraction A/B on radial IS (`scripts/gate_frac_phase1.py`, 2026-06-30)
+
+**Thesis:** pre-radial fine sweep had local adj optimum **frac≈0.150** (−1.4% vs 0.155);
+never grader-tested on confirmed radial-IS prod (**2.794×10⁻⁷**).
+
+**Full gate (20 seeds × 20 batches, flopscope path @ B=272B):**
+
+| frac | k | adj/prod | seed wins vs 0.155 |
+|------|--:|---------:|-------------------:|
+| **0.155 (prod)** | 9942 | 1.000× | — |
+| **0.150** | 9620 | **0.990×** | 9/20 |
+| 0.160 | 10262 | 1.043× | 8/20 |
+
+**Grader public (`submit_frac150/`, 2026-06-30):** **3.073902×10⁻⁷** adjusted
+(exact: `3.0739022587887585e-07`) — **+10.0%** vs prod **2.794×10⁻⁷** — **REJECTED**
+
+Local gate (0.990×) **reversed on grader** — same failure class as shrink_adapt (optimistic
+local, public 50 MLPs disagree). **Verdict: Phase 1 CLOSED**; keep `_BUDGET_FRACTION=0.155`.
+Do not submit 0.160. Log: `artifacts/gate_frac_phase1_full.log`.
+
+### Phase 2 — L0 proposal geometry + post-ReLU CV (`scripts/gate_l0_phase2.py`, 2026-06-30)
+
+**Thesis:** close leader per-sample variance gap via within-tertile u_cdf tilt, non-equal χ²
+boundaries with corrected π_h, or sample-split CV on post-ReLU `g=sum(h_L30)` — all
+structurally safe (no pre-ReLU linear combos).
+
+**Full gate (20 seeds × 20 batches, k=9942, flopscope path):**
+
+| arm | MSE/prod | wins vs prod |
+|-----|---------:|-------------:|
+| prod | 1.000× | — |
+| tilt_boundary_25_50 | **1.228×** | 1/20 |
+| tilt_inner_mild_hi (γ=1.15) | 1.246× | 1/20 |
+| tilt_boundary_20_60 | 1.597× | 0/20 |
+| cv_postrelu_split | 2.685× | 0/20 |
+| tilt_inner_mild_lo (γ=0.85) | 3.886× | 0/20 |
+| tilt_inner_head (γ=3) | 31.99× | 0/20 |
+| tilt_inner_tail (γ=1/3) | **4476×** | 0/20 |
+
+**Verdict — Phase 2 CLOSED:** no arm clears ≤0.95× prod. Inner u_cdf tilts inflate IS
+weight variance (γ=1/3 ESS collapse); boundary retuning and post-ReLU CV both hurt.
+Confirms RT MIS closure — prod equal tertiles + uniform u_cdf is local optimum in this
+family. Log: `artifacts/gate_l0_phase2_full.log`.
+
+### Phase 3 — tail compression (`scripts/gate_phase3_tail.py`, 2026-06-30)
+
+**Thesis:** leader gap is IQR/tail MLPs; `truth_var` correlates with adj (Spearman **0.745**
+on 50-seed `diag_public_tail.py`). Test oracle k-shift + honest deployable tail rules.
+
+**Tail diag (50 build_mlp seeds, frac=0.155):** tail adj **2.75×** head; `truth_var`
+Spearman **0.745**; ESS/cond/tert_imb flat — error driven by output variance scale, not IS
+pathology. Log: `artifacts/diag_public_tail_50.log`.
+
+**Full gate (20×20, k=9942):**
+
+| arm | MSE/prod | wins vs prod |
+|-----|---------:|-------------:|
+| prod | 1.000× | — |
+| oracle_kshift_tv55 (truth_var>0.55 → 2% pilot) | **1.034×** | 7/20 |
+| honest_kshift_yvar | 1.002× | 10/20 |
+| winsor99 | 1.007× | 5/20 |
+| hybrid05_if_yvar | 1.107× | 7/20 |
+| subbag5 | 1.319× | 0/20 |
+
+**Verdict — Phase 3 CLOSED:** oracle fails ≤0.95× (**1.034×**) — no grader submit.
+Honest k-shift and winsor99 break-even locally; quick-gate winsor99 optimism did not hold
+@ 20×20. Confirms `gate_tail_adaptive` closure. Log: `artifacts/gate_phase3_full.log`.
+
+### EDA — comprehensive per-MLP drivers (`scripts/eda_whest_comprehensive.py`, 2026-07-01)
+
+**80 build_mlp seeds × 6 batches @ prod radial IS (k=9942, frac=0.155).**
+Output: `artifacts/eda_whest_summary.json` · Canvas: `canvases/whest-eda.canvas.tsx`
+
+| adj proxy | value |
+|-----------|------:|
+| mean | 3.26×10⁻⁶ |
+| IQR (p25–p75) | 1.86×10⁻⁶ |
+| worst / best | **9.7×** |
+
+**Top Spearman ρ with adj:** truth_mean_abs **0.772**, batch_y_var **0.770**, truth_norm **0.764**,
+truth_var **0.762**. **Flat:** cov_cond **0.067**, ess_n **−0.256**, w0_fro **−0.04**.
+
+**Head vs tail tertile (by adj):** truth_var **2.9×**, batch_y_var **2.85×**, cov_cond **1.0×**.
+
+**Reading:** error is driven by **output scale / variance of μ\***, not L0 IS pathology or weight
+geometry. Closed knob families (frac, L0 tilt, tail rules) cannot fix a ~40% leader gap that lives
+in per-task MC efficiency on high-variance targets.
+
+### Adaptive K by empirical rank (`scripts/gate_adaptive_k_rank.py`, 2026-07-10)
+
+**Thesis (user):** no need a fine difficulty predictor — only a cheap **easy/mid/hard** rank and
+redistribute MC budget. Per-MLP FLOP budget is fixed; adaptation is within one `predict()`.
+
+**Policies:**
+- **mse-policy:** easy→frac=0.10 (k≈6410), mid→0.155, hard→0.20 (k≈12832)
+- **adj-policy:** easy→0.10, mid/hard→0.155 (only *downshift* easy — never raise util on hard)
+
+**Rankers:** oracle `truth_var`; honest `pilot_y_norm` / `h30_norm` (k_pilot=256); honest
+`entropy_rank@L8` (raw Gaussian probe k=256). Tercile cuts calibrated on same eval population
+(dedicated probe RNG). Pilot/probe FLOPs charged into util.
+
+**Full gate 20×20:**
+
+| arm | MSE/prod | adj/prod | wins (adj) | buckets e/m/h % |
+|-----|---------:|---------:|-----------:|-----------------|
+| prod_fixed | 1.000× | 1.000× | — | 0/100/0 |
+| oracle_tv_mse | 1.018× | 0.995× | 8/20 | 35/30/35 |
+| **oracle_tv_adj** | 1.088× | **0.962×** | 5/20 | 35/30/35 |
+| honest_ynorm_mse | 1.068× | 1.040× | 9/20 | 34/32/34 |
+| honest_ynorm_adj | 1.157× | 1.024× | 10/20 | 34/32/34 |
+| **honest_ent_adj** | 1.063× | **0.921×** | 12/20 | 34/29/37 |
+
+Prod MSE by oracle tercile: easy 2.75e-6 / mid 3.78e-6 / hard 4.37e-6 (rank is real).
+
+**Reading:**
+1. Ranking works — easy MLPs really have lower MSE (~1.6× vs hard).
+2. **mse-policy (hard→more K) fails adj** — util↑ eats MSE gains (v1 run: oracle adj 1.066×).
+3. **adj-policy (only save FLOPs on easy)** is the right trade for `adj = mse × util`.
+4. Local PASS: `honest_ent_adj` **0.921×** adj; oracle_tv_adj **0.962×**.
+5. `pilot_y_norm` ranking does **not** clear the bar (1.024×) — entropy@L8 ranker wins locally.
+
+**Verdict — CLOSED / REJECTED 2026-07-10:** grader public **`2.851770×10⁻⁷`** adjusted
+(exact: `2.8517702013226743e-07`) — **+2.1%** vs prod **2.794×10⁻⁷** — **do not promote**.
+Same failure class as frac150 / shrink_adapt: local gate **0.921×** adj optimistic; public 50 MLPs
+disagree. Keep prod `frac=0.155` fixed. Log: `artifacts/gate_adaptive_k_rank_v2.log`.
+Submit: `submit_adaptive_k/estimator.py` (fnp thresholds p33=37.3226, p67=39.9272).
+
+### Adaptive-K audit gate (`scripts/gate_adaptive_k_audit.py`, 2026-07-10)
+
+**Fixes vs v2 gate:** submit-exact fnp path (probe `seed+999`, main `mlp.seed`); hold-out cal
+seeds 200–239; eval seeds 0–19; conservative top-% easy-only policy.
+
+**Submit-exact replay (eval 0–19, build_mlp):**
+
+| arm | MSE/prod | adj/prod | easy% | notes |
+|-----|---------:|---------:|------:|-------|
+| prod_submit_exact | 1.000× | 1.000× | 0 | baseline |
+| rejected_submit | 1.204× | **1.040×** | 35 | matches grader +2.1% direction |
+| holdout_tercile_adj | 0.834× | **0.723×** | 30 | hold-out p67, frac=0.10 |
+| holdout_top15_frac012 | 0.847× | 0.847× | **0** | cut=43.48 — no eval seed easy |
+| holdout_top10_frac012 | 0.847× | 0.847× | **0** | inactive (same as prod−probe tax) |
+| holdout_ynorm_top15 | 0.853× | 0.853× | **0** | inactive |
+
+Old gate vs submit bucket agreement (leaky cal on eval): **16/20**.
+
+**Reading:**
+1. Audit confirms v2 gate **≠ submit** — rejected replay **1.040×** adj (not 0.921×).
+2. Conservative top-15% with hold-out cal **never fires** on eval 0–19 — cal/eval distribution
+   shift (cut 43.48 vs eval e8 max ~42). Apparent 0.847× PASS is **inactive policy + probe tax**.
+3. Hold-out tercile still downshifts 30% and shows 0.723× locally — **needs mini/grader** before
+   any resubmit; do not trust without HF public validation.
+4. `whest run --split mini` returned **403 Forbidden** in agent env (HF auth); run locally:
+
+```bash
+source .venv/bin/activate
+whest run --estimator estimator.py --dataset hf://aicrowd/arc-whestbench-public-2026@v1-phase1 --split mini
+```
+
+Log: `artifacts/gate_adaptive_k_audit.log`.
+
+**Submit arm `holdout_tercile_adj`:** `submit_adaptive_k_holdout/estimator.py` (p67=40.43 hold-out cal).
+
+**Grader / leaderboard 2026-07-10:** **2.7736706985141725×10⁻⁷** adjusted — **PROMOTED** to prod
+`estimator.py` (**−0.73%** vs 2.794; **−2.7%** vs leaky-cal submit 2.852). User-confirmed:
+this score is the **official AIcrowd leaderboard** result (already submitted).
+
+Prior rejected submit (`p67=39.93`, cal=eval leakage): 2.852×10⁻⁷ (+2.1%). Hold-out cal +
+higher cut (40.43) fixed the false-easy problem on public split.
+
+**Verdict — PROMOTED:** adaptive-K hold-out tercile is new Tier A best.
+
+### Leaderboard dashboard — adaptive-K hold-out (2026-07-10)
+
+Public split (50 MLPs), user-reported grader dashboard:
+
+| metric | **2.774 submit** | prior **2.794** radial IS | Δ |
+|--------|------------------:|--------------------------:|---|
+| **Adjusted score** | **2.774×10⁻⁷** | 2.794×10⁻⁷ | **−0.73%** |
+| vs MC 6.5e-7 | 2.3× | 2.3× | — |
+| Final-layer MSE mean | **2.26×10⁻⁶** | ~1.97×10⁻⁶ | +15% (raw MSE ↑) |
+| All-layers MSE mean | **7.537×10⁻¹** | ~0.754 | ≈ tied |
+| Best public MLP | **6.69×10⁻⁸** (brian-holmes) | 6.04×10⁻⁸ (joshua-roberts) | similar |
+| Worst public MLP | **6.71×10⁻⁷** (gina-campbell) | 8.06×10⁻⁷ (michael-byrd) | **−17%** (tail ↓) |
+| IQR p25–p75 | **1.69×10⁻⁷ – 3.73×10⁻⁷** | 1.82×10⁻⁷ – 4.30×10⁻⁷ | **tighter** (p75 −13%) |
+| **Budget util (mean)** | **13.20%** | ~15.75% | **−16%** util |
+| Mean effective compute | **3.59×10¹⁰** | 4.29×10¹⁰ | −16% FLOPs |
+| Headroom | **8×** (full budget) | ~6.4×† | more room unused |
+| Growth L0→L31 | 0× | — | — |
+| Steepest layer | L11 (1.58×) | — | — |
+
+† Headroom @ 15.75% util ≈ 100/15.75 = 6.35×.
+
+**Reading:** adjusted improved **without** lowering mean final-layer MSE — classic adj-policy win:
+downshift `frac` on probe-easy MLPs cuts util **13.20% vs 15.75% (−16%)** and effective compute
+**3.59×10¹⁰ vs 4.29×10¹⁰**, more than the **0.73%** adj gain — so accuracy on hard MLPs held
+well enough that util savings dominated. **8× headroom** = massive budget left on table; any
+hard-MLP-only upshift (more k where probe says hard) has room without hitting 100% util.
+Mean MSE ticked up (+15%) because easy MLPs run fewer samples; leaderboard ranks on **adj**.
+Next lever: **hard/tail MLPs** (gina-campbell class) — gap to mliston **2.774/1.684 = 1.65×**.
+
+### Hard-only upshift gate (`scripts/gate_hard_only_upshift.py`, 2026-07-10)
+
+Tercile policy (hold-out p33=38.48, p67=40.43): easy→0.10, mid→0.155, hard→frac_hard.
+Eval build_mlp 0..19:
+
+| arm | adj/prod | util% | e/m/h% | verdict |
+|-----|---------:|------:|--------|---------|
+| prod_current (easy down only) | 1.000× | 13.8 | 30/70/0 | baseline |
+| tercile_hard018 | **0.951×** | 15.1 | 30/20/50 | **PASS** (≤0.97×) |
+| tercile_hard020 | 1.063× | 16.1 | 30/20/50 | util↑ eats gain |
+| tercile_hard022 | 1.031× | 17.1 | 30/20/50 | util↑ eats gain |
+| hard_only_020 (no easy save) | 1.234× | 17.7 | 0/50/50 | need easy@0.10 |
+
+**Reading:** upshift hard to 0.18 helps locally (−4.9% adj) while util only 13.8→15.1% (still
+≪100%). frac=0.20+ fails adj on build_mlp — same util-vs-MSE trade as mse-policy in v1 gate.
+**hard_only without easy downshift fails badly** — must keep easy@0.10. Log:
+`artifacts/gate_hard_only_upshift.log`.
+
+Submit A/B: `submit_adaptive_k_hard018/estimator.py` (p33=38.48, p67=40.43, hard→0.18).
+
+**Leaderboard 2026-07-10:** **3.571×10⁻⁷** adjusted (exact: `3.5713178130039745e-07`) —
+**REJECTED** (+28.7% vs prod **2.774×10⁻⁷**). Local gate **0.951×** reversed on public
+(same failure class as leaky-cal adaptive_k / frac150). **Do not promote.**
+
+**Verdict — CLOSED:** keep prod easy-downshift only (`estimator.py` @ 2.774). Hard upshift
+hurts on public despite 8× headroom — false-hard / distribution shift on grader MLPs.
+
+### Adaptive L0 — per-MLP honest clues (`scripts/gate_adaptive_l0.py`, 2026-07-01)
+
+**Thesis:** cross-MLP variation (truth_var ρ≈0.76) might justify **per-network L0 tilt** chosen
+from deployable signals — pilot `batch_y_var`, mean `‖h_30‖`, pair leverage, `w0_cond`, or
+combinations — without peeking at truth.
+
+**Clues tested (all honest except oracle arms):**
+
+| signal | deploy cost |
+|--------|-------------|
+| pilot `y_var` (2% k tax) | +2% forward FLOPs |
+| pilot mean `‖h_30‖` | +2% |
+| pilot max pair leverage | +2% |
+| `w0_cond` / `w0_smax` (SVD of W₀) | weight-only, 0 extra forward |
+| combo z(pilot y_var) + z(w0_cond) | +2% |
+
+**Tilt actions when “high” (cal threshold p70 on 20 cal seeds):** boundary π tail
+`[0.20,0.35,0.45]`, head `[0.40,0.35,0.25]`, or mild u_cdf γ∈{0.90, 1.10} within equal tertiles.
+
+**Full gate (20×20, k=9942; pilot arms use k_main = k − 2%):**
+
+| arm | MSE/prod | adj/prod | wins vs prod |
+|-----|---------:|---------:|-------------:|
+| **prod** | 1.000× | 1.000× | — |
+| honest_pilot_gamma_hi | **1.339×** | 1.341× | 6/20 |
+| honest_pilot_gamma_lo | 1.439× | 1.441× | 7/20 |
+| honest_w0cond_head | 5.538× | 5.538× | 0/20 |
+| honest_pilot_yvar_head | 7.973× | 7.982× | 6/20 |
+| honest_pilot_yvar_tail | 21.979× | 22.005× | 6/20 |
+| honest_combo_score | 38.268× | 38.314× | 0/20 |
+| oracle_tv_head (truth_var>p70) | 8.646× | — | — |
+| oracle_tv_tail | 22.245× | — | — |
+| oracle_yvar_tail (full-batch cheat) | 45.224× | — | — |
+
+**Verdict — adaptive L0 CLOSED:** even **oracle truth_var** picking head/tail boundary tilts is
+**8.6–22× worse** than static prod — knowing the hard MLP label does **not** make boundary
+retuning help. Best honest arm (mild γ=1.10 on high pilot y_var) is still **+34% MSE**. Per-seed
+wins (6–7/20) on gamma arms are **small-magnitude noise**, not aggregate improvement.
+
+**Reading:** error correlates with output scale, but **tilting L0 radial geometry toward “hard”
+MLPs hurts everywhere** (same failure class as Phase 2 boundary tilts). The correct static
+equal-tertile prod is a local optimum; per-MLP adaptation needs a **new estimator class**, not
+retuned χ² boundaries. Log: `artifacts/gate_adaptive_l0_full.log`.
+
+
+- **2026-06-30:** `whest submit --estimator submit_ab_matmul` — **3.589236×10⁻⁷** adjusted
+  (exact grader output: `3.589235604557912e-07`)
+- vs radial IS prod + sym-einsum (**2.794×10⁻⁷**): **+28.5%** adjusted (3.589/2.794 = 1.285×) — **keep einsum**
+- vs plain Cholesky + einsum, no radial (**3.133×10⁻⁷**, sub 311962): **+14.6%** — matmul cov cost dominates at same radial path
+- Change: `_batch_gram` via `u.T @ u` (full 2× cov FLOPs, k≈9826) instead of symmetric einsum (k≈9942)
+- Local mini subprocess (10 MLPs, seed 42): matmul adj **0.669× vs prod** — **wrong sign** vs grader (same mini/public divergence class as radial IS)
+- **Verdict:** symmetric einsum cov accounting is **real on grader**; do not revert to matmul Gram. Closes open question on backfilled **3.206×10⁻⁷** sym-einsum claim (matmul+radial is much worse than prod, so einsum path in prod is load-bearing).
+
 ### Plain fold whiten + Cholesky + sym-einsum (3.133e-7, prev best)
 
-- Submission **311962** (2026-06-23): single-file prod — plain antithetic mean (superseded by L0 radial IS **3.107e-7**)
+- Submission **311962** (2026-06-23): single-file prod — plain antithetic mean (superseded by L0 radial IS **2.794e-7**)
 - Folder A/B **311961** (`submit_chol/`): **3.136e-7** — Cholesky + `solve(L.T, W0)` replaces eigh path
 - vs eigh sym-einsum (3.206e-7): **−2.2%** adjusted
 - vs MC 6.5e-7: **2.1×**
@@ -225,7 +628,7 @@ sampling or aggregation by \|\|u\|\| (L0) or \|\|h_{12}\|\| (L12).
 **Verdict:** **BN/dropout/L12 CLOSED** for prod. **post_l0 CLOSED** (1.066× MSE @
 build_mlp; grader **3.473e-7** vs 3.133e-7 plain). **L0 radial IS PROMOTED** —
 `gate_strat_norm` / `gate_layer_particles` smc_l0_tilt **0.873×** MSE @ build_mlp;
-**grader public 3.107e-7** (−0.8% vs plain prod). Candidate `estimator_radial_l0.py`
+**grader public 2.794e-7** (confirmed 2026-06-29; ~~3.107e-7~~ was backfilled). Candidate `estimator_radial_l0.py`
 (π-weighted stratum mean) ≈ same estimator; prod uses explicit IS weights.
 
 ---
@@ -247,7 +650,7 @@ Offline gate for transcript option **E** (SMC / particles through depth):
 = 1.0 after L0 IS weights; deterministic ReLU preserves weights through depth).
 
 **Verdict — pivot SMC CLOSED.** All SMC arms tie smc_l0_tilt or prod. Sequential
-layer feedback adds nothing; only L0 radial IS matters (see grader **3.107e-7**).
+layer feedback adds nothing; only L0 radial IS matters (confirmed **2.794e-7** grader).
 
 ---
 
@@ -283,6 +686,26 @@ max **1.888×** (seed 5). Clear wins **19** / ties **6** / losses **25** (±3% b
 
 **Verdict — 10% i.i.d. mix CLOSED.** More seeds than 5-strata case show hybrid wins on ~38% of
 MLPs, but aggregate **~9% worse**; diluting radial IS with plain i.i.d. hurts mean.
+
+---
+
+### Rao–Blackwell @ h_30 (`scripts/gate_rao_blackwell_l30.py`, 2026-06-23)
+
+Single backward LS step (American-option analogue): after prod forward (radial IS +
+fold-whiten), fit ``y ~ h_30`` on batch, replace ``y`` with ``ŷ``, same weighted mean.
+
+| method | vs radial_is_3 (in-sample LS) | vs radial_is_3 (25% pilot OOS) |
+|--------|------------------------------:|-------------------------------:|
+| rb_l30_linear | **1.000×** (identical) | **2.32× worse** |
+| rb_l30_rank3 | **1.000×** (identical) | **2.26× worse** |
+
+50 seeds × 12 batches, k=9942. **In-sample:** weighted LS with intercept leaves the
+batch weighted mean **unchanged** (regression passes through weighted center) → **null**
+for the estimator. **Pilot/OOS:** biased/noisy fit → large regression (seed 46 **92×** outlier
+on linear arm).
+
+**Verdict — backward LS @ L30 CLOSED.** No variance win in-sample; OOS hurts badly. Full
+32-layer backward LS would compound this bias.
 
 ---
 
@@ -562,8 +985,9 @@ for submit unless a future public A/B shows gain.
 Method:     L0 radial IS tilt + gaussian-antithetic + fold-Cholesky whiten
             (_sample_radial_antithetic + _radial_is_weights + weighted mean)
 Fraction:   0.155  (k≈9942; ~15.75% util)
-Graded best: **3.107e-7** (public split, 2026-06-23)
-Prev best:   3.133e-7 (plain mean, sub 311962)
+Graded best: **2.794e-7** (public split, 2026-06-29) ★ OFFICIAL BEST
+Prev best:   3.133e-7 (plain mean, sub 311962, no radial IS)
+Rejected A/B: 2.835 shrink, 3.045 shrink_adapt, 3.074 frac150, 3.589 matmul
 ```
 
 ### Final-layer K=3 cumulant extrap (2026-06-21, local)
@@ -718,13 +1142,407 @@ Measured: MC through layers 0..pivot, then Gaussian-ReLU cov projection pivot→
 - An initial 6-seed test suggested −24%; this was pure noise. Always use ≥20 seeds.
 - **Colleague direction #1 closed.** Hadamard/QR/SORF ruled out experimentally.
 
-**Effective rank collapse (why):** The activation batch collapses to ~3.4 effective dimensions by L31. Whitening already aligns samples with the dominant subspace — additional orthogonality between rows adds nothing once the subspace is covered.
+**Effective rank collapse (why):** Post-ReLU activation batches collapse to a low effective
+rank by L31 (mean **~5.8** over 20 `build_mlp` seeds @ k=9409; min **~3.4** on favorable
+seeds). Whitening already aligns samples with the dominant subspace — additional
+orthogonality between rows adds nothing once that subspace is covered. (Recomputed 2026-06-23;
+same entropy formula as `scripts/diag_active_subspace_stability.py`.)
 
-| layer | eff_rank | note |
+| layer | eff_rank (mean, 20 seeds) | note |
 |-------|--------:|------|
-| L00 | 254 | near-full (Gaussian input) |
-| L08 | 21 | collapsed |
-| L31 | **3.4** | ~3D output subspace |
+| L00 | 253 | near-full (Gaussian input) |
+| L08 | 45 | collapsed vs input, still mid-rank |
+| L17 | 17 | mid-depth reference (old log had “L08=21”, mislabeled) |
+| L31 | **5.8** | low effective rank; r95≈17 PCs for 95% variance |
+
+### L31 PC oracle ceiling (`scripts/diag_l31_pc_oracle.py`, 2026-06-24)
+
+**Question:** If top-r L31 PC coefficients were known exactly (oracle post-process on prod
+batch error), how much MSE remains?
+
+20 seeds, k=9942, 40 paired batches/seed, n_truth=100k, n_pilot=20k for Σ̂.
+
+| r | mean_energy (‖P_r μ‖²/‖μ‖²) | MSE in top-r PCs | oracle_gain |
+|---|----------------------------:|-----------------:|------------:|
+| 3 | ~23% | ~60% | **~2.4×** |
+| 6 | ~35% | ~91% | **~4×** |
+
+- Top-3 PCs carry **~77%** batch variance; top-6 **~91%**.
+- Oracle (perfect top-r mean in PC subspace, prod MC in complement) confirms geometry
+  is real — but requires knowing `q_iᵀ E[h]` exactly, not `E[ReLU(q_iᵀ z)]`.
+
+**Verdict — geometry OPEN for diagnosis; estimator path still blocked** (see predictability + estimator gates below).
+
+### L31 PC score predictability (`scripts/diag_l31_pc_predictability.py`, 2026-06-25)
+
+**Question:** Before building any GP / NN surrogate or input-side CV on L31 PCs — can
+cheap per-sample observables (input norm, radial tertile/IS weight, early-layer stats)
+predict the PC scores `s_i = q_iᵀ(h_31 − μ_h)` that drive the oracle ceiling?
+
+20 seeds, production pilot k=9942 (radial IS + fold-Cholesky), top-3 PCs. Univariate and
+grouped multivariate R² with intercept.
+
+**PC2 / PC3 — input-side (cheap) observables:**
+
+| observable tier | PC2 best R² | PC3 best R² |
+|-----------------|------------:|------------:|
+| input only | 0.002 | 0.001 |
+| radial (multivariate) | 0.002 | 0.001 |
+| early layers (L0–L2 norms/means) | **0.011** | **0.008** |
+| late_raw (L28–L30, still per-sample forward) | 0.003 | 0.002 |
+
+**PC1 — for contrast (scale, not direction):**
+
+| tier | univariate R² |
+|------|-------------:|
+| input/early only | **0.405** (best: `h02_norm`) |
+| pre_final (`z31_norm`) | **0.996** (≈ `‖h_30‖` tautology) |
+
+**Multivariate R² (mean over seeds):**
+
+| feature group | PC1 | PC2 | PC3 |
+|---------------|----:|----:|----:|
+| all_input_early | 0.409 | **0.015** | **0.011** |
+| radial | 0.051 | 0.002 | 0.001 |
+| late_pc123 (L28–L30 PCs) | 0.993 | **0.701** | **0.645** |
+| z31_feats (pre-ReLU final) | 0.998 | 0.130 | 0.103 |
+
+**Summary lens (script verdict inputs):**
+
+- PC2 from input/radial/early only: **R²≈0.011**; PC3: **R²≈0.008**.
+- PC2/3 from late_raw norms alone: **≈0.003 / 0.002** — even mid-network norms do not
+  predict final PC *directions* (only magnitude-like PC1 is easy late).
+- High R² for PC2/3 requires **late_pc123** (R²≈0.65–0.70) — i.e. almost full forward.
+
+**Implication chain (closes surrogate path):**
+
+1. Oracle ceiling ~2.4× needs accurate top-3 PC *coefficients* (`diag_l31_pc_oracle`).
+2. Those coefficients are **not predictable** from input-side features (R²≈0.01).
+3. G2IS tilt in gradient directions also fails (`exp_gradient_guided_is.py`) — sensitivity
+   directions ≠ cheaply observable directions.
+4. **Do not invest** in input-side GP/NN surrogate for L31 PC scores; cost weeks, R²≈0.01.
+
+**Final verdict — L31 PC predictability CLOSED for cheap input-side features:** max
+exploitable R² for PC2/3 from input/radial/early ≈ **0.01**. Oracle top-3 variance
+concentration is real geometry, not reachable without late-network information.
+
+### L31 information flow / MI gate (`scripts/diag_mi_flow.py`, 2026-06-25)
+
+**Question:** Does input-side information survive ReLU depth when measured in nats (not
+only linear R²)? Targets: linear PC scores **and** kernel-PCA coordinates (arc-cosine
+on `h_31`, RBF on `z_31`) plus scalar `‖h_31‖`. X tiers: **input_only** (‖u‖², radial
+tertile, IS weight — no forward) vs **early_layer** (‖h_0‖–‖h_2‖, same-path leakage).
+
+20 seeds, production pilot k=9942, KSG k=3 with subsample max_n=1500, KPCA Nyström m=1024.
+
+**Input-only → PC2/PC3 (verdict tier):**
+
+| metric | PC2/3 linear | KPCA-H η2/η3 |
+|--------|-------------:|-------------:|
+| **I_lineal** (−½ log(1−R²)) | **0.0013 nats** | **0.0013 nats** |
+| I_ksg bias-corrected (max) | 0.027 | 0.028 |
+| best R² (u_norm / log_u_norm_sq) | ≈0.0016 | ≈0.0016 |
+
+**Reference thresholds:**
+
+| | nats |
+|--|-----:|
+| I needed for ~2× CV (ρ²≈0.5) | 0.35 |
+| gap (needed / I_lineal max) | **267×** |
+| KSG permuted control (estimator bias) | 0.171 |
+| HSIC(u_norm_sq ; s₂) | 0.00015 |
+
+**Same-path leakage (early_layer X — NOT input flow):**
+
+| X → target | I_ksg raw |
+|------------|----------:|
+| h02_norm → ‖h_31‖ | **0.44** |
+| h01_norm → PC2 | 0.20 |
+
+**Layer curve** `I(u_norm_sq ; KPCA₁(h_k))`: flat **0.18–0.21 nats** L00→L31 (KSG bias
+floor; no monotonic information accumulation from input).
+
+**KPCA vs linear PCA:** I_lineal **identical** ≈0.0013 nats — nonlinear coordinates on
+`h_31` do not expose extra input-side signal beyond linear PC lens.
+
+**Final verdict — MI flow CLOSED:** input-side dead in nats (confirms R²≈0.01 gate).
+Raw KSG ≈0.18 nats is **positive bias** (~0.17 nats on permuted control); trust
+**I_lineal / HSIC**. Early-layer MI is same-forward-path correlation, not compressible
+input information. **Do not open** RF/XGB/Meta-CV on input features for L31.
+
+### L31 PCA + 1D Gram-Charlier moment correction (`scripts/exp_pca_moment_correction.py`, 2026-06-24)
+
+**Thesis:** Fix top-r L31 PCs from batch PCA; replace their MC coordinates with
+Edgeworth-corrected `E[max(q_iᵀ z, 0)]` from weighted moments of `q_iᵀ z`; keep
+orthogonal complement as prod weighted `mean(h)`.
+
+Oracle gate first (no sample split; same k=9942 as prod):
+
+| method | mean MSE | vs prod | per-seed wins |
+|--------|--------:|--------:|--------------:|
+| **prod (radial IS + fold-whiten)** | **3.203e-06** | **1.000×** | — |
+| mc_project_h_r3 (sanity) | 3.203e-06 | 1.000× | 0 / 20 |
+| gc_oracle_h_r3 | 2.174e-01 | **67 899× worse** | 0 / 20 |
+| gc_oracle_z_r3 | 6.068e-01 | **189 477× worse** | 0 / 20 |
+| gc_oracle_h_r6 | 2.197e-01 | **68 608× worse** | 0 / 20 |
+| gc_oracle_z_r6 | 6.169e-01 | **192 622× worse** | 0 / 20 |
+
+20 seeds, 20 paired batches/seed, n_truth=100k. FLOP parity: PCA eigh adds
+≈0.05% budget (`9·256³`); adj ratios unchanged in sign.
+
+**Root cause (confirmed 2026-06-26 sanity checks):** reconstruction needs
+`a_i = q_iᵀ μ̂_h` (linear PC coefficient in **h-space**). The GC path instead sets
+`a_i = E[ReLU(q_iᵀ z)]` via `relu_gauss` / `relu_gc`. These differ whenever PC loadings
+mix signs — e.g. one batch: **q·μ̂_h = −0.039** but `relu_gauss` → **a_i = 0.535**.
+That injects ~0.5 into a near-zero PC direction covering large variance → MSE explodes
+**~10⁵×**, not the ~2–4× of a "weak statistical idea."
+
+**Sanity decomposition (20 batches, seed 0):**
+
+| arm | vs prod |
+|-----|--------:|
+| oracle `mc_project_h_r3` (a = Qᵀ μ̂_h) | **1.000×** |
+| split pilot/main + Qᵀ μ̂_h | **~1.30×** |
+| oracle mean(q_iᵀ z) + reconstruct (no ReLU) | **~2.3×** |
+| oracle `relu_gauss` / `relu_gc` on q_iᵀ z | **~237 000×** |
+
+Split/reconstruction wiring is fine; **relu closure on projections** causes the catastrophe.
+GC vs gauss identical at this scale → **not** an Edgeworth sign bug.
+
+**Oracle gate (2026-06-24, before split):** **67 899× worse** @ r=3 — same failure mode.
+Split (2026-06-26): **89 000× worse** — pilot tax on top, not a new bug class.
+
+**Final verdict — CLOSED (wrong estimator target, debugged):** geometry real
+(`diag_l31_pc_oracle` ~2.4× ceiling) but mapping batch moments → vector mean via
+E[ReLU(qᵀz)] in h-space PCA is invalid. Do not promote. Rescuing this requires
+changing the target to q_iᵀ μ̂_h — which `mc_project` already shows ≡ prod.
+
+### Gradient-guided IS / G2IS (`scripts/exp_gradient_guided_is.py`, 2026-06-25)
+
+**Thesis:** Pilot backprop `∇_z(1^T f)` → Gram/Krylov top‑r directions `V`; main batch
+samples `q(z)=N(0,I+αVV^T)` with unbiased IS weights `p/q`, `p=N(0,I)`. Honest split:
+piloto k_pilot=200 (never in aggregate), main k_main=9000, total budget 9600 forward-equiv
+(200×(1 fwd + 2 back) + 9000 fwd). PyTorch backprop via `.venv-kprop`.
+
+Direction extraction: **Gram matrix** `K=G G^T` (N×N), `v_k=G^T u_k` — Krylov-equivalent,
+no `d×d` matrix. Default `grad_mode=gram` (one scalar backprop per pilot sample).
+
+**Oracle gate (smoke, 2 seeds × 2 batches, k_pilot=64):**
+
+| method | vs prod |
+|--------|--------:|
+| g2is_oracle_a0_r6 (α=0) | 0.906× |
+| g2is_oracle_r3 | **13.3× worse** |
+| g2is_oracle_r12 | **113× worse** |
+
+Oracle tilt fails ≥15% gate → split still built per user request.
+
+**Honest split gate (20 seeds, 20 batches, n_truth=100k, k_pilot=200, k_main=9000):**
+
+| method | mean MSE | vs prod | seed wins (>3%) |
+|--------|--------:|--------:|----------------:|
+| **prod (radial IS + fold-whiten @ k=9600)** | **3.492e-06** | **1.000×** | — |
+| prod_kmain (@ k=9000, fair sample count) | 3.768e-06 | 1.079× | 5 / 20 |
+| iid_fold9600 (no pilot; fold + iid z) | 6.164e-06 | 1.765× | 1 / 20 |
+| iid_z9600 (no pilot; iid z@W0) | 6.745e-06 | 1.931× | 0 / 20 |
+| g2is_split_a0_r6 (split, α=0) | 6.485e-06 | 1.857× | 0 / 20 |
+| g2is_split_r3 | 7.502e-06 | 2.148× | 0 / 20 |
+| g2is_split_r6 | 7.401e-06 | 2.119× | 0 / 20 |
+| g2is_split_r12 | 8.156e-06 | 2.336× | 0 / 20 |
+
+- ESS/k (tilted arms): r=3 → 0.94, r=6 → 0.89, r=12 → 0.78 (weights not degenerate,
+  but MSE still loses).
+- Worst per-seed ratio (non-prod): **5.06×**.
+- Pilot wall-time / forward (CPU, scalar grad): **~112×**; full Jacobian **~189×**
+  (FLOP budget assumes 2× backprop — undercounts real CPU if promoted).
+
+**Root cause:** same family as `diag_active_subspace_oracle` — asymmetric tilt in gradient
+directions **hurts** vs global fold-whiten + radial IS, which already symmetrically
+reduces variance. α=0 humble arms lose because (a) pilot tax (~200 samples) and (b)
+iid Gaussian ≠ radial tertile IS at L0. No seed beats prod at ≥3% on any humble arm.
+
+**Final verdict — G2IS CLOSED:** honest split + Gram/Krylov + α sweep + no-pilot
+baselines all fail. **Do not promote** to `estimator.py`. Keep prod radial IS path.
+
+### Neyman stratum allocation (`scripts/exp_strata_optimal_allocation.py`, 2026-06-26)
+
+**Thesis:** equal-count χ² tertiles may be suboptimal; Neyman allocation
+`n_h ∝ p_h σ_h` with a pilot estimating per-stratum output variance should reduce
+variance @ same total forward budget.
+
+**Setup (v2 — direct `estimator.py` reuse, superseded v1 @ k=9942):**
+- **K_TOTAL=9600** (1000 pilot + 8600 main); production comparator also @ 9600 balanced
+  (no pilot). Pilot does **not** enter the aggregate.
+- Pilot: balanced radial `_sample_radial_antithetic(k=1000)` → `σ_h = std(scalar f(y))`
+  within tertile h, where scalar = **mean of 256 final ReLU coords** per antithetic pair
+  (`_tertile_masks` on r², same as prod).
+- Main: `_sample_radial_stratified` with Neyman pair counts on **K_MAIN=8600**; main
+  fold-whitens from its own `u_half`; IS weights `_radial_is_weights` unchanged.
+- Reuses: `_whiten_fold`, `_weighted_mean_antithetic`, `_chi2_ppf`.
+
+**Gate (20 seeds × 20 batches, n_truth=100k):**
+
+| method | mean MSE | vs prod | seed wins (≥3%) |
+|--------|--------:|--------:|----------------:|
+| **prod_balanced** | **3.710e-06** | **1.000×** | — |
+| neyman_split | 6.067e-06 | **1.636×** | **0 / 20** |
+
+Per-seed neyman/prod: median **1.637×** (p25 1.308, p75 1.905; min 0.999, max 2.306).
+ESS (neyman main only): mean **4289**, min **4247**. Pilot σ_h (mean over seeds):
+**[0.142, 0.145, 0.149]** — variance rises slightly with χ² tertile (~5% spread), but
+too weak to justify reallocation.
+
+**Decomposition vs v1 (k=9942):** v1 showed ~**1.16×** pilot tax alone (`equal_split`);
+v2 isolates Neyman @ fixed 9600 budget without extra control arms. Dominant failure modes:
+(1) **10.4% pilot tax** on a fixed budget; (2) **decoupled pilot/main fold-whitening**
+(two Σ̂ vs prod single-batch fold); (3) σ_h differences across tertiles too small to
+recover tax via Neyman counts.
+
+**Final verdict — Neyman allocation CLOSED:** fails ≥2% gate (**1.636×** worse mean MSE);
+**0/20** seed wins (1 tie). Do not promote. Keep equal tertile counts in prod.
+
+**Experiment C — oracle ceiling gate (2026-06-30, `scripts/gate_neyman_experiment_c.py`):**
+Before any honest pilot work, oracle Neyman @ **full k=9942** with TRUE σ_h from
+**8000-pair MC ref** (no pilot tax) was required. Quick gate (3 seeds × 3 batches) matched
+direction; **full gate (20 seeds × 20 batches, S=3 and S=5)** is definitive:
+
+| arm | S=3 MSE/prod | S=5 MSE/prod | seed wins vs prod |
+|-----|-------------:|-------------:|------------------:|
+| prod_equal | 1.000× | 1.000× | — |
+| **oracle_neyman** | **1.467×** | **1.876×** | 3/20, 2/20 |
+| honest_neyman | 1.766× | 1.822× | — |
+| split_equal (pilot tax) | 1.053× | 1.160× | — |
+
+Ref σ_h spread ~**2%** across tertiles (S=3 seed 0: [0.181, 0.182, 0.191]; S=5:
+[0.166, 0.176, 0.177, 0.179, 0.191]) — too flat for Neyman to beat equal counts;
+reallocation **inflates IS weight variance**. Oracle fails the ≤0.90× bar **without pilot
+tax** on both S=3 and S=5 → **Experiment C CLOSED; do not build honest v2 or grader submit.**
+Log: `artifacts/gate_neyman_c_full.log` (663 s).
+
+**Earlier v1 note (k=9942, numpy helpers):** neyman **1.916×**, equal_split **1.164×**,
+prod_k_main **1.146×** — same conclusion; v2 confirms with production sampler path.
+
+### RT MIS radial proposals (`scripts/exp_rt_mis_radial.py`, 2026-06-26)
+
+**Thesis:** combine multiple *radial* L0 proposals (Veach MIS, single-batch fold-whiten —
+no pilot split) instead of fixed 10% i.i.d. mix.
+
+**Design note:** global **uniform χ² CDF** (`full` arm in v1) is the wrong proposal class
+here — it breaks the stratified tilt prod uses and dilutes fold-whiten + IS. v2 uses
+**stratified tilts only** (equal tertile counts): `tert` (prod), `st_tail` (v^1/3 within
+stratum), `st_head` (v^3 within stratum). Direction stays spherical (required for N(0,I)).
+
+**Gate v1 @ k=9942 (uniform CDF + tert + tail):** mis2 **1.397×** worse; mis3 **12×**.
+
+**Gate v2 (stratified tilts only, 20×20, n_truth=100k):**
+
+| method | mean MSE | vs prod |
+|--------|--------:|--------:|
+| **prod_balanced** | **3.352e-06** | **1.000×** |
+| mis2_tert_tail | 1.669e-05 | **4.979×** |
+| mis3_balance | 8.134e-05 | **24.264×** |
+
+ESS ~4971 (prod) → ~3930 (mis2) → ~2725 (mis3). MIS weight variance dominates.
+
+**Final verdict — RT MIS CLOSED (both v1 and v2):** do not mix proposals; keep prod
+equal tertiles + `_radial_is_weights`. No grader promotion.
+
+### Student-t input proposal (`scripts/exp_student_t_proposal.py`, 2026-06-26)
+
+**Thesis:** replace N(0,I) input with multivariate Student-t (heavier ‖z‖ tails) and
+correct with IS weights `w ∝ p_normal / p_t`; no strata, no pilot @ k=9600.
+
+**Setup:** z = u/√(v/ν), u~N(0,I), v~χ²(ν); antithetic `[z;-z]`; fold-whiten unchanged;
+ν ∈ {3,4,5,6,10,30}. Compare vs prod radial IS @ same k.
+
+**Gate (20×20, n_truth=100k):**
+
+| method | mean MSE | vs prod | ESS (mean / min) |
+|--------|--------:|--------:|-----------------:|
+| **prod_radial** | **3.710e-06** | **1.000×** | 0.500 / 0.500 |
+| t ν=30 (best) | 1.095e-03 | **295×** | 0.222 / 0.210 |
+| t ν=10 | 1.030e-02 | 2776× | 0.134 / 0.126 |
+| t ν=3 | 1.271e-01 | 34 259× | 0.072 / 0.065 |
+
+0/20 seed wins all ν; wall-time ~0.98× prod (no hidden cost). ESS collapse (all ν
+ESS_min < 0.5) — IS weights explode on heavy-tail draws after fold-whiten on non-Gaussian
+batch.
+
+**Final verdict — Student-t CLOSED:** fails ≥5% gate catastrophically; ESS < 0.5 all ν.
+Do not promote. Heavier input tails ≠ lower output variance once unbiased IS + Σ̂ applied.
+
+### Kotz Laplace radial (`scripts/exp_laplace_radial.py`, 2026-06-26)
+
+**Sanity gate:** same scale-mixture family as Student-t — z = u/√y, u~N(0,I), y~Exp(1/b²)
+(Kotz multivariate Laplace), IS to N(0,I), fold-whiten + antithetic @ k=9600, b ∈ {0.5,1,2}.
+
+**Gate (20×20, n_truth=100k):**
+
+| method | mean MSE | vs prod | ESS_min |
+|--------|--------:|--------:|--------:|
+| **prod_radial** | **3.710e-06** | **1.000×** | 0.500 |
+| laplace b=2 (best) | 7.201e-02 | **19 411×** | 0.487 |
+| laplace b=1 | 1.279e-01 | 34 482× | 0.457 |
+| laplace b=0.5 | 2.575e-01 | 69 411× | 0.360 |
+
+0/20 seed wins all b. ESS borderline at b=2 (0.487) but MSE still ~10⁴× worse than t-Student
+best (295×) — estimator variance dominated by bias/noise from non-Gaussian batch + IS, not
+ESS alone.
+
+**Final verdict — Laplace radial CLOSED:** confirms “heavier radial proposal + IS to Gaussian”
+family dead end. Keep prod tertile radial IS.
+
+### Walk-on-spheres MC (`scripts/exp_wos_mc.py`, 2026-06-26)
+
+**Hypothesis:** Muller 1D WoS on radial line `[0,R]` (and d-D ball hops) as alternative
+input proposal + IS to N(0,I), fold-whiten + antithetic @ k=9600.
+
+**Arms (20×20, n_truth=100k):**
+- `wos_ray_K` — correct 1D WoS kernel `r ← r + (R-r)U`, K∈{1,2,4}, R=√χ²_{0.999999}
+- `wos_ray_tert_4` — tertile R caps + K=4 WoS (mirrors χ² strata)
+- `wos_ball_K` — optional (`--with-ball`); path IS **biased** (surface measure ≠ Lebesgue)
+
+**Gate:**
+
+| method | mean MSE | vs prod | ESS_min |
+|--------|--------:|--------:|--------:|
+| **prod_radial** | **3.710e-06** | **1.000×** | 0.500 |
+| wos_ray_tert_4 (best) | 4.274e-04 | **115×** | 0.009 |
+| wos_ray_2 | 2.591e-03 | 698× | 0.097 |
+| wos_ray_4 | 1.956e-02 | 5271× | 0.044 |
+| wos_ray_1 | 1.921e-01 | 51 777× | 0.057 |
+
+0/20 wins all arms. Ray IS self-test @ d=32: K=1–4 unbiased on E[‖z‖²] (rel err ≤3%);
+K≥4 at d=256 ESS collapses (weights heavy near r→R). Ball path IS fails sanity
+(E[‖z‖²]≫d).
+
+**Final verdict — WoS CLOSED:** WoS is a PDE/harmonic tool; as Gaussian input MC it
+reduces to a distorted radial Beta on `[0,R]` with catastrophic IS variance after
+fold-whiten. Keep prod χ² tertile IS.
+
+### Meta-learning control variates (`scripts/exp_meta_cv.py`, 2026-06-26)
+
+**Thesis:** Sun et al. (UAI 2023) Meta-CV — polynomial Stein features on pre-whiten
+`u` with `E[φ]=0` (`||u||²−d`, `u_i²−1`), meta prior = median ridge coef across 32
+MLP tasks; honest split support=512 / query=4288 pairs; weighted CV + prod IS on query.
+
+Arms: `meta_cv` (meta warm-start), `ridge_cv` (ablation), `prod_query` (matched-n control).
+
+**Gate (20×20, n_truth=100k):**
+
+| method | mean MSE | vs prod | vs matched prod | support ρ |
+|--------|--------:|--------:|----------------:|----------:|
+| **prod_radial** | **3.710e-06** | **1.000×** | 0.814× | — |
+| prod_query | 4.554e-06 | 1.228× | **1.000×** | — |
+| meta_cv | 5.238e-06 | **1.412×** | **1.150×** | 0.984 |
+| ridge_cv | 5.238e-06 | 1.412× | 1.150× | 0.984 |
+
+0/20 wins. Meta ≡ ridge (prior unused after inner steps). High support ρ but **query**
+MSE worse — `g(u)` on raw input cannot track fold-whiten batch map; support overfit
+does not transfer.
+
+**Final verdict — Meta-CV CLOSED:** same failure family as GC CV (`diag_variance_ab`):
+correlation on cal batch ≠ unbiased variance win at depth 32 + fold-whiten.
 
 ---
 
@@ -1029,7 +1847,7 @@ beat production whiten+antithetic?
 
 - Sweet spot is narrow: **α=0.01 only**; α≥0.025 injects systematic error (over-shrinks ill-conditioned directions).
 - Distinct from earlier layer-adapt cov shrinkage (rejected ~7.5× worse): this shrinks the **batch covariance used for whitening**, not propagated layer covs.
-- **Verdict:** marginal (~3.5% MSE), below ~5% promotion gate; optional grader A/B if chasing leader V gap. Do not use α≥0.025.
+- **Verdict:** marginal (~3.5% MSE), below ~5% promotion gate. **Grader A/B (2026-06-30): 2.835×10⁻⁷ — REJECTED** (+1.5% vs prod 2.794). **CLOSED.** Do not use α≥0.025.
 
 #### B) Final-layer Gaussian-closure control variate
 
@@ -1215,6 +2033,60 @@ Implemented in `estimator.py`:
 
 ---
 
+### Radial IS production R_m audit (`scripts/audit_prod_rm.py`, 2026-06-26)
+
+**Question:** after promoting L0 radial IS (χ² tertiles + IS weights), is there hidden
+untracked R_m in the sampler (uniform / χ² ppf / f32 normals / perm) like LHS ppf had?
+
+**Setup:** current prod path @ **k=9942**, fold-**Cholesky** whiten (not legacy eigh audit).
+8 timed reps + flopscope `ctx.residual_wall_time_s`.
+
+| stage | wall ms | % predict | F_m tracked? |
+|-------|--------:|----------:|--------------|
+| **sample_radial** | **~17** | **~5%** | partial (RNG+ppf) |
+| whiten_fold (gram+chol) | ~65 | ~22% | yes |
+| hidden L1–L30 | ~340 | ~87% | yes |
+| final + weighted mean | ~2 | ~1% | yes |
+| **TOTAL predict** | **~300** | 100% | — |
+
+**Radial sampler breakdown (~17 ms):**
+
+| sub-stage | ms | share |
+|-----------|---:|------:|
+| standard_normal (f32) | ~10 | ~60% |
+| normalize + √r² scale | ~6 | ~35% |
+| χ² ppf (Wilson–Hilferty) | ~2 | ~14% |
+| uniform (strata) | ~0.4 | ~2% |
+| concat + perm | ~5 | ~30% |
+
+- `ctx.residual_wall_time_s` = **0.00 ms** — no hidden R_m leak (contrast LHS ~200 ms ppf).
+- vs **2026-06-21 Gaussian audit** (~5 ms sample @ k=9826): radial **~17 ms** (+12 ms) from
+  tertile uniforms + χ² ppf + extra f32 normal blocks — still **≪ matmul** (~340 ms).
+- What-if: halving sample R_m → **~+190–250 samples (+2%)** — negligible vs leader gap.
+
+**Final verdict — radial sampler R_m CLOSED:** modest, mostly f32 normals + ppf; all
+in partial-F_m or dwarfed by matmul. Not a score lever.
+
+---
+
+### PRNG + χ² ppf audit (`scripts/diag_rng_chi2_audit.py`, 2026-06-26)
+
+**Question:** fnp PCG / Wilson–Hilferty χ² ppf bugs vs scipy — do they move MSE?
+
+**Part B — χ² ppf:** WH vs `scipy.stats.chi2.ppf` @ df=256 — tertile Q1/Q2 Δ≈0;
+batch MSE ratio **1.001×** (12 batches/seed, numpy path only swaps ppf).
+
+**Part A2 — streams:** fnp vs numpy @ seed=42 (5 uniform + 2×3 f64 normals): **bit-identical**.
+
+**Part C — fnp f32 path (20 seeds × 20 batches):** aggregate MSE ratio fnp/numpy-mirror
+**0.935×** (within MC noise); `max|Δpred|≈0.02` from **implementation mismatch**
+(fnp `standard_normal(..., dtype=f32)` ≠ numpy `.astype(f32)`), not bad RNG.
+
+**Final verdict — PRNG/χ² CLOSED:** no material score lever; production `Estimator.predict`
+is deterministic. Do not chase numpy RNG migration.
+
+---
+
 ### Antithetic vs LHS — elección excluyente (2026-06-22)
 
 **Pregunta:** si solo puedes tener whitening + **una** técnica de reducción de varianza,
@@ -1329,10 +2201,16 @@ varianza/k/frac, no overhead LAPACK invisible.
 
 ## Next experiments to try (prioritized)
 
-1. **Leader's ~31% lower per-sample variance** — shrinkage α=0.01 gives only ~3.5% locally; GC CV closed; still unexplained.
-2. Optional grader A/B: **α=0.01 shrinkage whitening** at frac=0.155 (low risk, small upside).
-3. **Tail MLPs** (e.g. michael-byrd 8.06e-7 worst) — per-MLP diagnostics; L0 IS helped mean but spread remains ~13× best/worst.
-4. Keep **L0 radial IS** baseline unless a new method beats paired adjusted proxy on ≥20 seeds by ≥5% **and** grader public confirms.
+1. **Leader gap ~1.66× adjusted** (leader **mliston 1.684e-7** vs our **2.794e-7**); was
+   **1.41×** vs 2026-06-25 leader 1.985e-7. **Final-layer MSE mean ≈ tied** with top tier —
+   prioritize **tail MLPs + IQR** (EDA: truth_var ρ≈0.76), not L31 surrogates (CLOSED).
+2. ~~Whitener shrink A/B~~ **CLOSED** — fixed α=0.01 **2.835×10⁻⁷**, adapt **3.045×10⁻⁷**; ~~matmul cov~~ **3.589×10⁻⁷**; ~~frac=0.150~~ **3.074×10⁻⁷**; ~~adaptive L0~~ **1.34×** best honest (2026-07-01).
+3. ~~**Per-MLP tail diagnostics**~~ — refreshed under **2.774** submit (2026-07-10 dashboard).
+4. Keep **adaptive-K hold-out @ 2.774×10⁻⁷** baseline unless a new method beats grader public.
+
+**Closed — do not reopen without new evidence:**
+
+- L31 PC oracle ceiling (~2.4×) + predictability (PC2/3 R²≈0.01 from input) + GC oracle **and split** + G2IS + Neyman strata + RT MIS radial + Student-t + Laplace radial + WoS MC + Meta-CV + radial R_m + PRNG/χ² + **adaptive per-MLP L0 tilt** (pilot y_var / w0_cond / combo) → no input-side surrogate/GP path.
 
 ---
 
@@ -1340,7 +2218,33 @@ varianza/k/frac, no overhead LAPACK invisible.
 
 | Date | Change |
 |------|--------|
-| 2026-06-23 | Radial hybrid gate @ 50 seeds: **10% i.i.d. mix 1.091×** vs is_3 (19 win / 25 lose) — CLOSED |
+| 2026-07-10 | **Grader public: tercile hard upshift** (`submit_adaptive_k_hard018/`) — **3.571×10⁻⁷** (+28.7% vs 2.774) — **REJECTED**; local 0.951× reversed — CLOSED |
+| 2026-07-10 | **Leaderboard: adaptive-K hold-out easy↓** — **2.774×10⁻⁷** — **PROMOTED** prod |
+| 2026-07-10 | **Grader public: adaptive-K leaky cal** (`submit_adaptive_k/`) — **2.852×10⁻⁷** (+2.1% vs 2.794) — **REJECTED** |
+| 2026-07-10 | **Adaptive-K audit gate** (`gate_adaptive_k_audit.py`): submit-exact replay **1.040×** adj; conservative top-15% **inactive** (0% easy); hold-out tercile **0.723×** local only — still CLOSED |
+| 2026-07-01 | **Adaptive L0 gate** (`gate_adaptive_l0.py`, 20×20): oracle truth_var tilt **8.6× worse**; best honest γ=1.10 **1.34×** — CLOSED |
+| 2026-07-01 | **EXPERIMENTS audit:** headline + leaderboard + prod config updated to **2.794×10⁻⁷** official best; stale **3.107** refs marked; #19 / mliston #1 added |
+| 2026-07-01 | **EDA** (`eda_whest_comprehensive.py`, 80 seeds): truth_var ρ=0.76 with adj; cov/ESS flat — error is output-scale driven |
+| 2026-06-30 | **Phase 2 L0 proposal gate** (`gate_l0_phase2.py`, 20×20): best **1.228×** (boundary π=25/50/25) — CLOSED |
+| 2026-06-30 | **Phase 1 grader: frac=0.150** (`submit_frac150/`) — **3.074×10⁻⁷** (+10.0% vs prod 2.794) — **REJECTED**; local 0.990× reversed |
+| 2026-06-30 | **Phase 1 frac gate** (`gate_frac_phase1.py`, 20×20): local 0.150 → 0.990× — grader reversed |
+| 2026-06-30 | **Experiment C full gate** (`gate_neyman_experiment_c.py`, 20×20): oracle Neyman **1.467×** (S=3), **1.876×** (S=5) vs equal strata — CLOSED |
+| 2026-06-30 | **Grader public: matmul cov A/B 3.589×10⁻⁷** (`submit_ab_matmul/`, sym-einsum OFF) — **+28.5% vs prod 2.794**; mini-10 had 0.669× (misleading); einsum confirmed — CLOSED |
+| 2026-06-30 | **Grader public: shrink α=0.01 A/B 2.835×10⁻⁷** (`submit_ab_shrink/`) — **REJECTED** (+1.46% vs prod 2.794); mini-10 local 1.057× worse matched direction — CLOSED |
+| 2026-06-26 | Radial IS R_m audit (`audit_prod_rm.py` @ k=9942): sample ~17 ms (~5% predict); ctx R_m=0 — CLOSED |
+| 2026-06-26 | PRNG/χ² audit (`diag_rng_chi2_audit.py` 20×20): ppf 1.001×; PRNG closed; f32 path differs by design |
+| 2026-06-26 | L31 PCA+GC sanity decomposition: mc_project 1.0×; split Qᵀμ 1.3×; relu_gauss ~237k× (Jensen target) — CLOSED (wrong estimator, not wiring) |
+| 2026-06-26 | Meta-CV gate (`exp_meta_cv.py`, Stein poly + 32-task meta, 20×20): **1.150×** vs matched prod — CLOSED |
+| 2026-06-26 | Walk-on-spheres MC gate (`exp_wos_mc.py`, ray K=1–4 + tert, 20×20): best **115×** worse — CLOSED |
+| 2026-06-26 | Kotz Laplace radial gate (`exp_laplace_radial.py`, b=0.5–2, 20×20): best **19 411×** worse — CLOSED |
+| 2026-06-26 | Student-t input proposal gate (`exp_student_t_proposal.py`, ν=3–30, 20×20): best ν=30 **295×** worse; ESS<0.22 — CLOSED |
+| 2026-06-26 | RT MIS radial gate v2 (stratified tilts only): mis2 **4.979×** — CLOSED |
+| 2026-06-25 | L31 MI flow gate (`diag_mi_flow.py`, 20 seeds, k=9942): I_lineal≈0.0013 nats input→PC2/3; KPCA≈linear; KSG bias 0.17 — CLOSED |
+| 2026-06-25 | Leader snapshot: adjusted **1.985e-7** (3.3× vs MC); our gap **1.56×**; final MSE mean ≈ tied — hunt tails/IQR |
+| 2026-06-25 | L31 PC predictability gate (`diag_l31_pc_predictability.py`, 20 seeds): PC2/3 R²≈0.01 from input/early; late_pc123 only — CLOSED for GP/surrogate |
+| 2026-06-25 | G2IS honest split gate (`exp_gradient_guided_is.py`): Gram/Krylov pilot; best humble 1.765× worse; tilt 2.1–2.3× — CLOSED |
+| 2026-06-24 | L31 PCA + GC moment correction oracle gate (`exp_pca_moment_correction.py`): 67 899× worse @ r=3; Jensen/ReLU mismatch — CLOSED; split ran 2026-06-26 (same failure) |
+| 2026-06-24 | L31 PC oracle ceiling (`diag_l31_pc_oracle.py`): top-3 oracle_gain ~2.4×; geometry real, estimator path blocked |
 | 2026-06-23 | Radial strata gate @ **50 seeds**: is_5 **1.079×** vs is_3 (14 win / 27 lose) — CLOSED |
 | 2026-06-23 | **Grader public: post_l0 3.473e-7** — regression vs plain prod; reverted to plain then superseded by radial IS |
 | 2026-06-23 | Layer particles gate (`gate_layer_particles.py`): smc_l0_tilt 0.873× MSE; pivot SMC 0% resample — CLOSED; gain = L0 IS only |

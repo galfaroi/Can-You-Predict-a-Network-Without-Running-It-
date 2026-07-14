@@ -1,0 +1,15 @@
+{
+  "seeds": 20,
+  "pilot_k": 9942,
+  "nystrom_m": 1024,
+  "input_only_i_lineal_max": 0.001312542884341151,
+  "input_only_i_lineal_pc23": 0.001312542884341151,
+  "input_only_i_lineal_kpca23": 0.0012508636117976757,
+  "input_only_i_ksg_corr_max": 0.04721851263672523,
+  "ksg_bias_control": 0.17074214385945358,
+  "early_layer_max_i_ksg": 0.4618016761893798,
+  "i_cv_2x_nats": 0.35,
+  "gap": 266.65795394234857,
+  "verdict": "CLOSED",
+  "elapsed_s": 4802.815797791991
+}

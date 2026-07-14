@@ -1,0 +1,4892 @@
+{
+  "meta": {
+    "k": 9942,
+    "chunk": 500,
+    "n_runs": 80,
+    "seeds": 80,
+    "batches": 1,
+    "elapsed_s": 202.81100920797326,
+    "util_full": 0.15499041223161764
+  },
+  "final_mse": {
+    "mean": 3.7909526004883435e-06,
+    "p50": 3.2010208085448637e-06,
+    "p90": 6.534087700674105e-06
+  },
+  "final_adj": {
+    "mean": 5.875613063002113e-07,
+    "p50": 4.961275346783544e-07,
+    "p90": 1.0127209462850222e-06
+  },
+  "correlations_by_n_mse": {
+    "500": {
+      "mu_hat_norm": {
+        "pearson": 0.35667563620498666,
+        "spearman": 0.5595171120487576,
+        "r2": 0.12721750946223198,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.011035251909300107,
+        "spearman": 0.31779184247538683,
+        "r2": 0.00012177678470171166,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.06588839616396772,
+        "spearman": 0.35595405532114394,
+        "r2": 0.004341280749059956,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.024187269629578637,
+        "spearman": -0.0020862634786685424,
+        "r2": 0.000585024012133937,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.09068161228089217,
+        "spearman": -0.07442569151429912,
+        "r2": 0.008223154805862052,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.023668959100808063,
+        "spearman": -0.016502578527894985,
+        "r2": 0.0005602196249157248,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.16779499510021112,
+        "spearman": -0.00686826066572902,
+        "r2": 0.028155160380679875,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3703009398189341,
+        "spearman": 0.588537271448664,
+        "r2": 0.13712278603078584,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35712250147085295,
+        "spearman": 0.5657524613220816,
+        "r2": 0.12753648105679938,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1000": {
+      "mu_hat_norm": {
+        "pearson": 0.3578398039155346,
+        "spearman": 0.5598687294889827,
+        "r2": 0.12804932526630824,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.13382701958464763,
+        "spearman": 0.27674636661978436,
+        "r2": 0.01790967117090966,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.35795131578698064,
+        "spearman": 0.3875058602906704,
+        "r2": 0.12812914447363075,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07659832414111675,
+        "spearman": -0.017557430848570088,
+        "r2": 0.00586730326122759,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.1270159624661817,
+        "spearman": -0.05698546647913737,
+        "r2": 0.016133054721210474,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.14120181237464663,
+        "spearman": -0.005297702766057197,
+        "r2": 0.01993795181788491,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.014839022128188654,
+        "spearman": -0.1216361931551805,
+        "r2": 0.00022019657772087256,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37902945927950304,
+        "spearman": 0.5969292076887014,
+        "r2": 0.14366333100171247,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35832017318036524,
+        "spearman": 0.5680028129395218,
+        "r2": 0.12839334650800693,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1500": {
+      "mu_hat_norm": {
+        "pearson": 0.3574768063210974,
+        "spearman": 0.5617440225035162,
+        "r2": 0.1277896670575314,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.22023033686995336,
+        "spearman": 0.3213314580403188,
+        "r2": 0.048501401277853136,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.37929436520890564,
+        "spearman": 0.5014533520862635,
+        "r2": 0.14386421547922668,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.06807309386311032,
+        "spearman": -0.02252695733708392,
+        "r2": 0.004633946108095828,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.008003711073187023,
+        "spearman": -0.17611345522737928,
+        "r2": 6.405939094305656e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.10695733487236182,
+        "spearman": -0.12480075011720583,
+        "r2": 0.011439871482998546,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.10225449417328322,
+        "spearman": 0.012494139709329583,
+        "r2": 0.010455981578634012,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3756128768892048,
+        "spearman": 0.6003281762775434,
+        "r2": 0.14108503328498492,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3579695769234331,
+        "spearman": 0.569198312236287,
+        "r2": 0.1281422180027417,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2000": {
+      "mu_hat_norm": {
+        "pearson": 0.35664877973676223,
+        "spearman": 0.5610642287857478,
+        "r2": 0.12719835208772154,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.2686018602900648,
+        "spearman": 0.4110407876230661,
+        "r2": 0.07214695935128347,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.425005783800646,
+        "spearman": 0.41289263947491794,
+        "r2": 0.18062991626400146,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.11635206526509342,
+        "spearman": -0.04924988279418659,
+        "r2": 0.01353780309145256,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.00895201721979863,
+        "spearman": -0.1355368026254102,
+        "r2": 8.013861230357119e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.18094775655776227,
+        "spearman": -0.07130801687763715,
+        "r2": 0.0327420906032872,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.07822810579708302,
+        "spearman": -0.01901078293483357,
+        "r2": 0.006119636536599613,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3716536448894282,
+        "spearman": 0.5955696202531645,
+        "r2": 0.1381264317595972,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3571125469088584,
+        "spearman": 0.5656118143459916,
+        "r2": 0.1275293711597316,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2500": {
+      "mu_hat_norm": {
+        "pearson": 0.35755641456608556,
+        "spearman": 0.5641584622597281,
+        "r2": 0.12784658959735443,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.16788981500662636,
+        "spearman": 0.4224800750117206,
+        "r2": 0.028186989982959224,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.2806847568219129,
+        "spearman": 0.4917487107360525,
+        "r2": 0.07878393271217639,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.04055862400808071,
+        "spearman": 0.02969995311767464,
+        "r2": 0.001645001981428861,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.002349212983817791,
+        "spearman": -0.15379746835443037,
+        "r2": 5.518801643338089e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.12644793683021216,
+        "spearman": -0.08241912798874826,
+        "r2": 0.015989080728617325,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.2098487040132953,
+        "spearman": 0.09737458977965308,
+        "r2": 0.04403647857605962,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37208113103157403,
+        "spearman": 0.6032114392873886,
+        "r2": 0.13844436806973537,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3580380429275841,
+        "spearman": 0.5694561650257852,
+        "r2": 0.12819124018341457,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3000": {
+      "mu_hat_norm": {
+        "pearson": 0.3577950782072486,
+        "spearman": 0.5676746366619784,
+        "r2": 0.12801731798933114,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.07418991044036206,
+        "spearman": 0.24948429442100328,
+        "r2": 0.005504142811148944,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.38692939944919336,
+        "spearman": 0.4940693858415377,
+        "r2": 0.14971436015811343,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.09420104289949963,
+        "spearman": -0.01022034692920769,
+        "r2": 0.008873836483353369,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.032832002511232854,
+        "spearman": -0.0975855602437881,
+        "r2": 0.0010779403888976004,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.24304445772866298,
+        "spearman": -0.20222691045475855,
+        "r2": 0.059070608432619846,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.23138109766896903,
+        "spearman": 0.1544069385841538,
+        "r2": 0.05353721235849698,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37154265677393483,
+        "spearman": 0.5998827941865917,
+        "r2": 0.13804394580263393,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3582691948618053,
+        "spearman": 0.5695968120018754,
+        "r2": 0.12835681598692622,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3500": {
+      "mu_hat_norm": {
+        "pearson": 0.3589141738921027,
+        "spearman": 0.5649789029535865,
+        "r2": 0.1288193842206505,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.002510176731476209,
+        "spearman": 0.1750586029067042,
+        "r2": 6.300987223244583e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.27685612509254903,
+        "spearman": 0.4908579465541491,
+        "r2": 0.07664931400126115,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.03480524157105999,
+        "spearman": -0.019362400375058608,
+        "r2": 0.0012114048408198427,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08209738160968204,
+        "spearman": -0.12318330989217065,
+        "r2": 0.006739980067165759,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.16403102383600826,
+        "spearman": -0.22630098452883263,
+        "r2": 0.02690617678068911,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19279382608363632,
+        "spearman": 0.1296530707923113,
+        "r2": 0.03716945937596741,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3739285240181818,
+        "spearman": 0.5994608532583217,
+        "r2": 0.13982254107441594,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3593966327002942,
+        "spearman": 0.569479606188467,
+        "r2": 0.12916593959631018,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4000": {
+      "mu_hat_norm": {
+        "pearson": 0.35863525577020716,
+        "spearman": 0.5679324894514769,
+        "r2": 0.1286192466813619,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.07011829413935956,
+        "spearman": 0.041865916549460855,
+        "r2": 0.004916575173013746,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.31654459226426257,
+        "spearman": 0.4693624003750586,
+        "r2": 0.10020047889174824,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.04023345229244553,
+        "spearman": -0.09547585560243789,
+        "r2": 0.0016187306833684903,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.0868155329680899,
+        "spearman": -0.0639943741209564,
+        "r2": 0.007536936764533504,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.12015339711982886,
+        "spearman": -0.13633380215658697,
+        "r2": 0.0144368388394353,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19612119447490972,
+        "spearman": 0.15131270511017347,
+        "r2": 0.03846352292226536,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3741865556068585,
+        "spearman": 0.5958040318799813,
+        "r2": 0.1400155783969246,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3591177413212507,
+        "spearman": 0.5697374589779653,
+        "r2": 0.1289655521316767,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4500": {
+      "mu_hat_norm": {
+        "pearson": 0.3587854443214926,
+        "spearman": 0.56685419596812,
+        "r2": 0.12872699505697088,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.04027854999428216,
+        "spearman": 0.23656821378340365,
+        "r2": 0.0016223615896418875,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.39352985254863426,
+        "spearman": 0.5651195499296765,
+        "r2": 0.15486574484694982,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.0418462056505708,
+        "spearman": -0.14624941397093297,
+        "r2": 0.0017511049273498639,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.0554963073890351,
+        "spearman": -0.04777308954524145,
+        "r2": 0.0030798401338182715,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.06044174899106367,
+        "spearman": -0.2672526957337084,
+        "r2": 0.0036532050210987465,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.1603959228843233,
+        "spearman": 0.1056024378809189,
+        "r2": 0.025726852077913788,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3746718180200419,
+        "spearman": 0.5973277074542898,
+        "r2": 0.1403789712184434,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3592648015269634,
+        "spearman": 0.570042194092827,
+        "r2": 0.1290711976162084,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5000": {
+      "mu_hat_norm": {
+        "pearson": 0.35833947272302646,
+        "spearman": 0.5678387248007501,
+        "r2": 0.12840717771141663,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.013723771046704736,
+        "spearman": 0.2461556493202063,
+        "r2": 0.0001883418917423712,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.417654314694421,
+        "spearman": 0.5546413502109705,
+        "r2": 0.17443512658286645,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.0013446480719582835,
+        "spearman": -0.12531645569620256,
+        "r2": 1.808078437421129e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.05735578696058281,
+        "spearman": 0.028012189404594465,
+        "r2": 0.003289686297867761,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.0680384779979301,
+        "spearman": -0.18319268635724334,
+        "r2": 0.0046292344882748184,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.17108222970420356,
+        "spearman": 0.10998593530239101,
+        "r2": 0.02926912932056187,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3747892705761763,
+        "spearman": 0.5979371776840131,
+        "r2": 0.14046699733902226,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3588171207126591,
+        "spearman": 0.5690811064228787,
+        "r2": 0.12874972611652297,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5500": {
+      "mu_hat_norm": {
+        "pearson": 0.3585263506765737,
+        "spearman": 0.5663150492264417,
+        "r2": 0.1285411441294615,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.0027606636064337192,
+        "spearman": 0.2461556493202063,
+        "r2": 7.621263547887629e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.46877939978706373,
+        "spearman": 0.5674636661978435,
+        "r2": 0.21975412566471972,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.18292835300093652,
+        "spearman": -0.2179324894514768,
+        "r2": 0.03346278233163524,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.023447021751563157,
+        "spearman": -0.007196436943272386,
+        "r2": 0.0005497628290182759,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.17441567236640232,
+        "spearman": -0.2648616971401782,
+        "r2": 0.0304208267670242,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19816977090382915,
+        "spearman": 0.13703703703703704,
+        "r2": 0.03927125810007613,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37494095097921115,
+        "spearman": 0.5965072667604314,
+        "r2": 0.1405807167211952,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35900580578652214,
+        "spearman": 0.569620253164557,
+        "r2": 0.12888516858843005,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6000": {
+      "mu_hat_norm": {
+        "pearson": 0.3582708675449018,
+        "spearman": 0.5669714017815284,
+        "r2": 0.12835801453137655,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.09689565989131718,
+        "spearman": 0.31462728551336144,
+        "r2": 0.009388768905773814,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.41960010984425933,
+        "spearman": 0.5582278481012659,
+        "r2": 0.1760642521813145,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.09537737069379058,
+        "spearman": -0.20534458509142053,
+        "r2": 0.009096842840460743,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08268307946062264,
+        "spearman": -0.01849507735583685,
+        "r2": 0.006836491629091638,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.1486685569236843,
+        "spearman": -0.2573136427566808,
+        "r2": 0.02210233981777076,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19678278693051085,
+        "spearman": 0.12667604313173936,
+        "r2": 0.038723465232138835,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37476080545515106,
+        "spearman": 0.598241912798875,
+        "r2": 0.14044566130539357,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35874026899501243,
+        "spearman": 0.5706516643225504,
+        "r2": 0.12869458059861388,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6500": {
+      "mu_hat_norm": {
+        "pearson": 0.358296906751971,
+        "spearman": 0.5674871073605251,
+        "r2": 0.1283766733880306,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14767091060071505,
+        "spearman": 0.31122831692451947,
+        "r2": 0.021806697837644377,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6009498259896008,
+        "spearman": 0.6150023441162682,
+        "r2": 0.36114069335693144,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.081447571027136,
+        "spearman": -0.17698077824660108,
+        "r2": 0.0066337068262203635,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.09530590942060926,
+        "spearman": -0.036615096108766995,
+        "r2": 0.009083216370489377,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.02843318887330716,
+        "spearman": -0.12409751523675576,
+        "r2": 0.0008084462295051581,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.24179273950223068,
+        "spearman": 0.11678387248007502,
+        "r2": 0.05846372887599358,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37656350410974315,
+        "spearman": 0.599367088607595,
+        "r2": 0.14180007262740854,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35876406499469304,
+        "spearman": 0.5693858415377403,
+        "r2": 0.12871165433151632,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7000": {
+      "mu_hat_norm": {
+        "pearson": 0.35860606022913744,
+        "spearman": 0.5678152836380685,
+        "r2": 0.12859830643306375,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14202343374105172,
+        "spearman": 0.2904125644631974,
+        "r2": 0.02017065573159891,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6871550720091955,
+        "spearman": 0.629535864978903,
+        "r2": 0.4721820929879626,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.04640149309049025,
+        "spearman": -0.1456868260665729,
+        "r2": 0.0021530985610268144,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.15760817052555084,
+        "spearman": -0.1056024378809189,
+        "r2": 0.024840335416411116,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.0016916206743556178,
+        "spearman": -0.13673230192217536,
+        "r2": 2.861580505907355e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.2280266819736545,
+        "spearman": 0.11842475386779186,
+        "r2": 0.05199616769191417,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37644797726412893,
+        "spearman": 0.5973745897796532,
+        "r2": 0.14171307958625412,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3590763769514399,
+        "spearman": 0.5705813408345054,
+        "r2": 0.12893584448457257,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7500": {
+      "mu_hat_norm": {
+        "pearson": 0.3590494635596141,
+        "spearman": 0.5653305203938116,
+        "r2": 0.12891651728244666,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.27827444487360653,
+        "spearman": 0.33909985935302395,
+        "r2": 0.07743666666971388,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6576076872871404,
+        "spearman": 0.6879278012189405,
+        "r2": 0.4324478703791414,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.13584955107807906,
+        "spearman": -0.10222691045475857,
+        "r2": 0.01845510052811561,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.1824979882930436,
+        "spearman": -0.10004688232536334,
+        "r2": 0.03330551573100787,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.024582249487593938,
+        "spearman": -0.04287388654477262,
+        "r2": 0.0006042869898703124,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.14893545008176337,
+        "spearman": 0.10717299578059071,
+        "r2": 0.02218176829105743,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37615070065959477,
+        "spearman": 0.5977965307079232,
+        "r2": 0.14148934960670406,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35951698625524436,
+        "spearman": 0.569971870604782,
+        "r2": 0.12925246340605356,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8000": {
+      "mu_hat_norm": {
+        "pearson": 0.3588734527289055,
+        "spearman": 0.5653305203938116,
+        "r2": 0.12879015507356595,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.140506955761779,
+        "spearman": 0.25867323019221755,
+        "r2": 0.019742204617442517,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.7673510603582288,
+        "spearman": 0.7870370370370372,
+        "r2": 0.588827649832898,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.08944553164991809,
+        "spearman": -0.041373652133145804,
+        "r2": 0.008000503132136499,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.1731559097216491,
+        "spearman": -0.05208626347866854,
+        "r2": 0.029982969071531893,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.04512113140072219,
+        "spearman": -0.02393342709798406,
+        "r2": 0.0020359164988812384,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.0621135147992314,
+        "spearman": 0.041068917018284114,
+        "r2": 0.003858088720714338,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3758724120735699,
+        "spearman": 0.5929442100328176,
+        "r2": 0.14128007015800353,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35934732729094754,
+        "spearman": 0.5694092827004219,
+        "r2": 0.12913050163114737,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8500": {
+      "mu_hat_norm": {
+        "pearson": 0.35878107597117975,
+        "spearman": 0.5661978434130333,
+        "r2": 0.12872386047503745,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14284938602153952,
+        "spearman": 0.25196905766526023,
+        "r2": 0.02040594708673081,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.8395981020923562,
+        "spearman": 0.8202531645569622,
+        "r2": 0.7049249730370866,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.053698746928525,
+        "spearman": 0.055672761368963895,
+        "r2": 0.002883555421693773,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.1500302911103134,
+        "spearman": -0.048148148148148155,
+        "r2": 0.022509088250645386,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.00014871191808754625,
+        "spearman": -0.023488045007032353,
+        "r2": 2.2115234581277063e-08,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.08983719400293927,
+        "spearman": 0.05806375996249414,
+        "r2": 0.008070721426321748,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37521872434547915,
+        "spearman": 0.5949132676980778,
+        "r2": 0.14078909109944868,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35925140376990944,
+        "spearman": 0.5694327238631037,
+        "r2": 0.1290615711106505,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9000": {
+      "mu_hat_norm": {
+        "pearson": 0.35856906870847144,
+        "spearman": 0.5661744022503516,
+        "r2": 0.12857177703446052,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.10503375442641444,
+        "spearman": 0.3218237224566338,
+        "r2": 0.011032089568908336,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9151718042333976,
+        "spearman": 0.8878340365682139,
+        "r2": 0.8375394312638123,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07981407437894839,
+        "spearman": -0.030520393811533052,
+        "r2": 0.006370286468968305,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.13747300906354368,
+        "spearman": -0.09146741678387249,
+        "r2": 0.018898828220985164,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.05441383046892495,
+        "spearman": -0.08401312705110174,
+        "r2": 0.0029608649463009054,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.07768087121080475,
+        "spearman": 0.10377402719174872,
+        "r2": 0.006034317752069634,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37486548007076914,
+        "spearman": 0.592991092358181,
+        "r2": 0.14052412814868823,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35904095484998455,
+        "spearman": 0.569690576652602,
+        "r2": 0.12891040725958863,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9500": {
+      "mu_hat_norm": {
+        "pearson": 0.3587496982730872,
+        "spearman": 0.565799343647445,
+        "r2": 0.12870134601103111,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.10334825779351262,
+        "spearman": 0.2918893577121425,
+        "r2": 0.01068086238895434,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9465029407705335,
+        "spearman": 0.9410689170182843,
+        "r2": 0.8958678168872681,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.06483676457408186,
+        "spearman": -0.013666197843413035,
+        "r2": 0.004203806040434916,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.07657539293272221,
+        "spearman": -0.021917487107360526,
+        "r2": 0.005863790802800803,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.04807557152682604,
+        "spearman": 0.006633849038912331,
+        "r2": 0.0023112605776309664,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.0005697164511721427,
+        "spearman": 0.0018284106891701829,
+        "r2": 3.2457683473618044e-07,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37470924019221985,
+        "spearman": 0.5960150023441163,
+        "r2": 0.1404070146854307,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35922671261192074,
+        "spearman": 0.5691045475855603,
+        "r2": 0.1290438310539675,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9942": {
+      "mu_hat_norm": {
+        "pearson": 0.3586626545227595,
+        "spearman": 0.5650726676043132,
+        "r2": 0.12863889974931236,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999999,
+        "spearman": 1.0,
+        "r2": 0.9999999999999998,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.0026029155699613324,
+        "spearman": 0.05883731833098922,
+        "r2": 6.775169464347128e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.05347067641026859,
+        "spearman": 0.006657290201594,
+        "r2": 0.002859113235771654,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.034467780185593676,
+        "spearman": -0.019573370839193624,
+        "r2": 0.001188027870922404,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.05743591959354342,
+        "spearman": -0.034903891233005156,
+        "r2": 0.0032988848595559847,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3748846507172528,
+        "spearman": 0.5982184716361932,
+        "r2": 0.14053850134339663,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35913595425499956,
+        "spearman": 0.5688232536333802,
+        "r2": 0.12897863363864914,
+        "n": 80,
+        "deployable": true
+      }
+    }
+  },
+  "correlations_by_n_adj": {
+    "500": {
+      "mu_hat_norm": {
+        "pearson": 0.35667563620498666,
+        "spearman": 0.5595171120487576,
+        "r2": 0.12721750946223198,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.01103525190930011,
+        "spearman": 0.31779184247538683,
+        "r2": 0.00012177678470171172,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.0658883961639677,
+        "spearman": 0.35595405532114394,
+        "r2": 0.004341280749059954,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.024187269629578637,
+        "spearman": -0.0020862634786685424,
+        "r2": 0.000585024012133937,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.09068161228089217,
+        "spearman": -0.07442569151429912,
+        "r2": 0.008223154805862052,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.023668959100808067,
+        "spearman": -0.016502578527894985,
+        "r2": 0.000560219624915725,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.16779499510021112,
+        "spearman": -0.00686826066572902,
+        "r2": 0.028155160380679875,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3703009398189341,
+        "spearman": 0.588537271448664,
+        "r2": 0.13712278603078584,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3571225014708529,
+        "spearman": 0.5657524613220816,
+        "r2": 0.12753648105679932,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1000": {
+      "mu_hat_norm": {
+        "pearson": 0.3578398039155346,
+        "spearman": 0.5598687294889827,
+        "r2": 0.12804932526630824,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.13382701958464763,
+        "spearman": 0.27674636661978436,
+        "r2": 0.01790967117090966,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.35795131578698064,
+        "spearman": 0.3875058602906704,
+        "r2": 0.12812914447363075,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07659832414111672,
+        "spearman": -0.017557430848570088,
+        "r2": 0.0058673032612275855,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.12701596246618166,
+        "spearman": -0.05698546647913737,
+        "r2": 0.016133054721210467,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.14120181237464663,
+        "spearman": -0.005297702766057197,
+        "r2": 0.01993795181788491,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.014839022128188648,
+        "spearman": -0.1216361931551805,
+        "r2": 0.00022019657772087234,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3790294592795031,
+        "spearman": 0.5969292076887014,
+        "r2": 0.1436633310017125,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35832017318036524,
+        "spearman": 0.5680028129395218,
+        "r2": 0.12839334650800693,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1500": {
+      "mu_hat_norm": {
+        "pearson": 0.35747680632109746,
+        "spearman": 0.5617440225035162,
+        "r2": 0.12778966705753142,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.22023033686995336,
+        "spearman": 0.3213314580403188,
+        "r2": 0.048501401277853136,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.3792943652089056,
+        "spearman": 0.5014533520862635,
+        "r2": 0.14386421547922665,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.06807309386311035,
+        "spearman": -0.02252695733708392,
+        "r2": 0.004633946108095832,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.008003711073187009,
+        "spearman": -0.17611345522737928,
+        "r2": 6.405939094305633e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.10695733487236178,
+        "spearman": -0.12480075011720583,
+        "r2": 0.011439871482998538,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.10225449417328324,
+        "spearman": 0.012494139709329583,
+        "r2": 0.010455981578634015,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37561287688920475,
+        "spearman": 0.6003281762775434,
+        "r2": 0.1410850332849849,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3579695769234331,
+        "spearman": 0.569198312236287,
+        "r2": 0.1281422180027417,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2000": {
+      "mu_hat_norm": {
+        "pearson": 0.3566487797367623,
+        "spearman": 0.5610642287857478,
+        "r2": 0.1271983520877216,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.2686018602900647,
+        "spearman": 0.4110407876230661,
+        "r2": 0.07214695935128344,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.42500578380064596,
+        "spearman": 0.41289263947491794,
+        "r2": 0.18062991626400143,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1163520652650934,
+        "spearman": -0.04924988279418659,
+        "r2": 0.013537803091452553,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.008952017219798603,
+        "spearman": -0.1355368026254102,
+        "r2": 8.01386123035707e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.18094775655776227,
+        "spearman": -0.07130801687763715,
+        "r2": 0.0327420906032872,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.07822810579708303,
+        "spearman": -0.01901078293483357,
+        "r2": 0.006119636536599616,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37165364488942826,
+        "spearman": 0.5955696202531645,
+        "r2": 0.13812643175959724,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3571125469088584,
+        "spearman": 0.5656118143459916,
+        "r2": 0.1275293711597316,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2500": {
+      "mu_hat_norm": {
+        "pearson": 0.35755641456608556,
+        "spearman": 0.5641584622597281,
+        "r2": 0.12784658959735443,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.16788981500662636,
+        "spearman": 0.4224800750117206,
+        "r2": 0.028186989982959224,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.2806847568219129,
+        "spearman": 0.4917487107360525,
+        "r2": 0.07878393271217639,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.040558624008080704,
+        "spearman": 0.02969995311767464,
+        "r2": 0.0016450019814288606,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.0023492129838177805,
+        "spearman": -0.15379746835443037,
+        "r2": 5.5188016433380395e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.12644793683021216,
+        "spearman": -0.08241912798874826,
+        "r2": 0.015989080728617325,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.20984870401329536,
+        "spearman": 0.09737458977965308,
+        "r2": 0.04403647857605965,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.372081131031574,
+        "spearman": 0.6032114392873886,
+        "r2": 0.1384443680697353,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3580380429275841,
+        "spearman": 0.5694561650257852,
+        "r2": 0.12819124018341457,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3000": {
+      "mu_hat_norm": {
+        "pearson": 0.35779507820724854,
+        "spearman": 0.5676746366619784,
+        "r2": 0.1280173179893311,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.07418991044036204,
+        "spearman": 0.24948429442100328,
+        "r2": 0.00550414281114894,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.38692939944919336,
+        "spearman": 0.4940693858415377,
+        "r2": 0.14971436015811343,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.09420104289949963,
+        "spearman": -0.01022034692920769,
+        "r2": 0.008873836483353369,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.03283200251123284,
+        "spearman": -0.0975855602437881,
+        "r2": 0.0010779403888975996,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.24304445772866298,
+        "spearman": -0.20222691045475855,
+        "r2": 0.059070608432619846,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.23138109766896903,
+        "spearman": 0.1544069385841538,
+        "r2": 0.05353721235849698,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37154265677393483,
+        "spearman": 0.5998827941865917,
+        "r2": 0.13804394580263393,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35826919486180525,
+        "spearman": 0.5695968120018754,
+        "r2": 0.1283568159869262,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3500": {
+      "mu_hat_norm": {
+        "pearson": 0.3589141738921026,
+        "spearman": 0.5649789029535865,
+        "r2": 0.12881938422065048,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.002510176731476202,
+        "spearman": 0.1750586029067042,
+        "r2": 6.300987223244548e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.276856125092549,
+        "spearman": 0.4908579465541491,
+        "r2": 0.07664931400126113,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.034805241571059964,
+        "spearman": -0.019362400375058608,
+        "r2": 0.0012114048408198407,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08209738160968204,
+        "spearman": -0.12318330989217065,
+        "r2": 0.006739980067165759,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.16403102383600826,
+        "spearman": -0.22630098452883263,
+        "r2": 0.02690617678068911,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19279382608363632,
+        "spearman": 0.1296530707923113,
+        "r2": 0.03716945937596741,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3739285240181818,
+        "spearman": 0.5994608532583217,
+        "r2": 0.13982254107441594,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3593966327002942,
+        "spearman": 0.569479606188467,
+        "r2": 0.12916593959631018,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4000": {
+      "mu_hat_norm": {
+        "pearson": 0.3586352557702071,
+        "spearman": 0.5679324894514769,
+        "r2": 0.12861924668136188,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.07011829413935954,
+        "spearman": 0.041865916549460855,
+        "r2": 0.004916575173013742,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.31654459226426257,
+        "spearman": 0.4693624003750586,
+        "r2": 0.10020047889174824,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.04023345229244552,
+        "spearman": -0.09547585560243789,
+        "r2": 0.00161873068336849,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08681553296808991,
+        "spearman": -0.0639943741209564,
+        "r2": 0.007536936764533507,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.12015339711982889,
+        "spearman": -0.13633380215658697,
+        "r2": 0.014436838839435306,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.1961211944749097,
+        "spearman": 0.15131270511017347,
+        "r2": 0.03846352292226535,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3741865556068585,
+        "spearman": 0.5958040318799813,
+        "r2": 0.1400155783969246,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35911774132125074,
+        "spearman": 0.5697374589779653,
+        "r2": 0.12896555213167676,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4500": {
+      "mu_hat_norm": {
+        "pearson": 0.3587854443214927,
+        "spearman": 0.56685419596812,
+        "r2": 0.1287269950569709,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.040278549994282174,
+        "spearman": 0.23656821378340365,
+        "r2": 0.0016223615896418886,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.39352985254863426,
+        "spearman": 0.5651195499296765,
+        "r2": 0.15486574484694982,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.041846205650570796,
+        "spearman": -0.14624941397093297,
+        "r2": 0.0017511049273498632,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.05549630738903509,
+        "spearman": -0.04777308954524145,
+        "r2": 0.0030798401338182706,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.06044174899106371,
+        "spearman": -0.2672526957337084,
+        "r2": 0.0036532050210987504,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.16039592288432333,
+        "spearman": 0.1056024378809189,
+        "r2": 0.0257268520779138,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3746718180200419,
+        "spearman": 0.5973277074542898,
+        "r2": 0.1403789712184434,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3592648015269634,
+        "spearman": 0.570042194092827,
+        "r2": 0.1290711976162084,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5000": {
+      "mu_hat_norm": {
+        "pearson": 0.3583394727230264,
+        "spearman": 0.5678387248007501,
+        "r2": 0.12840717771141658,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": -0.01372377104670475,
+        "spearman": 0.2461556493202063,
+        "r2": 0.0001883418917423716,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.41765431469442094,
+        "spearman": 0.5546413502109705,
+        "r2": 0.1744351265828664,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.0013446480719582904,
+        "spearman": -0.12531645569620256,
+        "r2": 1.8080784374211477e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.05735578696058283,
+        "spearman": 0.028012189404594465,
+        "r2": 0.003289686297867763,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.06803847799793011,
+        "spearman": -0.18319268635724334,
+        "r2": 0.00462923448827482,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.17108222970420353,
+        "spearman": 0.10998593530239101,
+        "r2": 0.02926912932056186,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3747892705761763,
+        "spearman": 0.5979371776840131,
+        "r2": 0.14046699733902226,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3588171207126591,
+        "spearman": 0.5690811064228787,
+        "r2": 0.12874972611652297,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5500": {
+      "mu_hat_norm": {
+        "pearson": 0.3585263506765737,
+        "spearman": 0.5663150492264417,
+        "r2": 0.1285411441294615,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.0027606636064337296,
+        "spearman": 0.2461556493202063,
+        "r2": 7.6212635478876865e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.4687793997870637,
+        "spearman": 0.5674636661978435,
+        "r2": 0.2197541256647197,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1829283530009365,
+        "spearman": -0.2179324894514768,
+        "r2": 0.03346278233163523,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.02344702175156317,
+        "spearman": -0.007196436943272386,
+        "r2": 0.0005497628290182765,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.17441567236640226,
+        "spearman": -0.2648616971401782,
+        "r2": 0.03042082676702418,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19816977090382917,
+        "spearman": 0.13703703703703704,
+        "r2": 0.03927125810007614,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3749409509792112,
+        "spearman": 0.5965072667604314,
+        "r2": 0.14058071672119526,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35900580578652214,
+        "spearman": 0.569620253164557,
+        "r2": 0.12888516858843005,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6000": {
+      "mu_hat_norm": {
+        "pearson": 0.35827086754490167,
+        "spearman": 0.5669714017815284,
+        "r2": 0.1283580145313765,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.09689565989131718,
+        "spearman": 0.31462728551336144,
+        "r2": 0.009388768905773814,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.4196001098442592,
+        "spearman": 0.5582278481012659,
+        "r2": 0.1760642521813144,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.09537737069379057,
+        "spearman": -0.20534458509142053,
+        "r2": 0.00909684284046074,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08268307946062266,
+        "spearman": -0.01849507735583685,
+        "r2": 0.00683649162909164,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.1486685569236843,
+        "spearman": -0.2573136427566808,
+        "r2": 0.02210233981777076,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.19678278693051088,
+        "spearman": 0.12667604313173936,
+        "r2": 0.03872346523213884,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3747608054551511,
+        "spearman": 0.598241912798875,
+        "r2": 0.14044566130539363,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35874026899501243,
+        "spearman": 0.5706516643225504,
+        "r2": 0.12869458059861388,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6500": {
+      "mu_hat_norm": {
+        "pearson": 0.358296906751971,
+        "spearman": 0.5674871073605251,
+        "r2": 0.1283766733880306,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14767091060071502,
+        "spearman": 0.31122831692451947,
+        "r2": 0.021806697837644367,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6009498259896007,
+        "spearman": 0.6150023441162682,
+        "r2": 0.36114069335693133,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.08144757102713601,
+        "spearman": -0.17698077824660108,
+        "r2": 0.006633706826220365,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.09530590942060929,
+        "spearman": -0.036615096108766995,
+        "r2": 0.009083216370489382,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.028433188873307154,
+        "spearman": -0.12409751523675576,
+        "r2": 0.0008084462295051577,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.24179273950223068,
+        "spearman": 0.11678387248007502,
+        "r2": 0.05846372887599358,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3765635041097432,
+        "spearman": 0.599367088607595,
+        "r2": 0.1418000726274086,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35876406499469304,
+        "spearman": 0.5693858415377403,
+        "r2": 0.12871165433151632,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7000": {
+      "mu_hat_norm": {
+        "pearson": 0.35860606022913744,
+        "spearman": 0.5678152836380685,
+        "r2": 0.12859830643306375,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14202343374105172,
+        "spearman": 0.2904125644631974,
+        "r2": 0.02017065573159891,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6871550720091952,
+        "spearman": 0.629535864978903,
+        "r2": 0.47218209298796227,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.04640149309049027,
+        "spearman": -0.1456868260665729,
+        "r2": 0.002153098561026816,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.15760817052555082,
+        "spearman": -0.1056024378809189,
+        "r2": 0.024840335416411105,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.0016916206743556178,
+        "spearman": -0.13673230192217536,
+        "r2": 2.861580505907355e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.22802668197365447,
+        "spearman": 0.11842475386779186,
+        "r2": 0.051996167691914154,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37644797726412893,
+        "spearman": 0.5973745897796532,
+        "r2": 0.14171307958625412,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3590763769514399,
+        "spearman": 0.5705813408345054,
+        "r2": 0.12893584448457257,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7500": {
+      "mu_hat_norm": {
+        "pearson": 0.3590494635596141,
+        "spearman": 0.5653305203938116,
+        "r2": 0.12891651728244666,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.27827444487360653,
+        "spearman": 0.33909985935302395,
+        "r2": 0.07743666666971388,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.6576076872871401,
+        "spearman": 0.6879278012189405,
+        "r2": 0.4324478703791411,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.13584955107807908,
+        "spearman": -0.10222691045475857,
+        "r2": 0.01845510052811562,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.18249798829304364,
+        "spearman": -0.10004688232536334,
+        "r2": 0.033305515731007894,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.024582249487593945,
+        "spearman": -0.04287388654477262,
+        "r2": 0.0006042869898703128,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.1489354500817634,
+        "spearman": 0.10717299578059071,
+        "r2": 0.022181768291057436,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37615070065959477,
+        "spearman": 0.5977965307079232,
+        "r2": 0.14148934960670406,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3595169862552444,
+        "spearman": 0.569971870604782,
+        "r2": 0.1292524634060536,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8000": {
+      "mu_hat_norm": {
+        "pearson": 0.3588734527289055,
+        "spearman": 0.5653305203938116,
+        "r2": 0.12879015507356595,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.14050695576177896,
+        "spearman": 0.25867323019221755,
+        "r2": 0.01974220461744251,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.7673510603582288,
+        "spearman": 0.7870370370370372,
+        "r2": 0.588827649832898,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.08944553164991806,
+        "spearman": -0.041373652133145804,
+        "r2": 0.008000503132136494,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.17315590972164913,
+        "spearman": -0.05208626347866854,
+        "r2": 0.029982969071531904,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.04512113140072219,
+        "spearman": -0.02393342709798406,
+        "r2": 0.0020359164988812384,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.06211351479923141,
+        "spearman": 0.041068917018284114,
+        "r2": 0.0038580887207143397,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3758724120735699,
+        "spearman": 0.5929442100328176,
+        "r2": 0.14128007015800353,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35934732729094754,
+        "spearman": 0.5694092827004219,
+        "r2": 0.12913050163114737,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8500": {
+      "mu_hat_norm": {
+        "pearson": 0.35878107597117975,
+        "spearman": 0.5661978434130333,
+        "r2": 0.12872386047503745,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.1428493860215395,
+        "spearman": 0.25196905766526023,
+        "r2": 0.0204059470867308,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.8395981020923562,
+        "spearman": 0.8202531645569622,
+        "r2": 0.7049249730370866,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.05369874692852499,
+        "spearman": 0.055672761368963895,
+        "r2": 0.0028835554216937722,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.1500302911103134,
+        "spearman": -0.048148148148148155,
+        "r2": 0.022509088250645386,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.00014871191808756706,
+        "spearman": -0.023488045007032353,
+        "r2": 2.2115234581283257e-08,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.08983719400293924,
+        "spearman": 0.05806375996249414,
+        "r2": 0.008070721426321743,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3752187243454791,
+        "spearman": 0.5949132676980778,
+        "r2": 0.14078909109944862,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3592514037699094,
+        "spearman": 0.5694327238631037,
+        "r2": 0.12906157111065047,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9000": {
+      "mu_hat_norm": {
+        "pearson": 0.3585690687084714,
+        "spearman": 0.5661744022503516,
+        "r2": 0.12857177703446046,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.10503375442641441,
+        "spearman": 0.3218237224566338,
+        "r2": 0.011032089568908329,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9151718042333976,
+        "spearman": 0.8878340365682139,
+        "r2": 0.8375394312638123,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07981407437894839,
+        "spearman": -0.030520393811533052,
+        "r2": 0.006370286468968305,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.13747300906354365,
+        "spearman": -0.09146741678387249,
+        "r2": 0.018898828220985153,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.054413830468924944,
+        "spearman": -0.08401312705110174,
+        "r2": 0.0029608649463009045,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.07768087121080475,
+        "spearman": 0.10377402719174872,
+        "r2": 0.006034317752069634,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3748654800707691,
+        "spearman": 0.592991092358181,
+        "r2": 0.14052412814868817,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3590409548499845,
+        "spearman": 0.569690576652602,
+        "r2": 0.1289104072595886,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9500": {
+      "mu_hat_norm": {
+        "pearson": 0.3587496982730872,
+        "spearman": 0.565799343647445,
+        "r2": 0.12870134601103111,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.10334825779351263,
+        "spearman": 0.2918893577121425,
+        "r2": 0.010680862388954344,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9465029407705335,
+        "spearman": 0.9410689170182843,
+        "r2": 0.8958678168872681,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.06483676457408187,
+        "spearman": -0.013666197843413035,
+        "r2": 0.004203806040434918,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.07657539293272222,
+        "spearman": -0.021917487107360526,
+        "r2": 0.005863790802800805,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.048075571526826066,
+        "spearman": 0.006633849038912331,
+        "r2": 0.0023112605776309694,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.0005697164511721427,
+        "spearman": 0.0018284106891701829,
+        "r2": 3.2457683473618044e-07,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37470924019221985,
+        "spearman": 0.5960150023441163,
+        "r2": 0.1404070146854307,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35922671261192074,
+        "spearman": 0.5691045475855603,
+        "r2": 0.1290438310539675,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9942": {
+      "mu_hat_norm": {
+        "pearson": 0.35866265452275947,
+        "spearman": 0.5650726676043132,
+        "r2": 0.1286388997493123,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999999,
+        "spearman": 1.0,
+        "r2": 0.9999999999999998,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.002602915569961334,
+        "spearman": 0.05883731833098922,
+        "r2": 6.775169464347137e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.05347067641026855,
+        "spearman": 0.006657290201594,
+        "r2": 0.0028591132357716495,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.03446778018559367,
+        "spearman": -0.019573370839193624,
+        "r2": 0.0011880278709224036,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.05743591959354343,
+        "spearman": -0.034903891233005156,
+        "r2": 0.0032988848595559865,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37488465071725274,
+        "spearman": 0.5982184716361932,
+        "r2": 0.1405385013433966,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35913595425499945,
+        "spearman": 0.5688232536333802,
+        "r2": 0.12897863363864906,
+        "n": 80,
+        "deployable": true
+      }
+    }
+  },
+  "correlations_by_n_adj_prefix": {
+    "500": {
+      "mu_hat_norm": {
+        "pearson": 0.37781795546124325,
+        "spearman": 0.3313173933427098,
+        "r2": 0.14274640746891398,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.945110769817004,
+        "spearman": 0.952625410220347,
+        "r2": 0.89323436722409,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.05098883332660749,
+        "spearman": 0.0556024378809189,
+        "r2": 0.0025998611240085584,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.06282805949004246,
+        "spearman": -0.033145804031879986,
+        "r2": 0.003947365059284314,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.03581019034629852,
+        "spearman": 0.049695264885138306,
+        "r2": 0.001282369732638132,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.048886929472784696,
+        "spearman": 0.014135021097046415,
+        "r2": 0.002389931873277025,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.42712209419506963,
+        "spearman": 0.41443975621190815,
+        "r2": 0.18243328334958195,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3790091320866968,
+        "spearman": 0.3367791842475387,
+        "r2": 0.14364792220511116,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1000": {
+      "mu_hat_norm": {
+        "pearson": 0.48097966322321484,
+        "spearman": 0.4000234411626817,
+        "r2": 0.23134143643431718,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8941820348339029,
+        "spearman": 0.926769807782466,
+        "r2": 0.7995615114196991,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999998,
+        "spearman": 1.0,
+        "r2": 0.9999999999999996,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1282562872745866,
+        "spearman": -0.10234411626816692,
+        "r2": 0.016449675225461285,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.19030210142836745,
+        "spearman": 0.17236286919831229,
+        "r2": 0.03621488980805265,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.1972924844427994,
+        "spearman": -0.22325363338021567,
+        "r2": 0.03892432441761224,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.03964462700126466,
+        "spearman": -0.031270511017346465,
+        "r2": 0.0015716964500694028,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4625710337647076,
+        "spearman": 0.43548992030004685,
+        "r2": 0.21397196127815024,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.4817126356664427,
+        "spearman": 0.40297702766057203,
+        "r2": 0.23204706336071093,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "1500": {
+      "mu_hat_norm": {
+        "pearson": 0.42955496696089207,
+        "spearman": 0.5122831692451946,
+        "r2": 0.1845174696407731,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8860079015170248,
+        "spearman": 0.8908813877168308,
+        "r2": 0.785010001550602,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.042848860417064705,
+        "spearman": -0.10173464603844351,
+        "r2": 0.0018360248390410945,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.02679922536120656,
+        "spearman": -0.05963431786216597,
+        "r2": 0.0007181984799607369,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.17877037048100033,
+        "spearman": -0.025363338021565873,
+        "r2": 0.031958845361914116,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.021917320101412712,
+        "spearman": -0.030661040787623068,
+        "r2": 0.00048036892042778976,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.3982225224077489,
+        "spearman": 0.5339428035630567,
+        "r2": 0.1585811773527901,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.4295529972230643,
+        "spearman": 0.5157290201594,
+        "r2": 0.18451577742331787,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2000": {
+      "mu_hat_norm": {
+        "pearson": 0.39513070308723425,
+        "spearman": 0.36340834505391467,
+        "r2": 0.15612827252221206,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8693401712103568,
+        "spearman": 0.8655649320206283,
+        "r2": 0.7557523332800524,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07142512477070578,
+        "spearman": 0.026160337552742618,
+        "r2": 0.005101548448510889,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.051301974450284046,
+        "spearman": -0.11387716830754806,
+        "r2": 0.0026318925824975973,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.19789900698849566,
+        "spearman": -0.1338959212376934,
+        "r2": 0.03916401696703266,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.0018871497772269263,
+        "spearman": -0.009423347398030942,
+        "r2": 3.5613342816876377e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.43644708816925204,
+        "spearman": 0.44088138771683083,
+        "r2": 0.19048606077141886,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3962034341789145,
+        "spearman": 0.37100328176277547,
+        "r2": 0.15697716125516545,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "2500": {
+      "mu_hat_norm": {
+        "pearson": 0.4079248779922779,
+        "spearman": 0.4550867323019222,
+        "r2": 0.1664027060850148,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8993352351304296,
+        "spearman": 0.8663150492264416,
+        "r2": 0.808803865147105,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999998,
+        "spearman": 1.0,
+        "r2": 0.9999999999999996,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.10146894856527018,
+        "spearman": -0.023394280356305672,
+        "r2": 0.010295947522941445,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.10800253368830304,
+        "spearman": -0.13230192217533993,
+        "r2": 0.011664547283093032,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.0879139495787049,
+        "spearman": -0.017955930614158466,
+        "r2": 0.007728862530527066,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.009164164021664572,
+        "spearman": 0.14170182841068918,
+        "r2": 8.398190221597137e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.451616215910043,
+        "spearman": 0.5177449601500235,
+        "r2": 0.20395720647290655,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.4087641281618415,
+        "spearman": 0.45975152367557437,
+        "r2": 0.16708811247191038,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3000": {
+      "mu_hat_norm": {
+        "pearson": 0.43987103897929253,
+        "spearman": 0.4488045007032349,
+        "r2": 0.19348653093272228,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8607372048698079,
+        "spearman": 0.8585794655414909,
+        "r2": 0.7408685358470896,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.007442150412474313,
+        "spearman": 0.05002344116268167,
+        "r2": 5.538560276189159e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08986303624692218,
+        "spearman": -0.08037974683544305,
+        "r2": 0.008075365283515651,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.023997990481300788,
+        "spearman": -0.03809188935771215,
+        "r2": 0.0005759035471406032,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.13081610239124225,
+        "spearman": 0.1733239568682607,
+        "r2": 0.017112852644835978,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4724673036430905,
+        "spearman": 0.46586966713548994,
+        "r2": 0.22322535301177227,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.440982125905519,
+        "spearman": 0.44894514767932486,
+        "r2": 0.194465235368151,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "3500": {
+      "mu_hat_norm": {
+        "pearson": 0.3855834663668445,
+        "spearman": 0.46434599156118145,
+        "r2": 0.14867460953547149,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8702854117919003,
+        "spearman": 0.7875058602906705,
+        "r2": 0.7573966979777975,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999998,
+        "spearman": 1.0,
+        "r2": 0.9999999999999996,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.08897540464758058,
+        "spearman": 0.042358180965775906,
+        "r2": 0.007916622632200703,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.08575744194969548,
+        "spearman": -0.06879981247069855,
+        "r2": 0.0073543388497553895,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.04945019392757998,
+        "spearman": -0.04392873886544773,
+        "r2": 0.002445321679475268,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.029471047758726936,
+        "spearman": 0.10731364275668075,
+        "r2": 0.000868542655997164,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.39970170935714555,
+        "spearman": 0.4904360056258791,
+        "r2": 0.15976145646302406,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3865449092902498,
+        "spearman": 0.4647913736521332,
+        "r2": 0.14941696689820747,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4000": {
+      "mu_hat_norm": {
+        "pearson": 0.4077036149682058,
+        "spearman": 0.5322081575246131,
+        "r2": 0.16622223765814298,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.8330345411779135,
+        "spearman": 0.6936474449132677,
+        "r2": 0.6939465467954969,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.07032369618146886,
+        "spearman": -0.07555086732301923,
+        "r2": 0.004945422244623538,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.09300216472985218,
+        "spearman": -0.1274730426629161,
+        "r2": 0.00864940264443856,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.07542269645352953,
+        "spearman": -0.001734646038443507,
+        "r2": 0.005688583140321256,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.02837578504624958,
+        "spearman": 0.036685419596812006,
+        "r2": 0.0008051851769909613,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4274707455220891,
+        "spearman": 0.5449132676980779,
+        "r2": 0.18273123827721063,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.4086643214226344,
+        "spearman": 0.5332395686826067,
+        "r2": 0.16700652760382226,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "4500": {
+      "mu_hat_norm": {
+        "pearson": 0.47130700625833566,
+        "spearman": 0.46504922644163155,
+        "r2": 0.22213029414819485,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.7739875251550287,
+        "spearman": 0.6483122362869199,
+        "r2": 0.5990566890956062,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999998,
+        "spearman": 1.0,
+        "r2": 0.9999999999999996,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.10273015135352778,
+        "spearman": -0.059821847163619324,
+        "r2": 0.010553483997118727,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.0800518503837079,
+        "spearman": -0.09779653070792312,
+        "r2": 0.006408298749855556,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.009700154866059787,
+        "spearman": -0.0671823722456634,
+        "r2": 9.409300442554337e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.09816803011235828,
+        "spearman": 0.06929207688701361,
+        "r2": 0.009636962136140882,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.45701358947515525,
+        "spearman": 0.46427566807313647,
+        "r2": 0.20886142096496574,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.4713092412709218,
+        "spearman": 0.4692217533989686,
+        "r2": 0.22213240090737196,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5000": {
+      "mu_hat_norm": {
+        "pearson": 0.4427914505740427,
+        "spearman": 0.5119315518049695,
+        "r2": 0.19606426870146487,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.7687630909446747,
+        "spearman": 0.6903656821378341,
+        "r2": 0.5909966899988102,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.15708289157009048,
+        "spearman": -0.1056727613689639,
+        "r2": 0.0246750348240208,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.010348424728343075,
+        "spearman": -0.027496483825597752,
+        "r2": 0.00010708989435818245,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.022354993826854977,
+        "spearman": 0.015400843881856542,
+        "r2": 0.0004997457489987242,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.1368967099212976,
+        "spearman": 0.13544303797468357,
+        "r2": 0.0187407091872759,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4476527703333275,
+        "spearman": 0.5157055789967182,
+        "r2": 0.20039300278710287,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.44301682747129145,
+        "spearman": 0.5146507266760432,
+        "r2": 0.196263909422728,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "5500": {
+      "mu_hat_norm": {
+        "pearson": 0.4841002002582957,
+        "spearman": 0.5675808720112518,
+        "r2": 0.234353003890122,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.6827355463047844,
+        "spearman": 0.6246366619784343,
+        "r2": 0.4661278261880924,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.14580472673880482,
+        "spearman": -0.1814111579934365,
+        "r2": 0.021259018339377544,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.07678749490683129,
+        "spearman": 0.05918893577121426,
+        "r2": 0.005896319374066641,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.0017072060247424366,
+        "spearman": -0.015471167369901548,
+        "r2": 2.914552410916873e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.09365700396121114,
+        "spearman": 0.1358415377402719,
+        "r2": 0.008771634390990319,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.48633500295889487,
+        "spearman": 0.5774027191748711,
+        "r2": 0.2365217351030283,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.48463366233771943,
+        "spearman": 0.5677215189873418,
+        "r2": 0.23486978667087066,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6000": {
+      "mu_hat_norm": {
+        "pearson": 0.39700332821333423,
+        "spearman": 0.5645804031879982,
+        "r2": 0.15761164261246438,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.7260585971261471,
+        "spearman": 0.6593764650726677,
+        "r2": 0.5271610864607887,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1514024506783343,
+        "spearman": -0.1214955461790905,
+        "r2": 0.02292270207140545,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.03766319019896478,
+        "spearman": 0.0011251758087201128,
+        "r2": 0.0014185158959633968,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.09163705948353837,
+        "spearman": 0.014181903422409752,
+        "r2": 0.008397350670789549,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.10479856590003252,
+        "spearman": 0.0776840131270511,
+        "r2": 0.010982739414703459,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.41052542722415236,
+        "spearman": 0.5727144866385372,
+        "r2": 0.1685311263975728,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3977197243514238,
+        "spearman": 0.5675339896858884,
+        "r2": 0.1581809791381725,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "6500": {
+      "mu_hat_norm": {
+        "pearson": 0.38206143817041344,
+        "spearman": 0.5593999062353492,
+        "r2": 0.14597094253684464,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.5507551827234604,
+        "spearman": 0.6533052039381154,
+        "r2": 0.3033312712967522,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1596217241667638,
+        "spearman": -0.19627285513361464,
+        "r2": 0.025479094825970425,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.05924121493498219,
+        "spearman": -0.034739803094233475,
+        "r2": 0.003509521546972757,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.0903700284225698,
+        "spearman": -0.021706516643225506,
+        "r2": 0.008166742037096074,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.07903575376870885,
+        "spearman": 0.03595874355368027,
+        "r2": 0.006246650373787975,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37474268816002376,
+        "spearman": 0.5393577121425224,
+        "r2": 0.14043208232940083,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.3823977649561182,
+        "spearman": 0.562119081106423,
+        "r2": 0.14622805064343464,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7000": {
+      "mu_hat_norm": {
+        "pearson": 0.4700198598088292,
+        "spearman": 0.5326769807782467,
+        "r2": 0.22091866861471146,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.439427392098019,
+        "spearman": 0.5078996718237224,
+        "r2": 0.19309643292606615,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.17484055123373377,
+        "spearman": -0.136404125644632,
+        "r2": 0.030569218355715883,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.027202286263494857,
+        "spearman": -0.019221753398968592,
+        "r2": 0.000739964377961121,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.0014912428221581543,
+        "spearman": -0.022667604313173932,
+        "r2": 2.2238051546382165e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.14694459484882091,
+        "spearman": 0.05731364275668074,
+        "r2": 0.021592713955284126,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4557076163381948,
+        "spearman": 0.5022737927801219,
+        "r2": 0.20766943158863935,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.47028489500952975,
+        "spearman": 0.5357008907641819,
+        "r2": 0.22116788247412442,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "7500": {
+      "mu_hat_norm": {
+        "pearson": 0.4811593052787271,
+        "spearman": 0.5478199718706048,
+        "r2": 0.23151427705630728,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.4482069785171055,
+        "spearman": 0.47088607594936716,
+        "r2": 0.20088949559143307,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.1967488406968906,
+        "spearman": -0.06195499296765121,
+        "r2": 0.03871010631557044,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.05700731921252712,
+        "spearman": -0.01727613689639006,
+        "r2": 0.0032498344437989638,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": 0.050808788873377045,
+        "spearman": 0.11113455227379279,
+        "r2": 0.002581533026779403,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.02374833376251853,
+        "spearman": 0.01139240506329114,
+        "r2": 0.0005639833564959776,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4633346454498708,
+        "spearman": 0.544772620721988,
+        "r2": 0.21467899367415746,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.48127804060030793,
+        "spearman": 0.5515471167369902,
+        "r2": 0.23162855236407165,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8000": {
+      "mu_hat_norm": {
+        "pearson": 0.4590475009761876,
+        "spearman": 0.5041022034692921,
+        "r2": 0.21072460815248292,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.46195461538104643,
+        "spearman": 0.40093764650726677,
+        "r2": 0.21340206667185055,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.10323109758323758,
+        "spearman": -0.04639006094702298,
+        "r2": 0.01065665950823992,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": 0.018954078774038742,
+        "spearman": 0.0027426160337552744,
+        "r2": 0.000359257102172466,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.0008233002887638313,
+        "spearman": 0.022808251289263948,
+        "r2": 6.778233654786081e-07,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.04572541665756389,
+        "spearman": -0.025644631973745897,
+        "r2": 0.0020908137285078213,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.44444038814718884,
+        "spearman": 0.5177684013127052,
+        "r2": 0.19752725861642387,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.459225723254791,
+        "spearman": 0.509353023909986,
+        "r2": 0.21088826489888587,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "8500": {
+      "mu_hat_norm": {
+        "pearson": 0.4171737939798152,
+        "spearman": 0.5305907172995781,
+        "r2": 0.17403397438351328,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.2572002693558857,
+        "spearman": 0.2955461790904829,
+        "r2": 0.06615197855674015,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.12136933448360342,
+        "spearman": -0.023370839193624007,
+        "r2": 0.014730515352992805,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.0016033101240644082,
+        "spearman": -0.03996718237224567,
+        "r2": 2.570603353927428e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.007851754626302394,
+        "spearman": -0.00618846694796062,
+        "r2": 6.165005071166105e-05,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.04322491437148934,
+        "spearman": -0.047609001406469766,
+        "r2": 0.0018683932224225859,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4137588391434027,
+        "spearman": 0.5409751523675574,
+        "r2": 0.1711963769692962,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.41794694102157975,
+        "spearman": 0.535278949835912,
+        "r2": 0.17467964550929588,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9000": {
+      "mu_hat_norm": {
+        "pearson": 0.40773235770223465,
+        "spearman": 0.5200187529301453,
+        "r2": 0.16624567551742303,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.26081936004959394,
+        "spearman": 0.3373652133145804,
+        "r2": 0.06802673857667972,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 1.0,
+        "spearman": 1.0,
+        "r2": 1.0,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.11317952191114047,
+        "spearman": -0.09278012189404596,
+        "r2": 0.012809604180034326,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.0532518245879975,
+        "spearman": -0.08070792311298641,
+        "r2": 0.002835756821950855,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.04653851370226227,
+        "spearman": -0.06085325832161276,
+        "r2": 0.0021658332576156535,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.0854641670682888,
+        "spearman": 0.11024378809188937,
+        "r2": 0.007304123852676379,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4259145765891729,
+        "spearman": 0.5399671823722457,
+        "r2": 0.18140322655113444,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.40859647277372013,
+        "spearman": 0.523792780121894,
+        "r2": 0.1669510775631254,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9500": {
+      "mu_hat_norm": {
+        "pearson": 0.4577472610435033,
+        "spearman": 0.5991326769807783,
+        "r2": 0.20953255499282913,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": 0.26326387133189977,
+        "spearman": 0.3348101265822785,
+        "r2": 0.06930786594865908,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999999,
+        "spearman": 1.0,
+        "r2": 0.9999999999999998,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": -0.05655579996915383,
+        "spearman": -0.01779184247538678,
+        "r2": 0.0031985585101509404,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.07243388230658564,
+        "spearman": -0.08935771214252229,
+        "r2": 0.0052466673060043,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.015731145151280403,
+        "spearman": 0.03422409751523676,
+        "r2": 0.00024746892777065293,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": 0.08047653419818548,
+        "spearman": 0.05925925925925926,
+        "r2": 0.0064764725565517175,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.4868267927215075,
+        "spearman": 0.636404125644632,
+        "r2": 0.2370003261115096,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.45855163203237337,
+        "spearman": 0.6030473511486171,
+        "r2": 0.21026959923955316,
+        "n": 80,
+        "deployable": true
+      }
+    },
+    "9942": {
+      "mu_hat_norm": {
+        "pearson": 0.35866265452275947,
+        "spearman": 0.5650726676043132,
+        "r2": 0.1286388997493123,
+        "n": 80,
+        "deployable": true
+      },
+      "mu_drift": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "mse_vs_truth": {
+        "pearson": 0.9999999999999999,
+        "spearman": 1.0,
+        "r2": 0.9999999999999998,
+        "n": 80,
+        "deployable": false
+      },
+      "ess": {
+        "pearson": NaN,
+        "spearman": NaN,
+        "r2": NaN,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_lam1_tr": {
+        "pearson": 0.002602915569961334,
+        "spearman": 0.05883731833098922,
+        "r2": 6.775169464347137e-06,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_entrank": {
+        "pearson": -0.05347067641026855,
+        "spearman": 0.006657290201594,
+        "r2": 0.0028591132357716495,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_cond": {
+        "pearson": -0.03446778018559367,
+        "spearman": -0.019573370839193624,
+        "r2": 0.0011880278709224036,
+        "n": 80,
+        "deployable": true
+      },
+      "sigma_trace": {
+        "pearson": -0.05743591959354343,
+        "spearman": -0.034903891233005156,
+        "r2": 0.0032988848595559865,
+        "n": 80,
+        "deployable": true
+      },
+      "y_var": {
+        "pearson": 0.37488465071725274,
+        "spearman": 0.5982184716361932,
+        "r2": 0.1405385013433966,
+        "n": 80,
+        "deployable": true
+      },
+      "y_norm": {
+        "pearson": 0.35913595425499945,
+        "spearman": 0.5688232536333802,
+        "r2": 0.12897863363864906,
+        "n": 80,
+        "deployable": true
+      }
+    }
+  },
+  "r2_curve_sigma_cond_mse": [
+    {
+      "n": 500,
+      "r2": 0.0005602196249157248,
+      "pearson": 0.023668959100808063,
+      "spearman": -0.016502578527894985
+    },
+    {
+      "n": 1000,
+      "r2": 0.01993795181788491,
+      "pearson": -0.14120181237464663,
+      "spearman": -0.005297702766057197
+    },
+    {
+      "n": 1500,
+      "r2": 0.011439871482998546,
+      "pearson": -0.10695733487236182,
+      "spearman": -0.12480075011720583
+    },
+    {
+      "n": 2000,
+      "r2": 0.0327420906032872,
+      "pearson": -0.18094775655776227,
+      "spearman": -0.07130801687763715
+    },
+    {
+      "n": 2500,
+      "r2": 0.015989080728617325,
+      "pearson": -0.12644793683021216,
+      "spearman": -0.08241912798874826
+    },
+    {
+      "n": 3000,
+      "r2": 0.059070608432619846,
+      "pearson": -0.24304445772866298,
+      "spearman": -0.20222691045475855
+    },
+    {
+      "n": 3500,
+      "r2": 0.02690617678068911,
+      "pearson": -0.16403102383600826,
+      "spearman": -0.22630098452883263
+    },
+    {
+      "n": 4000,
+      "r2": 0.0144368388394353,
+      "pearson": -0.12015339711982886,
+      "spearman": -0.13633380215658697
+    },
+    {
+      "n": 4500,
+      "r2": 0.0036532050210987465,
+      "pearson": -0.06044174899106367,
+      "spearman": -0.2672526957337084
+    },
+    {
+      "n": 5000,
+      "r2": 0.0046292344882748184,
+      "pearson": -0.0680384779979301,
+      "spearman": -0.18319268635724334
+    },
+    {
+      "n": 5500,
+      "r2": 0.0304208267670242,
+      "pearson": -0.17441567236640232,
+      "spearman": -0.2648616971401782
+    },
+    {
+      "n": 6000,
+      "r2": 0.02210233981777076,
+      "pearson": -0.1486685569236843,
+      "spearman": -0.2573136427566808
+    },
+    {
+      "n": 6500,
+      "r2": 0.0008084462295051581,
+      "pearson": 0.02843318887330716,
+      "spearman": -0.12409751523675576
+    },
+    {
+      "n": 7000,
+      "r2": 2.861580505907355e-06,
+      "pearson": 0.0016916206743556178,
+      "spearman": -0.13673230192217536
+    },
+    {
+      "n": 7500,
+      "r2": 0.0006042869898703124,
+      "pearson": 0.024582249487593938,
+      "spearman": -0.04287388654477262
+    },
+    {
+      "n": 8000,
+      "r2": 0.0020359164988812384,
+      "pearson": -0.04512113140072219,
+      "spearman": -0.02393342709798406
+    },
+    {
+      "n": 8500,
+      "r2": 2.2115234581277063e-08,
+      "pearson": 0.00014871191808754625,
+      "spearman": -0.023488045007032353
+    },
+    {
+      "n": 9000,
+      "r2": 0.0029608649463009054,
+      "pearson": -0.05441383046892495,
+      "spearman": -0.08401312705110174
+    },
+    {
+      "n": 9500,
+      "r2": 0.0023112605776309664,
+      "pearson": -0.04807557152682604,
+      "spearman": 0.006633849038912331
+    },
+    {
+      "n": 9942,
+      "r2": 0.001188027870922404,
+      "pearson": -0.034467780185593676,
+      "spearman": -0.019573370839193624
+    }
+  ],
+  "r2_curve_sigma_cond_adj": [
+    {
+      "n": 500,
+      "r2": 0.000560219624915725,
+      "pearson": 0.023668959100808067,
+      "spearman": -0.016502578527894985
+    },
+    {
+      "n": 1000,
+      "r2": 0.01993795181788491,
+      "pearson": -0.14120181237464663,
+      "spearman": -0.005297702766057197
+    },
+    {
+      "n": 1500,
+      "r2": 0.011439871482998538,
+      "pearson": -0.10695733487236178,
+      "spearman": -0.12480075011720583
+    },
+    {
+      "n": 2000,
+      "r2": 0.0327420906032872,
+      "pearson": -0.18094775655776227,
+      "spearman": -0.07130801687763715
+    },
+    {
+      "n": 2500,
+      "r2": 0.015989080728617325,
+      "pearson": -0.12644793683021216,
+      "spearman": -0.08241912798874826
+    },
+    {
+      "n": 3000,
+      "r2": 0.059070608432619846,
+      "pearson": -0.24304445772866298,
+      "spearman": -0.20222691045475855
+    },
+    {
+      "n": 3500,
+      "r2": 0.02690617678068911,
+      "pearson": -0.16403102383600826,
+      "spearman": -0.22630098452883263
+    },
+    {
+      "n": 4000,
+      "r2": 0.014436838839435306,
+      "pearson": -0.12015339711982889,
+      "spearman": -0.13633380215658697
+    },
+    {
+      "n": 4500,
+      "r2": 0.0036532050210987504,
+      "pearson": -0.06044174899106371,
+      "spearman": -0.2672526957337084
+    },
+    {
+      "n": 5000,
+      "r2": 0.00462923448827482,
+      "pearson": -0.06803847799793011,
+      "spearman": -0.18319268635724334
+    },
+    {
+      "n": 5500,
+      "r2": 0.03042082676702418,
+      "pearson": -0.17441567236640226,
+      "spearman": -0.2648616971401782
+    },
+    {
+      "n": 6000,
+      "r2": 0.02210233981777076,
+      "pearson": -0.1486685569236843,
+      "spearman": -0.2573136427566808
+    },
+    {
+      "n": 6500,
+      "r2": 0.0008084462295051577,
+      "pearson": 0.028433188873307154,
+      "spearman": -0.12409751523675576
+    },
+    {
+      "n": 7000,
+      "r2": 2.861580505907355e-06,
+      "pearson": 0.0016916206743556178,
+      "spearman": -0.13673230192217536
+    },
+    {
+      "n": 7500,
+      "r2": 0.0006042869898703128,
+      "pearson": 0.024582249487593945,
+      "spearman": -0.04287388654477262
+    },
+    {
+      "n": 8000,
+      "r2": 0.0020359164988812384,
+      "pearson": -0.04512113140072219,
+      "spearman": -0.02393342709798406
+    },
+    {
+      "n": 8500,
+      "r2": 2.2115234581283257e-08,
+      "pearson": 0.00014871191808756706,
+      "spearman": -0.023488045007032353
+    },
+    {
+      "n": 9000,
+      "r2": 0.0029608649463009045,
+      "pearson": -0.054413830468924944,
+      "spearman": -0.08401312705110174
+    },
+    {
+      "n": 9500,
+      "r2": 0.0023112605776309694,
+      "pearson": -0.048075571526826066,
+      "spearman": 0.006633849038912331
+    },
+    {
+      "n": 9942,
+      "r2": 0.0011880278709224036,
+      "pearson": -0.03446778018559367,
+      "spearman": -0.019573370839193624
+    }
+  ],
+  "r2_curve_sigma_cond_adj_prefix": [
+    {
+      "n": 500,
+      "r2": 0.001282369732638132,
+      "pearson": 0.03581019034629852,
+      "spearman": 0.049695264885138306
+    },
+    {
+      "n": 1000,
+      "r2": 0.03892432441761224,
+      "pearson": -0.1972924844427994,
+      "spearman": -0.22325363338021567
+    },
+    {
+      "n": 1500,
+      "r2": 0.031958845361914116,
+      "pearson": -0.17877037048100033,
+      "spearman": -0.025363338021565873
+    },
+    {
+      "n": 2000,
+      "r2": 0.03916401696703266,
+      "pearson": -0.19789900698849566,
+      "spearman": -0.1338959212376934
+    },
+    {
+      "n": 2500,
+      "r2": 0.007728862530527066,
+      "pearson": -0.0879139495787049,
+      "spearman": -0.017955930614158466
+    },
+    {
+      "n": 3000,
+      "r2": 0.0005759035471406032,
+      "pearson": -0.023997990481300788,
+      "spearman": -0.03809188935771215
+    },
+    {
+      "n": 3500,
+      "r2": 0.002445321679475268,
+      "pearson": -0.04945019392757998,
+      "spearman": -0.04392873886544773
+    },
+    {
+      "n": 4000,
+      "r2": 0.005688583140321256,
+      "pearson": -0.07542269645352953,
+      "spearman": -0.001734646038443507
+    },
+    {
+      "n": 4500,
+      "r2": 9.409300442554337e-05,
+      "pearson": -0.009700154866059787,
+      "spearman": -0.0671823722456634
+    },
+    {
+      "n": 5000,
+      "r2": 0.0004997457489987242,
+      "pearson": -0.022354993826854977,
+      "spearman": 0.015400843881856542
+    },
+    {
+      "n": 5500,
+      "r2": 2.914552410916873e-06,
+      "pearson": -0.0017072060247424366,
+      "spearman": -0.015471167369901548
+    },
+    {
+      "n": 6000,
+      "r2": 0.008397350670789549,
+      "pearson": 0.09163705948353837,
+      "spearman": 0.014181903422409752
+    },
+    {
+      "n": 6500,
+      "r2": 0.008166742037096074,
+      "pearson": 0.0903700284225698,
+      "spearman": -0.021706516643225506
+    },
+    {
+      "n": 7000,
+      "r2": 2.2238051546382165e-06,
+      "pearson": -0.0014912428221581543,
+      "spearman": -0.022667604313173932
+    },
+    {
+      "n": 7500,
+      "r2": 0.002581533026779403,
+      "pearson": 0.050808788873377045,
+      "spearman": 0.11113455227379279
+    },
+    {
+      "n": 8000,
+      "r2": 6.778233654786081e-07,
+      "pearson": -0.0008233002887638313,
+      "spearman": 0.022808251289263948
+    },
+    {
+      "n": 8500,
+      "r2": 6.165005071166105e-05,
+      "pearson": -0.007851754626302394,
+      "spearman": -0.00618846694796062
+    },
+    {
+      "n": 9000,
+      "r2": 0.0021658332576156535,
+      "pearson": -0.04653851370226227,
+      "spearman": -0.06085325832161276
+    },
+    {
+      "n": 9500,
+      "r2": 0.00024746892777065293,
+      "pearson": -0.015731145151280403,
+      "spearman": 0.03422409751523676
+    },
+    {
+      "n": 9942,
+      "r2": 0.0011880278709224036,
+      "pearson": -0.03446778018559367,
+      "spearman": -0.019573370839193624
+    }
+  ],
+  "sigma_cond_temporal_classification": {
+    "case": "mixed",
+    "reason": "Partial growth: 0.001 \u2192 0.030 \u2192 0.001; max=0.059 @ n=3000",
+    "r2_first": 0.0005602196249157248,
+    "r2_mid": 0.0304208267670242,
+    "r2_last": 0.001188027870922404,
+    "r2_max": 0.059070608432619846,
+    "n_first": 500,
+    "n_mid": 5500,
+    "n_last": 9942,
+    "n_at_max": 3000,
+    "early_frac_of_max": 0.009483897995646199
+  },
+  "top_deployable_mse": [
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37902945927950304,
+      "spearman": 0.5969292076887014,
+      "r2": 0.14366333100171247,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37656350410974315,
+      "spearman": 0.599367088607595,
+      "r2": 0.14180007262740854,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37644797726412893,
+      "spearman": 0.5973745897796532,
+      "r2": 0.14171307958625412,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37615070065959477,
+      "spearman": 0.5977965307079232,
+      "r2": 0.14148934960670406,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3758724120735699,
+      "spearman": 0.5929442100328176,
+      "r2": 0.14128007015800353,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3756128768892048,
+      "spearman": 0.6003281762775434,
+      "r2": 0.14108503328498492,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37521872434547915,
+      "spearman": 0.5949132676980778,
+      "r2": 0.14078909109944868,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37494095097921115,
+      "spearman": 0.5965072667604314,
+      "r2": 0.1405807167211952,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3748846507172528,
+      "spearman": 0.5982184716361932,
+      "r2": 0.14053850134339663,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37486548007076914,
+      "spearman": 0.592991092358181,
+      "r2": 0.14052412814868823,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3747892705761763,
+      "spearman": 0.5979371776840131,
+      "r2": 0.14046699733902226,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37476080545515106,
+      "spearman": 0.598241912798875,
+      "r2": 0.14044566130539357,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37470924019221985,
+      "spearman": 0.5960150023441163,
+      "r2": 0.1404070146854307,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3746718180200419,
+      "spearman": 0.5973277074542898,
+      "r2": 0.1403789712184434,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3741865556068585,
+      "spearman": 0.5958040318799813,
+      "r2": 0.1400155783969246,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3739285240181818,
+      "spearman": 0.5994608532583217,
+      "r2": 0.13982254107441594,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37208113103157403,
+      "spearman": 0.6032114392873886,
+      "r2": 0.13844436806973537,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3716536448894282,
+      "spearman": 0.5955696202531645,
+      "r2": 0.1381264317595972,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.37154265677393483,
+      "spearman": 0.5998827941865917,
+      "r2": 0.13804394580263393,
+      "deployable": true
+    },
+    {
+      "n": 80,
+      "observable": "y_var",
+      "pearson": 0.3703009398189341,
+      "spearman": 0.588537271448664,
+      "r2": 0.13712278603078584,
+      "deployable": true
+    }
+  ],
+  "thresholds": {
+    "strong_r2": 0.3,
+    "weak_r2": 0.1
+  }
+}
